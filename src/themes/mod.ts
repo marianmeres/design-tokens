@@ -21,10 +21,18 @@ export { default as amberOliveSafari } from "./amber-olive-safari.ts";
 export { default as blueOrange } from "./blue-orange.ts";
 /** Terracotta coral primary / warm gold accent on peach-cream surfaces — roasted brown dark mode. */
 export { default as coralAmber } from "./coral-amber.ts";
+/** Cyan primary / amber accent on mist base: a warm accent on cyan-tinted neutrals. */
+export { default as cyanAmber } from "./cyan-amber.ts";
+/** Cyan primary / fuchsia accent on zinc base: cyan and a deepened magenta. */
+export { default as cyanFuchsia } from "./cyan-fuchsia.ts";
+/** Cyan primary / ink (slate-900) accent on slate base: one hue, contrast by lightness. */
+export { default as cyanInk } from "./cyan-ink.ts";
 /** Cyan primary / red accent theme. */
 export { default as cyanRed } from "./cyan-red.ts";
 /** Cyan primary / slate accent theme. */
 export { default as cyanSlate } from "./cyan-slate.ts";
+/** Cyan primary / violet accent on gray base: two cool hues set apart by depth. */
+export { default as cyanViolet } from "./cyan-violet.ts";
 /** Gold primary (black text) / pink accent — mirrorball mauve light, violet dance-floor dark. */
 export { default as disco } from "./disco.ts";
 /** Cobalt primary / lime accent — lemon-cream light surfaces, blue-curaçao navy dark. */
@@ -129,8 +137,12 @@ export { default as zinc } from "./zinc.ts";
 import amberOliveSafari_ from "./amber-olive-safari.ts";
 import blueOrange_ from "./blue-orange.ts";
 import coralAmber_ from "./coral-amber.ts";
+import cyanAmber_ from "./cyan-amber.ts";
+import cyanFuchsia_ from "./cyan-fuchsia.ts";
+import cyanInk_ from "./cyan-ink.ts";
 import cyanRed_ from "./cyan-red.ts";
 import cyanSlate_ from "./cyan-slate.ts";
+import cyanViolet_ from "./cyan-violet.ts";
 import disco_ from "./disco.ts";
 import electricLemonade_ from "./electric-lemonade.ts";
 import emeraldAmberForest_ from "./emerald-amber-forest.ts";
@@ -187,8 +199,12 @@ export const themeNames = [
 	"amber-olive-safari",
 	"blue-orange",
 	"coral-amber",
+	"cyan-amber",
+	"cyan-fuchsia",
+	"cyan-ink",
 	"cyan-red",
 	"cyan-slate",
+	"cyan-violet",
 	"disco",
 	"electric-lemonade",
 	"emerald-amber-forest",
@@ -246,8 +262,12 @@ export const bundledThemes: Readonly<Record<string, ThemeSchema>> = {
 	amberOliveSafari: amberOliveSafari_,
 	blueOrange: blueOrange_,
 	coralAmber: coralAmber_,
+	cyanAmber: cyanAmber_,
+	cyanFuchsia: cyanFuchsia_,
+	cyanInk: cyanInk_,
 	cyanRed: cyanRed_,
 	cyanSlate: cyanSlate_,
+	cyanViolet: cyanViolet_,
 	disco: disco_,
 	electricLemonade: electricLemonade_,
 	emeraldAmberForest: emeraldAmberForest_,

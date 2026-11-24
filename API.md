@@ -683,9 +683,9 @@ themeNames; // → ["amber-olive-safari", "blue-orange", ..., "zinc"]
 
 _Import from `@marianmeres/design-tokens/themes`_
 
-55 pre-built `ThemeSchema` definitions, each with light + dark mode:
+59 pre-built `ThemeSchema` definitions, each with light + dark mode:
 
-`amberOliveSafari`, `blueOrange`, `coralAmber`, `cyanRed`, `cyanSlate`, `disco`, `electricLemonade`, `emeraldAmberForest`, `emeraldPink`, `fuchsiaEmerald`, `gray`, `hummingbird`, `indigoAmber`, `limeFuchsiaNeon`, `mauve`, `mauveLimeElectric`, `mauveTeal`, `mintGraphite`, `mist`, `mistIndigoFjord`, `mistVioletAurora`, `monokaiCyan`, `monokaiGreen`, `monokaiPink`, `nebula`, `nightCandy`, `oldGlory`, `olive`, `oliveAmberSafari`, `orangePinkSunset`, `peacock`, `pinkEmerald`, `pinkTeal`, `purpleYellow`, `rainbow`, `redBlue`, `redCyan`, `redSky`, `redSkySlate`, `roseTeal`, `skyAmber`, `slateCyan`, `slateTealOcean`, `stone`, `stoneOrangeEarth`, `stoneTealOasis`, `taupe`, `taupeOliveClay`, `taupeRoseBlush`, `tealRose`, `velvet`, `violetLime`, `violetRoseDusk`, `watermelon`, `zinc`
+`amberOliveSafari`, `blueOrange`, `coralAmber`, `cyanAmber`, `cyanFuchsia`, `cyanInk`, `cyanRed`, `cyanSlate`, `cyanViolet`, `disco`, `electricLemonade`, `emeraldAmberForest`, `emeraldPink`, `fuchsiaEmerald`, `gray`, `hummingbird`, `indigoAmber`, `limeFuchsiaNeon`, `mauve`, `mauveLimeElectric`, `mauveTeal`, `mintGraphite`, `mist`, `mistIndigoFjord`, `mistVioletAurora`, `monokaiCyan`, `monokaiGreen`, `monokaiPink`, `nebula`, `nightCandy`, `oldGlory`, `olive`, `oliveAmberSafari`, `orangePinkSunset`, `peacock`, `pinkEmerald`, `pinkTeal`, `purpleYellow`, `rainbow`, `redBlue`, `redCyan`, `redSky`, `redSkySlate`, `roseTeal`, `skyAmber`, `slateCyan`, `slateTealOcean`, `stone`, `stoneOrangeEarth`, `stoneTealOasis`, `taupe`, `taupeOliveClay`, `taupeRoseBlush`, `tealRose`, `velvet`, `violetLime`, `violetRoseDusk`, `watermelon`, `zinc`
 
 All bundled themes include a `surface-1` paired role (on top of the required `background`, `muted`, `surface`) as a conventional extra elevation.
 

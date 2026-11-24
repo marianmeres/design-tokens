@@ -1233,8 +1233,12 @@ __export(mod_exports, {
   bundledThemeNames: () => bundledThemeNames,
   bundledThemes: () => bundledThemes,
   coralAmber: () => coral_amber_default,
+  cyanAmber: () => cyan_amber_default,
+  cyanFuchsia: () => cyan_fuchsia_default,
+  cyanInk: () => cyan_ink_default,
   cyanRed: () => cyan_red_default,
   cyanSlate: () => cyan_slate_default,
+  cyanViolet: () => cyan_violet_default,
   disco: () => disco_default,
   electricLemonade: () => electric_lemonade_default,
   emeraldAmberForest: () => emerald_amber_forest_default,
@@ -1664,8 +1668,366 @@ var dark3 = {
 var theme3 = { light: light3, dark: dark3 };
 var coral_amber_default = theme3;
 
-// src/themes/cyan-red.ts
+// src/themes/cyan-amber.ts
 var light4 = {
+  colors: {
+    intent: {
+      primary: {
+        DEFAULT: colors.cyan[600],
+        foreground: colors.white
+      },
+      accent: {
+        DEFAULT: colors.amber[400],
+        foreground: colors.amber[950]
+      },
+      destructive: {
+        DEFAULT: colors.rose[600],
+        foreground: colors.white
+      },
+      warning: {
+        DEFAULT: colors.orange[500],
+        foreground: colors.white
+      },
+      success: {
+        DEFAULT: colors.emerald[600],
+        foreground: colors.white
+      }
+    },
+    role: {
+      paired: {
+        background: {
+          DEFAULT: colors.white,
+          foreground: colors.mist[900]
+        },
+        muted: {
+          DEFAULT: colors.mist[100],
+          foreground: colors.mist[500]
+        },
+        surface: {
+          DEFAULT: colors.mist[200],
+          foreground: colors.mist[900]
+        },
+        "surface-1": {
+          DEFAULT: colors.mist[300],
+          foreground: colors.mist[900]
+        }
+      },
+      single: {
+        foreground: colors.mist[900],
+        border: {
+          DEFAULT: rgba(colors.mist[900], 0.15)
+        },
+        input: {
+          DEFAULT: colors.white,
+          hover: colors.mist[50]
+        },
+        ring: rgba(colors.cyan[600], 0.2)
+      }
+    }
+  }
+};
+var dark4 = {
+  colors: {
+    intent: {
+      primary: {
+        DEFAULT: colors.cyan[600],
+        foreground: colors.white
+      },
+      accent: {
+        DEFAULT: colors.amber[400],
+        foreground: colors.amber[950]
+      },
+      destructive: {
+        DEFAULT: colors.rose[500],
+        foreground: colors.white
+      },
+      warning: {
+        DEFAULT: colors.orange[500],
+        foreground: colors.black
+      },
+      success: {
+        DEFAULT: colors.emerald[500],
+        foreground: colors.black
+      }
+    },
+    role: {
+      paired: {
+        background: {
+          DEFAULT: colors.mist[900],
+          foreground: colors.mist[50]
+        },
+        muted: {
+          DEFAULT: colors.mist[800],
+          foreground: colors.mist[400]
+        },
+        surface: {
+          DEFAULT: colors.mist[700],
+          foreground: colors.mist[300]
+        },
+        "surface-1": {
+          DEFAULT: colors.mist[600],
+          foreground: colors.mist[200]
+        }
+      },
+      single: {
+        foreground: colors.mist[50],
+        border: {
+          DEFAULT: rgba(colors.mist[50], 0.15)
+        },
+        input: {
+          DEFAULT: colors.mist[900],
+          hover: colors.mist[800]
+        },
+        ring: rgba(colors.cyan[400], 0.25)
+      }
+    }
+  }
+};
+var theme4 = { light: light4, dark: dark4 };
+var cyan_amber_default = theme4;
+
+// src/themes/cyan-fuchsia.ts
+var light5 = {
+  colors: {
+    intent: {
+      primary: {
+        DEFAULT: colors.cyan[600],
+        foreground: colors.white
+      },
+      accent: {
+        DEFAULT: colors.fuchsia[800],
+        foreground: colors.white
+      },
+      destructive: {
+        DEFAULT: colors.red[600],
+        foreground: colors.white
+      },
+      warning: {
+        DEFAULT: colors.amber[500],
+        foreground: colors.white
+      },
+      success: {
+        DEFAULT: colors.emerald[600],
+        foreground: colors.white
+      }
+    },
+    role: {
+      paired: {
+        background: {
+          DEFAULT: colors.white,
+          foreground: colors.zinc[900]
+        },
+        muted: {
+          DEFAULT: colors.zinc[100],
+          foreground: colors.zinc[500]
+        },
+        surface: {
+          DEFAULT: colors.zinc[200],
+          foreground: colors.zinc[900]
+        },
+        "surface-1": {
+          DEFAULT: colors.zinc[300],
+          foreground: colors.zinc[900]
+        }
+      },
+      single: {
+        foreground: colors.zinc[900],
+        border: {
+          DEFAULT: rgba(colors.zinc[900], 0.15)
+        },
+        input: {
+          DEFAULT: colors.white,
+          hover: colors.zinc[50]
+        },
+        ring: rgba(colors.cyan[600], 0.2)
+      }
+    }
+  }
+};
+var dark5 = {
+  colors: {
+    intent: {
+      primary: {
+        DEFAULT: colors.cyan[600],
+        foreground: colors.white
+      },
+      accent: {
+        DEFAULT: colors.fuchsia[300],
+        foreground: colors.fuchsia[950]
+      },
+      destructive: {
+        DEFAULT: colors.red[500],
+        foreground: colors.white
+      },
+      warning: {
+        DEFAULT: colors.amber[400],
+        foreground: colors.black
+      },
+      success: {
+        DEFAULT: colors.emerald[500],
+        foreground: colors.black
+      }
+    },
+    role: {
+      paired: {
+        background: {
+          DEFAULT: colors.zinc[900],
+          foreground: colors.zinc[50]
+        },
+        muted: {
+          DEFAULT: colors.zinc[800],
+          foreground: colors.zinc[400]
+        },
+        surface: {
+          DEFAULT: colors.zinc[700],
+          foreground: colors.zinc[300]
+        },
+        "surface-1": {
+          DEFAULT: colors.zinc[600],
+          foreground: colors.zinc[200]
+        }
+      },
+      single: {
+        foreground: colors.zinc[50],
+        border: {
+          DEFAULT: rgba(colors.zinc[50], 0.15)
+        },
+        input: {
+          DEFAULT: colors.zinc[900],
+          hover: colors.zinc[800]
+        },
+        ring: rgba(colors.cyan[400], 0.25)
+      }
+    }
+  }
+};
+var theme5 = { light: light5, dark: dark5 };
+var cyan_fuchsia_default = theme5;
+
+// src/themes/cyan-ink.ts
+var light6 = {
+  colors: {
+    intent: {
+      primary: {
+        DEFAULT: colors.cyan[600],
+        foreground: colors.white
+      },
+      accent: {
+        DEFAULT: colors.slate[900],
+        foreground: colors.white,
+        hover: colors.slate[800],
+        active: colors.slate[700]
+      },
+      destructive: {
+        DEFAULT: colors.rose[600],
+        foreground: colors.white
+      },
+      warning: {
+        DEFAULT: colors.amber[500],
+        foreground: colors.white
+      },
+      success: {
+        DEFAULT: colors.emerald[600],
+        foreground: colors.white
+      }
+    },
+    role: {
+      paired: {
+        background: {
+          DEFAULT: colors.white,
+          foreground: colors.slate[900]
+        },
+        muted: {
+          DEFAULT: colors.slate[100],
+          foreground: colors.slate[500]
+        },
+        surface: {
+          DEFAULT: colors.slate[200],
+          foreground: colors.slate[900]
+        },
+        "surface-1": {
+          DEFAULT: colors.slate[300],
+          foreground: colors.slate[900]
+        }
+      },
+      single: {
+        foreground: colors.slate[900],
+        border: {
+          DEFAULT: rgba(colors.slate[900], 0.15)
+        },
+        input: {
+          DEFAULT: colors.white,
+          hover: colors.slate[50]
+        },
+        ring: rgba(colors.cyan[600], 0.2)
+      }
+    }
+  }
+};
+var dark6 = {
+  colors: {
+    intent: {
+      primary: {
+        DEFAULT: colors.cyan[600],
+        foreground: colors.white
+      },
+      accent: {
+        DEFAULT: colors.slate[200],
+        foreground: colors.slate[900],
+        hover: colors.slate[300],
+        active: colors.slate[400]
+      },
+      destructive: {
+        DEFAULT: colors.rose[500],
+        foreground: colors.white
+      },
+      warning: {
+        DEFAULT: colors.amber[400],
+        foreground: colors.black
+      },
+      success: {
+        DEFAULT: colors.emerald[500],
+        foreground: colors.black
+      }
+    },
+    role: {
+      paired: {
+        background: {
+          DEFAULT: colors.slate[900],
+          foreground: colors.slate[50]
+        },
+        muted: {
+          DEFAULT: colors.slate[800],
+          foreground: colors.slate[400]
+        },
+        surface: {
+          DEFAULT: colors.slate[700],
+          foreground: colors.slate[300]
+        },
+        "surface-1": {
+          DEFAULT: colors.slate[600],
+          foreground: colors.slate[200]
+        }
+      },
+      single: {
+        foreground: colors.slate[50],
+        border: {
+          DEFAULT: rgba(colors.slate[50], 0.15)
+        },
+        input: {
+          DEFAULT: colors.slate[900],
+          hover: colors.slate[800]
+        },
+        ring: rgba(colors.cyan[400], 0.25)
+      }
+    }
+  }
+};
+var theme6 = { light: light6, dark: dark6 };
+var cyan_ink_default = theme6;
+
+// src/themes/cyan-red.ts
+var light7 = {
   colors: {
     intent: {
       primary: {
@@ -1722,7 +2084,7 @@ var light4 = {
     }
   }
 };
-var dark4 = {
+var dark7 = {
   colors: {
     intent: {
       primary: {
@@ -1779,11 +2141,11 @@ var dark4 = {
     }
   }
 };
-var theme4 = { light: light4, dark: dark4 };
-var cyan_red_default = theme4;
+var theme7 = { light: light7, dark: dark7 };
+var cyan_red_default = theme7;
 
 // src/themes/cyan-slate.ts
-var light5 = {
+var light8 = {
   colors: {
     intent: {
       primary: {
@@ -1840,7 +2202,7 @@ var light5 = {
     }
   }
 };
-var dark5 = {
+var dark8 = {
   colors: {
     intent: {
       primary: {
@@ -1897,11 +2259,129 @@ var dark5 = {
     }
   }
 };
-var theme5 = { light: light5, dark: dark5 };
-var cyan_slate_default = theme5;
+var theme8 = { light: light8, dark: dark8 };
+var cyan_slate_default = theme8;
+
+// src/themes/cyan-violet.ts
+var light9 = {
+  colors: {
+    intent: {
+      primary: {
+        DEFAULT: colors.cyan[600],
+        foreground: colors.white
+      },
+      accent: {
+        DEFAULT: colors.violet[800],
+        foreground: colors.white
+      },
+      destructive: {
+        DEFAULT: colors.rose[600],
+        foreground: colors.white
+      },
+      warning: {
+        DEFAULT: colors.amber[500],
+        foreground: colors.white
+      },
+      success: {
+        DEFAULT: colors.emerald[600],
+        foreground: colors.white
+      }
+    },
+    role: {
+      paired: {
+        background: {
+          DEFAULT: colors.white,
+          foreground: colors.gray[900]
+        },
+        muted: {
+          DEFAULT: colors.gray[100],
+          foreground: colors.gray[500]
+        },
+        surface: {
+          DEFAULT: colors.gray[200],
+          foreground: colors.gray[900]
+        },
+        "surface-1": {
+          DEFAULT: colors.gray[300],
+          foreground: colors.gray[900]
+        }
+      },
+      single: {
+        foreground: colors.gray[900],
+        border: {
+          DEFAULT: rgba(colors.gray[900], 0.15)
+        },
+        input: {
+          DEFAULT: colors.white,
+          hover: colors.gray[50]
+        },
+        ring: rgba(colors.cyan[600], 0.2)
+      }
+    }
+  }
+};
+var dark9 = {
+  colors: {
+    intent: {
+      primary: {
+        DEFAULT: colors.cyan[600],
+        foreground: colors.white
+      },
+      accent: {
+        DEFAULT: colors.violet[300],
+        foreground: colors.violet[950]
+      },
+      destructive: {
+        DEFAULT: colors.rose[500],
+        foreground: colors.white
+      },
+      warning: {
+        DEFAULT: colors.amber[400],
+        foreground: colors.black
+      },
+      success: {
+        DEFAULT: colors.emerald[500],
+        foreground: colors.black
+      }
+    },
+    role: {
+      paired: {
+        background: {
+          DEFAULT: colors.gray[900],
+          foreground: colors.gray[50]
+        },
+        muted: {
+          DEFAULT: colors.gray[800],
+          foreground: colors.gray[400]
+        },
+        surface: {
+          DEFAULT: colors.gray[700],
+          foreground: colors.gray[300]
+        },
+        "surface-1": {
+          DEFAULT: colors.gray[600],
+          foreground: colors.gray[200]
+        }
+      },
+      single: {
+        foreground: colors.gray[50],
+        border: {
+          DEFAULT: rgba(colors.gray[50], 0.15)
+        },
+        input: {
+          DEFAULT: colors.gray[900],
+          hover: colors.gray[800]
+        },
+        ring: rgba(colors.cyan[400], 0.25)
+      }
+    }
+  }
+};
+var theme9 = { light: light9, dark: dark9 };
+var cyan_violet_default = theme9;
 
 // src/themes/disco.ts
-var light6 = {
+var light10 = {
   colors: {
     intent: {
       primary: {
@@ -1958,7 +2438,7 @@ var light6 = {
     }
   }
 };
-var dark6 = {
+var dark10 = {
   colors: {
     intent: {
       primary: {
@@ -2015,11 +2495,11 @@ var dark6 = {
     }
   }
 };
-var theme6 = { light: light6, dark: dark6 };
-var disco_default = theme6;
+var theme10 = { light: light10, dark: dark10 };
+var disco_default = theme10;
 
 // src/themes/electric-lemonade.ts
-var light7 = {
+var light11 = {
   colors: {
     intent: {
       primary: {
@@ -2076,7 +2556,7 @@ var light7 = {
     }
   }
 };
-var dark7 = {
+var dark11 = {
   colors: {
     intent: {
       primary: {
@@ -2133,11 +2613,11 @@ var dark7 = {
     }
   }
 };
-var theme7 = { light: light7, dark: dark7 };
-var electric_lemonade_default = theme7;
+var theme11 = { light: light11, dark: dark11 };
+var electric_lemonade_default = theme11;
 
 // src/themes/emerald-amber-forest.ts
-var light8 = {
+var light12 = {
   colors: {
     intent: {
       primary: {
@@ -2194,7 +2674,7 @@ var light8 = {
     }
   }
 };
-var dark8 = {
+var dark12 = {
   colors: {
     intent: {
       primary: {
@@ -2251,11 +2731,11 @@ var dark8 = {
     }
   }
 };
-var theme8 = { light: light8, dark: dark8 };
-var emerald_amber_forest_default = theme8;
+var theme12 = { light: light12, dark: dark12 };
+var emerald_amber_forest_default = theme12;
 
 // src/themes/emerald-pink.ts
-var light9 = {
+var light13 = {
   colors: {
     intent: {
       primary: {
@@ -2312,7 +2792,7 @@ var light9 = {
     }
   }
 };
-var dark9 = {
+var dark13 = {
   colors: {
     intent: {
       primary: {
@@ -2369,11 +2849,11 @@ var dark9 = {
     }
   }
 };
-var theme9 = { light: light9, dark: dark9 };
-var emerald_pink_default = theme9;
+var theme13 = { light: light13, dark: dark13 };
+var emerald_pink_default = theme13;
 
 // src/themes/fuchsia-emerald.ts
-var light10 = {
+var light14 = {
   colors: {
     intent: {
       primary: {
@@ -2430,7 +2910,7 @@ var light10 = {
     }
   }
 };
-var dark10 = {
+var dark14 = {
   colors: {
     intent: {
       primary: {
@@ -2487,11 +2967,11 @@ var dark10 = {
     }
   }
 };
-var theme10 = { light: light10, dark: dark10 };
-var fuchsia_emerald_default = theme10;
+var theme14 = { light: light14, dark: dark14 };
+var fuchsia_emerald_default = theme14;
 
 // src/themes/gray.ts
-var theme11 = {
+var theme15 = {
   light: {
     colors: {
       intent: {
@@ -2579,12 +3059,12 @@ var theme11 = {
     }
   }
 };
-var gray_default = theme11;
+var gray_default = theme15;
 
 // src/themes/hummingbird.ts
 var pink = "#f6329b";
 var mint = "#5deab5";
-var light11 = {
+var light15 = {
   colors: {
     intent: {
       primary: {
@@ -2641,7 +3121,7 @@ var light11 = {
     }
   }
 };
-var dark11 = {
+var dark15 = {
   colors: {
     intent: {
       primary: {
@@ -2698,11 +3178,11 @@ var dark11 = {
     }
   }
 };
-var theme12 = { light: light11, dark: dark11 };
-var hummingbird_default = theme12;
+var theme16 = { light: light15, dark: dark15 };
+var hummingbird_default = theme16;
 
 // src/themes/indigo-amber.ts
-var light12 = {
+var light16 = {
   colors: {
     intent: {
       primary: {
@@ -2759,7 +3239,7 @@ var light12 = {
     }
   }
 };
-var dark12 = {
+var dark16 = {
   colors: {
     intent: {
       primary: {
@@ -2816,11 +3296,11 @@ var dark12 = {
     }
   }
 };
-var theme13 = { light: light12, dark: dark12 };
-var indigo_amber_default = theme13;
+var theme17 = { light: light16, dark: dark16 };
+var indigo_amber_default = theme17;
 
 // src/themes/lime-fuchsia-neon.ts
-var light13 = {
+var light17 = {
   colors: {
     intent: {
       primary: {
@@ -2877,7 +3357,7 @@ var light13 = {
     }
   }
 };
-var dark13 = {
+var dark17 = {
   colors: {
     intent: {
       primary: {
@@ -2934,11 +3414,11 @@ var dark13 = {
     }
   }
 };
-var theme14 = { light: light13, dark: dark13 };
-var lime_fuchsia_neon_default = theme14;
+var theme18 = { light: light17, dark: dark17 };
+var lime_fuchsia_neon_default = theme18;
 
 // src/themes/mauve.ts
-var theme15 = {
+var theme19 = {
   light: {
     colors: {
       intent: {
@@ -3008,10 +3488,10 @@ var theme15 = {
     }
   }
 };
-var mauve_default = theme15;
+var mauve_default = theme19;
 
 // src/themes/mauve-lime-electric.ts
-var light14 = {
+var light18 = {
   colors: {
     intent: {
       primary: {
@@ -3068,7 +3548,7 @@ var light14 = {
     }
   }
 };
-var dark14 = {
+var dark18 = {
   colors: {
     intent: {
       primary: {
@@ -3125,11 +3605,11 @@ var dark14 = {
     }
   }
 };
-var theme16 = { light: light14, dark: dark14 };
-var mauve_lime_electric_default = theme16;
+var theme20 = { light: light18, dark: dark18 };
+var mauve_lime_electric_default = theme20;
 
 // src/themes/mauve-teal.ts
-var light15 = {
+var light19 = {
   colors: {
     intent: {
       primary: {
@@ -3186,7 +3666,7 @@ var light15 = {
     }
   }
 };
-var dark15 = {
+var dark19 = {
   colors: {
     intent: {
       primary: {
@@ -3243,8 +3723,8 @@ var dark15 = {
     }
   }
 };
-var theme17 = { light: light15, dark: dark15 };
-var mauve_teal_default = theme17;
+var theme21 = { light: light19, dark: dark19 };
+var mauve_teal_default = theme21;
 
 // src/themes/mint-graphite.ts
 var pine = "#2f7d5b";
@@ -3268,7 +3748,7 @@ var graphite = {
   800: "#262a29",
   900: "#17191a"
 };
-var light16 = {
+var light20 = {
   colors: {
     intent: {
       primary: {
@@ -3325,7 +3805,7 @@ var light16 = {
     }
   }
 };
-var dark16 = {
+var dark20 = {
   colors: {
     intent: {
       primary: {
@@ -3382,11 +3862,11 @@ var dark16 = {
     }
   }
 };
-var theme18 = { light: light16, dark: dark16 };
-var mint_graphite_default = theme18;
+var theme22 = { light: light20, dark: dark20 };
+var mint_graphite_default = theme22;
 
 // src/themes/mist.ts
-var theme19 = {
+var theme23 = {
   light: {
     colors: {
       intent: {
@@ -3456,10 +3936,10 @@ var theme19 = {
     }
   }
 };
-var mist_default = theme19;
+var mist_default = theme23;
 
 // src/themes/mist-indigo-fjord.ts
-var light17 = {
+var light21 = {
   colors: {
     intent: {
       primary: {
@@ -3516,7 +3996,7 @@ var light17 = {
     }
   }
 };
-var dark17 = {
+var dark21 = {
   colors: {
     intent: {
       primary: {
@@ -3573,11 +4053,11 @@ var dark17 = {
     }
   }
 };
-var theme20 = { light: light17, dark: dark17 };
-var mist_indigo_fjord_default = theme20;
+var theme24 = { light: light21, dark: dark21 };
+var mist_indigo_fjord_default = theme24;
 
 // src/themes/mist-violet-aurora.ts
-var light18 = {
+var light22 = {
   colors: {
     intent: {
       primary: {
@@ -3634,7 +4114,7 @@ var light18 = {
     }
   }
 };
-var dark18 = {
+var dark22 = {
   colors: {
     intent: {
       primary: {
@@ -3691,11 +4171,11 @@ var dark18 = {
     }
   }
 };
-var theme21 = { light: light18, dark: dark18 };
-var mist_violet_aurora_default = theme21;
+var theme25 = { light: light22, dark: dark22 };
+var mist_violet_aurora_default = theme25;
 
 // src/themes/monokai-cyan.ts
-var light19 = {
+var light23 = {
   colors: {
     intent: {
       primary: {
@@ -3752,7 +4232,7 @@ var light19 = {
     }
   }
 };
-var dark19 = {
+var dark23 = {
   colors: {
     intent: {
       primary: {
@@ -3809,11 +4289,11 @@ var dark19 = {
     }
   }
 };
-var theme22 = { light: light19, dark: dark19 };
-var monokai_cyan_default = theme22;
+var theme26 = { light: light23, dark: dark23 };
+var monokai_cyan_default = theme26;
 
 // src/themes/monokai-green.ts
-var light20 = {
+var light24 = {
   colors: {
     intent: {
       primary: {
@@ -3870,7 +4350,7 @@ var light20 = {
     }
   }
 };
-var dark20 = {
+var dark24 = {
   colors: {
     intent: {
       primary: {
@@ -3927,11 +4407,11 @@ var dark20 = {
     }
   }
 };
-var theme23 = { light: light20, dark: dark20 };
-var monokai_green_default = theme23;
+var theme27 = { light: light24, dark: dark24 };
+var monokai_green_default = theme27;
 
 // src/themes/monokai-pink.ts
-var light21 = {
+var light25 = {
   colors: {
     intent: {
       primary: {
@@ -3988,7 +4468,7 @@ var light21 = {
     }
   }
 };
-var dark21 = {
+var dark25 = {
   colors: {
     intent: {
       primary: {
@@ -4045,11 +4525,11 @@ var dark21 = {
     }
   }
 };
-var theme24 = { light: light21, dark: dark21 };
-var monokai_pink_default = theme24;
+var theme28 = { light: light25, dark: dark25 };
+var monokai_pink_default = theme28;
 
 // src/themes/nebula.ts
-var light22 = {
+var light26 = {
   colors: {
     intent: {
       primary: {
@@ -4106,7 +4586,7 @@ var light22 = {
     }
   }
 };
-var dark22 = {
+var dark26 = {
   colors: {
     intent: {
       primary: {
@@ -4163,8 +4643,8 @@ var dark22 = {
     }
   }
 };
-var theme25 = { light: light22, dark: dark22 };
-var nebula_default = theme25;
+var theme29 = { light: light26, dark: dark26 };
+var nebula_default = theme29;
 
 // src/themes/night-candy.ts
 var lime = colors.lime[300];
@@ -4188,7 +4668,7 @@ var dawn = {
   500: "#6d6989",
   900: "#14122a"
 };
-var light23 = {
+var light27 = {
   colors: {
     intent: {
       primary: {
@@ -4245,7 +4725,7 @@ var light23 = {
     }
   }
 };
-var dark23 = {
+var dark27 = {
   colors: {
     intent: {
       primary: {
@@ -4302,11 +4782,11 @@ var dark23 = {
     }
   }
 };
-var theme26 = { light: light23, dark: dark23 };
-var night_candy_default = theme26;
+var theme30 = { light: light27, dark: dark27 };
+var night_candy_default = theme30;
 
 // src/themes/old-glory.ts
-var light24 = {
+var light28 = {
   colors: {
     intent: {
       primary: {
@@ -4363,7 +4843,7 @@ var light24 = {
     }
   }
 };
-var dark24 = {
+var dark28 = {
   colors: {
     intent: {
       primary: {
@@ -4420,11 +4900,11 @@ var dark24 = {
     }
   }
 };
-var theme27 = { light: light24, dark: dark24 };
-var old_glory_default = theme27;
+var theme31 = { light: light28, dark: dark28 };
+var old_glory_default = theme31;
 
 // src/themes/olive.ts
-var theme28 = {
+var theme32 = {
   light: {
     colors: {
       intent: {
@@ -4494,10 +4974,10 @@ var theme28 = {
     }
   }
 };
-var olive_default = theme28;
+var olive_default = theme32;
 
 // src/themes/olive-amber-safari.ts
-var light25 = {
+var light29 = {
   colors: {
     intent: {
       primary: {
@@ -4554,7 +5034,7 @@ var light25 = {
     }
   }
 };
-var dark25 = {
+var dark29 = {
   colors: {
     intent: {
       primary: {
@@ -4611,11 +5091,11 @@ var dark25 = {
     }
   }
 };
-var theme29 = { light: light25, dark: dark25 };
-var olive_amber_safari_default = theme29;
+var theme33 = { light: light29, dark: dark29 };
+var olive_amber_safari_default = theme33;
 
 // src/themes/orange-pink-sunset.ts
-var light26 = {
+var light30 = {
   colors: {
     intent: {
       primary: {
@@ -4672,7 +5152,7 @@ var light26 = {
     }
   }
 };
-var dark26 = {
+var dark30 = {
   colors: {
     intent: {
       primary: {
@@ -4729,11 +5209,11 @@ var dark26 = {
     }
   }
 };
-var theme30 = { light: light26, dark: dark26 };
-var orange_pink_sunset_default = theme30;
+var theme34 = { light: light30, dark: dark30 };
+var orange_pink_sunset_default = theme34;
 
 // src/themes/peacock.ts
-var light27 = {
+var light31 = {
   colors: {
     intent: {
       primary: {
@@ -4790,7 +5270,7 @@ var light27 = {
     }
   }
 };
-var dark27 = {
+var dark31 = {
   colors: {
     intent: {
       primary: {
@@ -4847,11 +5327,11 @@ var dark27 = {
     }
   }
 };
-var theme31 = { light: light27, dark: dark27 };
-var peacock_default = theme31;
+var theme35 = { light: light31, dark: dark31 };
+var peacock_default = theme35;
 
 // src/themes/pink-emerald.ts
-var light28 = {
+var light32 = {
   colors: {
     intent: {
       primary: {
@@ -4908,7 +5388,7 @@ var light28 = {
     }
   }
 };
-var dark28 = {
+var dark32 = {
   colors: {
     intent: {
       primary: {
@@ -4965,11 +5445,11 @@ var dark28 = {
     }
   }
 };
-var theme32 = { light: light28, dark: dark28 };
-var pink_emerald_default = theme32;
+var theme36 = { light: light32, dark: dark32 };
+var pink_emerald_default = theme36;
 
 // src/themes/pink-teal.ts
-var light29 = {
+var light33 = {
   colors: {
     intent: {
       primary: {
@@ -5026,7 +5506,7 @@ var light29 = {
     }
   }
 };
-var dark29 = {
+var dark33 = {
   colors: {
     intent: {
       primary: {
@@ -5083,11 +5563,11 @@ var dark29 = {
     }
   }
 };
-var theme33 = { light: light29, dark: dark29 };
-var pink_teal_default = theme33;
+var theme37 = { light: light33, dark: dark33 };
+var pink_teal_default = theme37;
 
 // src/themes/purple-yellow.ts
-var light30 = {
+var light34 = {
   colors: {
     intent: {
       primary: {
@@ -5144,7 +5624,7 @@ var light30 = {
     }
   }
 };
-var dark30 = {
+var dark34 = {
   colors: {
     intent: {
       primary: {
@@ -5201,11 +5681,11 @@ var dark30 = {
     }
   }
 };
-var theme34 = { light: light30, dark: dark30 };
-var purple_yellow_default = theme34;
+var theme38 = { light: light34, dark: dark34 };
+var purple_yellow_default = theme38;
 
 // src/themes/rainbow.ts
-var light31 = {
+var light35 = {
   colors: {
     intent: {
       primary: {
@@ -5267,7 +5747,7 @@ var light31 = {
     }
   }
 };
-var dark31 = {
+var dark35 = {
   colors: {
     intent: {
       primary: {
@@ -5324,11 +5804,11 @@ var dark31 = {
     }
   }
 };
-var theme35 = { light: light31, dark: dark31 };
-var rainbow_default = theme35;
+var theme39 = { light: light35, dark: dark35 };
+var rainbow_default = theme39;
 
 // src/themes/red-blue.ts
-var light32 = {
+var light36 = {
   colors: {
     intent: {
       primary: {
@@ -5385,7 +5865,7 @@ var light32 = {
     }
   }
 };
-var dark32 = {
+var dark36 = {
   colors: {
     intent: {
       primary: {
@@ -5442,11 +5922,11 @@ var dark32 = {
     }
   }
 };
-var theme36 = { light: light32, dark: dark32 };
-var red_blue_default = theme36;
+var theme40 = { light: light36, dark: dark36 };
+var red_blue_default = theme40;
 
 // src/themes/red-cyan.ts
-var light33 = {
+var light37 = {
   colors: {
     intent: {
       primary: {
@@ -5503,7 +5983,7 @@ var light33 = {
     }
   }
 };
-var dark33 = {
+var dark37 = {
   colors: {
     intent: {
       primary: {
@@ -5560,11 +6040,11 @@ var dark33 = {
     }
   }
 };
-var theme37 = { light: light33, dark: dark33 };
-var red_cyan_default = theme37;
+var theme41 = { light: light37, dark: dark37 };
+var red_cyan_default = theme41;
 
 // src/themes/red-sky.ts
-var light34 = {
+var light38 = {
   colors: {
     intent: {
       primary: {
@@ -5621,7 +6101,7 @@ var light34 = {
     }
   }
 };
-var dark34 = {
+var dark38 = {
   colors: {
     intent: {
       primary: {
@@ -5678,11 +6158,11 @@ var dark34 = {
     }
   }
 };
-var theme38 = { light: light34, dark: dark34 };
-var red_sky_default = theme38;
+var theme42 = { light: light38, dark: dark38 };
+var red_sky_default = theme42;
 
 // src/themes/red-sky-slate.ts
-var light35 = {
+var light39 = {
   colors: {
     intent: {
       primary: {
@@ -5739,7 +6219,7 @@ var light35 = {
     }
   }
 };
-var dark35 = {
+var dark39 = {
   colors: {
     intent: {
       primary: {
@@ -5796,11 +6276,11 @@ var dark35 = {
     }
   }
 };
-var theme39 = { light: light35, dark: dark35 };
-var red_sky_slate_default = theme39;
+var theme43 = { light: light39, dark: dark39 };
+var red_sky_slate_default = theme43;
 
 // src/themes/rose-teal.ts
-var light36 = {
+var light40 = {
   colors: {
     intent: {
       primary: {
@@ -5857,7 +6337,7 @@ var light36 = {
     }
   }
 };
-var dark36 = {
+var dark40 = {
   colors: {
     intent: {
       primary: {
@@ -5914,11 +6394,11 @@ var dark36 = {
     }
   }
 };
-var theme40 = { light: light36, dark: dark36 };
-var rose_teal_default = theme40;
+var theme44 = { light: light40, dark: dark40 };
+var rose_teal_default = theme44;
 
 // src/themes/sky-amber.ts
-var light37 = {
+var light41 = {
   colors: {
     intent: {
       primary: {
@@ -5975,7 +6455,7 @@ var light37 = {
     }
   }
 };
-var dark37 = {
+var dark41 = {
   colors: {
     intent: {
       primary: {
@@ -6032,11 +6512,11 @@ var dark37 = {
     }
   }
 };
-var theme41 = { light: light37, dark: dark37 };
-var sky_amber_default = theme41;
+var theme45 = { light: light41, dark: dark41 };
+var sky_amber_default = theme45;
 
 // src/themes/slate-cyan.ts
-var light38 = {
+var light42 = {
   colors: {
     intent: {
       primary: {
@@ -6093,7 +6573,7 @@ var light38 = {
     }
   }
 };
-var dark38 = {
+var dark42 = {
   colors: {
     intent: {
       primary: {
@@ -6150,11 +6630,11 @@ var dark38 = {
     }
   }
 };
-var theme42 = { light: light38, dark: dark38 };
-var slate_cyan_default = theme42;
+var theme46 = { light: light42, dark: dark42 };
+var slate_cyan_default = theme46;
 
 // src/themes/slate-teal-ocean.ts
-var light39 = {
+var light43 = {
   colors: {
     intent: {
       primary: {
@@ -6211,7 +6691,7 @@ var light39 = {
     }
   }
 };
-var dark39 = {
+var dark43 = {
   colors: {
     intent: {
       primary: {
@@ -6268,11 +6748,11 @@ var dark39 = {
     }
   }
 };
-var theme43 = { light: light39, dark: dark39 };
-var slate_teal_ocean_default = theme43;
+var theme47 = { light: light43, dark: dark43 };
+var slate_teal_ocean_default = theme47;
 
 // src/themes/stone.ts
-var theme44 = {
+var theme48 = {
   light: {
     colors: {
       intent: {
@@ -6366,10 +6846,10 @@ var theme44 = {
     }
   }
 };
-var stone_default = theme44;
+var stone_default = theme48;
 
 // src/themes/stone-orange-earth.ts
-var light40 = {
+var light44 = {
   colors: {
     intent: {
       primary: {
@@ -6426,7 +6906,7 @@ var light40 = {
     }
   }
 };
-var dark40 = {
+var dark44 = {
   colors: {
     intent: {
       primary: {
@@ -6483,11 +6963,11 @@ var dark40 = {
     }
   }
 };
-var theme45 = { light: light40, dark: dark40 };
-var stone_orange_earth_default = theme45;
+var theme49 = { light: light44, dark: dark44 };
+var stone_orange_earth_default = theme49;
 
 // src/themes/stone-teal-oasis.ts
-var light41 = {
+var light45 = {
   colors: {
     intent: {
       primary: {
@@ -6544,7 +7024,7 @@ var light41 = {
     }
   }
 };
-var dark41 = {
+var dark45 = {
   colors: {
     intent: {
       primary: {
@@ -6601,11 +7081,11 @@ var dark41 = {
     }
   }
 };
-var theme46 = { light: light41, dark: dark41 };
-var stone_teal_oasis_default = theme46;
+var theme50 = { light: light45, dark: dark45 };
+var stone_teal_oasis_default = theme50;
 
 // src/themes/taupe.ts
-var theme47 = {
+var theme51 = {
   light: {
     colors: {
       intent: {
@@ -6675,10 +7155,10 @@ var theme47 = {
     }
   }
 };
-var taupe_default = theme47;
+var taupe_default = theme51;
 
 // src/themes/taupe-olive-clay.ts
-var light42 = {
+var light46 = {
   colors: {
     intent: {
       primary: {
@@ -6735,7 +7215,7 @@ var light42 = {
     }
   }
 };
-var dark42 = {
+var dark46 = {
   colors: {
     intent: {
       primary: {
@@ -6792,11 +7272,11 @@ var dark42 = {
     }
   }
 };
-var theme48 = { light: light42, dark: dark42 };
-var taupe_olive_clay_default = theme48;
+var theme52 = { light: light46, dark: dark46 };
+var taupe_olive_clay_default = theme52;
 
 // src/themes/taupe-rose-blush.ts
-var light43 = {
+var light47 = {
   colors: {
     intent: {
       primary: {
@@ -6853,7 +7333,7 @@ var light43 = {
     }
   }
 };
-var dark43 = {
+var dark47 = {
   colors: {
     intent: {
       primary: {
@@ -6910,11 +7390,11 @@ var dark43 = {
     }
   }
 };
-var theme49 = { light: light43, dark: dark43 };
-var taupe_rose_blush_default = theme49;
+var theme53 = { light: light47, dark: dark47 };
+var taupe_rose_blush_default = theme53;
 
 // src/themes/teal-rose.ts
-var light44 = {
+var light48 = {
   colors: {
     intent: {
       primary: {
@@ -6971,7 +7451,7 @@ var light44 = {
     }
   }
 };
-var dark44 = {
+var dark48 = {
   colors: {
     intent: {
       primary: {
@@ -7028,11 +7508,11 @@ var dark44 = {
     }
   }
 };
-var theme50 = { light: light44, dark: dark44 };
-var teal_rose_default = theme50;
+var theme54 = { light: light48, dark: dark48 };
+var teal_rose_default = theme54;
 
 // src/themes/velvet.ts
-var light45 = {
+var light49 = {
   colors: {
     intent: {
       primary: {
@@ -7089,7 +7569,7 @@ var light45 = {
     }
   }
 };
-var dark45 = {
+var dark49 = {
   colors: {
     intent: {
       primary: {
@@ -7146,11 +7626,11 @@ var dark45 = {
     }
   }
 };
-var theme51 = { light: light45, dark: dark45 };
-var velvet_default = theme51;
+var theme55 = { light: light49, dark: dark49 };
+var velvet_default = theme55;
 
 // src/themes/violet-lime.ts
-var light46 = {
+var light50 = {
   colors: {
     intent: {
       primary: {
@@ -7207,7 +7687,7 @@ var light46 = {
     }
   }
 };
-var dark46 = {
+var dark50 = {
   colors: {
     intent: {
       primary: {
@@ -7264,11 +7744,11 @@ var dark46 = {
     }
   }
 };
-var theme52 = { light: light46, dark: dark46 };
-var violet_lime_default = theme52;
+var theme56 = { light: light50, dark: dark50 };
+var violet_lime_default = theme56;
 
 // src/themes/violet-rose-dusk.ts
-var light47 = {
+var light51 = {
   colors: {
     intent: {
       primary: {
@@ -7325,7 +7805,7 @@ var light47 = {
     }
   }
 };
-var dark47 = {
+var dark51 = {
   colors: {
     intent: {
       primary: {
@@ -7382,8 +7862,8 @@ var dark47 = {
     }
   }
 };
-var theme53 = { light: light47, dark: dark47 };
-var violet_rose_dusk_default = theme53;
+var theme57 = { light: light51, dark: dark51 };
+var violet_rose_dusk_default = theme57;
 
 // src/themes/watermelon.ts
 var pink2 = "#f6329b";
@@ -7406,7 +7886,7 @@ var flesh = {
   800: "#36202e",
   900: "#251521"
 };
-var light48 = {
+var light52 = {
   colors: {
     intent: {
       primary: {
@@ -7463,7 +7943,7 @@ var light48 = {
     }
   }
 };
-var dark48 = {
+var dark52 = {
   colors: {
     intent: {
       primary: {
@@ -7520,11 +8000,11 @@ var dark48 = {
     }
   }
 };
-var theme54 = { light: light48, dark: dark48 };
-var watermelon_default = theme54;
+var theme58 = { light: light52, dark: dark52 };
+var watermelon_default = theme58;
 
 // src/themes/zinc.ts
-var theme55 = {
+var theme59 = {
   light: {
     colors: {
       intent: {
@@ -7612,15 +8092,19 @@ var theme55 = {
     }
   }
 };
-var zinc_default = theme55;
+var zinc_default = theme59;
 
 // src/themes/mod.ts
 var themeNames = [
   "amber-olive-safari",
   "blue-orange",
   "coral-amber",
+  "cyan-amber",
+  "cyan-fuchsia",
+  "cyan-ink",
   "cyan-red",
   "cyan-slate",
+  "cyan-violet",
   "disco",
   "electric-lemonade",
   "emerald-amber-forest",
@@ -7676,8 +8160,12 @@ var bundledThemes = {
   amberOliveSafari: amber_olive_safari_default,
   blueOrange: blue_orange_default,
   coralAmber: coral_amber_default,
+  cyanAmber: cyan_amber_default,
+  cyanFuchsia: cyan_fuchsia_default,
+  cyanInk: cyan_ink_default,
   cyanRed: cyan_red_default,
   cyanSlate: cyan_slate_default,
+  cyanViolet: cyan_violet_default,
   disco: disco_default,
   electricLemonade: electric_lemonade_default,
   emeraldAmberForest: emerald_amber_forest_default,
