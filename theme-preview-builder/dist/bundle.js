@@ -4,7 +4,15 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// node_modules/.pnpm/@marianmeres+vanilla@1.10.0/node_modules/@marianmeres/vanilla/dist/vanilla.js
+// node_modules/.pnpm/@marianmeres+vanilla@1.10.1/node_modules/@marianmeres/vanilla/dist/vanilla.js
+var __rewriteRelativeImportExtension = function(path, preserveJsx) {
+  if (typeof path === "string" && /^\.\.?\//.test(path)) {
+    return path.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+?)?)\.([cm]?)ts$/i, function(m, tsx, d, ext, cm) {
+      return tsx ? preserveJsx ? ".jsx" : ".js" : d && (!ext || !cm) ? m : d + ext + "." + cm.toLowerCase() + "js";
+    });
+  }
+  return path;
+};
 var MAX_UPDATE_DEPTH = 1e3;
 var Scheduler = /* @__PURE__ */ (() => {
   const queues = {
@@ -269,7 +277,7 @@ function loadComponent(url) {
         return {};
       const blobUrl = URL.createObjectURL(new Blob([script.textContent ?? ""], { type: "text/javascript" }));
       try {
-        return await import(blobUrl);
+        return await import(__rewriteRelativeImportExtension(blobUrl));
       } finally {
         URL.revokeObjectURL(blobUrl);
       }
