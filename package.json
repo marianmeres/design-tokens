@@ -87,7 +87,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
     "@marianmeres/bundle": "^1.0.0",
-    "@marianmeres/vanilla": "^1.10.0",
+    "@marianmeres/vanilla": "^1.10.1",
     "@types/node": "^26.6.6",
     "typescript": "^7.0.2"
   }
