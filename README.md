@@ -200,6 +200,46 @@ part of your build (e.g. a `prebuild` hook) rather than committing its output �
 way upstream theme improvements flow in with every dependency update. If you prefer
 committing it, add a CI check that regenerating leaves the file unchanged.
 
+## Checking a theme
+
+A schema can be valid and still paint wrong. If `surface-1` has the same colour as
+`muted`, a header band in `surface-1` disappears where it runs over a sidebar in `muted`.
+The generator cannot reject that, because the stylesheet is fine. `lintThemeSchema`
+reports it:
+
+```ts
+import { lintThemeSchema, mergeThemeSchema } from "@marianmeres/design-tokens";
+
+const theme = mergeThemeSchema(base, brand); // check what you actually paint
+const findings = lintThemeSchema(theme);
+// [{ rule: "fill-collapse", mode: "light",
+//    paths: ["colors.role.paired.muted", "colors.role.paired.surface-1"],
+//    measured: 0, threshold: 0.01, message: "[light] … are the same colour …" }]
+```
+
+It reports three things, and never throws on the schema:
+
+- `fill-collapse` — two of `background`, `muted`, `surface`, `surface-1` are closer than
+  `minFillDistance` (ΔE_OK, default `0.01`);
+- `border-invisible` — `border` drawn on a fill is below `minBorderContrast` (WCAG ratio,
+  default `1.15`);
+- `unresolvable` — a value it cannot measure (`var()`, `currentColor`, a translucent
+  `background`), so that an empty result always means "checked and clean".
+
+Equal fills can be deliberate (cards in the page's own colour), so keep the findings your
+UI depends on and ignore the rest:
+
+```ts
+const mine = findings.filter(
+	(f) =>
+		f.paths.includes("colors.role.paired.muted") &&
+		f.paths.includes("colors.role.paired.surface-1"),
+);
+if (mine.length) console.warn(mine.map((f) => f.message).join("\n"));
+```
+
+Every bundled theme passes at the defaults.
+
 ## Bundled themes
 
 ```ts

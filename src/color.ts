@@ -328,8 +328,11 @@ const toLinear = (c: number): number =>
 const toGamma = (c: number): number =>
 	c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
 
-/** Gamma-encoded sRGB → OKLab (Ottosson's transform, as specced in CSS Color 4). */
-function srgbToOklab(r: number, g: number, b: number): [number, number, number] {
+/**
+ * Gamma-encoded sRGB → OKLab (Ottosson's transform, as specced in CSS Color 4).
+ * Exported for `lint.ts`; not part of the package's public API.
+ */
+export function srgbToOklab(r: number, g: number, b: number): [number, number, number] {
 	const lr = toLinear(r);
 	const lg = toLinear(g);
 	const lb = toLinear(b);

@@ -125,6 +125,52 @@ const css = generateThemeCss(theme, "app-");
 
 ---
 
+### `lintThemeSchema(theme, options?)`
+
+Check a theme for colour problems the generator cannot see, because the stylesheet it would produce is valid: two fills painted the same colour, and a `border` that disappears on one of the fills. Returns a list of findings; **never throws on the schema**. Equal fills can be deliberate (cards in the page's own colour), and code applying a brand at runtime must not fail to paint over a design finding, so the caller decides which findings matter. The generator does not call it.
+
+Check the theme you actually paint: after `mergeThemeSchema` when you apply overrides.
+
+Rules, applied to `light` and, when present, `dark`:
+
+- `fill-collapse` — every pair of `background`, `muted`, `surface` and `surface-1` (when present) must be at least `minFillDistance` apart, measured as ΔE_OK (Euclidean distance in OKLab, as CSS Color 4 measures colour difference). Not WCAG contrast, which compares lightness only and scores two hues of equal lightness as the same. Extra `role.paired` keys (a `surface-2`) are not compared.
+- `border-invisible` — `border` composited over each fill must reach `minBorderContrast` (WCAG ratio) against that fill.
+- `unresolvable` — a value these rules read that cannot be measured: `var()`, `currentColor`, a `color-mix()` in a space other than `srgb` / `srgb-linear` / `oklab`, a missing value, or a translucent `background` (the colour under the page is unknown). Reported instead of skipped, so an empty result means the theme was checked and is clean.
+
+A translucent fill is blended over its mode's `background` before it is measured, the way it paints. A `color-mix()` of literal colours is evaluated and measured.
+
+**Parameters:**
+
+- `theme` (`ThemeSchema`) — The theme to check
+- `options` (`ThemeLintOptions`, optional)
+  - `minFillDistance` (`number`, optional) — Smallest ΔE_OK allowed between two fills. `0` turns the rule off. Default: `0.01`
+  - `minBorderContrast` (`number`, optional) — Smallest WCAG ratio for `border` over each fill. `0` turns the rule off. Default: `1.15`
+
+**Returns:** `ThemeLintFinding[]` — Light-mode findings first; empty when the theme is clean
+
+**Throws:** `TypeError` when an option is not a finite number `>= 0`. That is a programming error, never a property of the schema.
+
+Every bundled theme passes at the defaults. Their closest fills are `background` / `muted` at ΔE_OK 0.015, and their faintest border is 1.22:1.
+
+**Example:**
+
+```typescript
+import { lintThemeSchema, mergeThemeSchema } from "@marianmeres/design-tokens";
+
+const findings = lintThemeSchema(mergeThemeSchema(base, brand));
+// a header band in surface-1 is drawn over a sidebar in muted: that pair must differ
+const problems = findings.filter(
+	(f) =>
+		f.rule === "unresolvable" ||
+		(f.paths.includes("colors.role.paired.muted") &&
+			f.paths.includes("colors.role.paired.surface-1")),
+);
+for (const f of problems) console.warn(f.message);
+// [light] "colors.role.paired.muted" and "colors.role.paired.surface-1" are the same colour (ΔE_OK 0, minimum 0.01).
+```
+
+---
+
 ### `hexToRgb(hex)`
 
 Parse a hex color string to RGB components. Supports 3-digit (`#abc`) and 6-digit (`#aabbcc`) formats, with or without `#` prefix.
@@ -517,6 +563,50 @@ type ThemeFallback = TokenFallback | "supports";
 Legacy-engine strategy for a _stylesheet_. Adds `"supports"`: emit the `color-mix()` values normally, then repeat the affected tokens as precomputed literals inside `@supports not (color: color-mix(in oklab, red, blue))`. Modern engines are unaffected — the base block is byte-for-byte identical to `"none"` — while older ones get working colors.
 
 The guard is a _negated declaration test_ on purpose. A bare `@supports (color-mix(...))` is the `<general-enclosed>` production, which the spec requires to evaluate to false in every browser, so it would hand the fallback to modern engines too.
+
+---
+
+### `ThemeLintFinding`
+
+```typescript
+type ThemeLintFinding = {
+	rule: ThemeLintRule;
+	mode: "light" | "dark";
+	paths: string[];
+	measured?: number;
+	threshold?: number;
+	message: string;
+};
+```
+
+One problem reported by `lintThemeSchema`.
+
+- `paths` — the schema entries involved, e.g. `["colors.role.paired.muted", "colors.role.paired.surface-1"]`, or `["colors.role.single.border", "colors.role.paired.surface"]`. Always the entry, never its `.DEFAULT` leaf, so one path filters every rule's findings.
+- `measured` / `threshold` — ΔE_OK for `fill-collapse`, the WCAG ratio for `border-invisible`; `measured` fell below `threshold`. Absent for `unresolvable`.
+- `message` — human-readable, prefixed with the mode: `[dark] "colors.role.single.border" is barely visible on "colors.role.paired.surface" (contrast 1:1, minimum 1.15:1).`
+
+---
+
+### `ThemeLintOptions`
+
+```typescript
+type ThemeLintOptions = {
+	minFillDistance?: number; // default 0.01 (ΔE_OK)
+	minBorderContrast?: number; // default 1.15 (WCAG ratio)
+};
+```
+
+Thresholds for `lintThemeSchema`. `0` turns a rule off.
+
+---
+
+### `ThemeLintRule`
+
+```typescript
+type ThemeLintRule = "fill-collapse" | "border-invisible" | "unresolvable";
+```
+
+The rules `lintThemeSchema` applies; see there.
 
 ---
 

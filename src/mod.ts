@@ -15,6 +15,18 @@ export { generateThemeCss } from "./generate.ts";
 /** Merge sparse overrides over a complete base theme ("bundled theme X, but primary is indigo"). */
 export { mergeThemeSchema } from "./merge.ts";
 
+/** Check a theme for collapsed fills and an invisible border; reports, never throws. */
+export { lintThemeSchema } from "./lint.ts";
+
+/** A finding reported by {@link lintThemeSchema}. */
+export type { ThemeLintFinding } from "./lint.ts";
+
+/** Options accepted by {@link lintThemeSchema}. */
+export type { ThemeLintOptions } from "./lint.ts";
+
+/** The rules {@link lintThemeSchema} applies: `"fill-collapse"` | `"border-invisible"` | `"unresolvable"`. */
+export type { ThemeLintRule } from "./lint.ts";
+
 /** Convert a tokens record to a CSS declaration block string. */
 export { toCssString } from "./generate.ts";
 
