@@ -18,8 +18,23 @@ export type ColorPair = {
 /** Single color: either a plain string or an object with pseudo states */
 export type SingleColor = string | ColorValue;
 
-/** Known intent color keys */
+/**
+ * Known intent color keys (required). Two kinds: `primary` and `accent` are the
+ * brand, free to take any hue; `destructive`, `warning` and `success` are
+ * semantic, each meaning one thing in every theme.
+ */
 export type IntentColorKey = "primary" | "accent" | "destructive" | "warning" | "success";
+
+/**
+ * Known intent color keys (optional). `info` is the fourth semantic intent,
+ * neutral information: a state that is in hand, neither good news nor a
+ * warning. Optional in the type so a schema written before it existed still
+ * compiles; all bundled themes ship it. A schema without it generates no
+ * `info` tokens, so a consumer styling `info` for arbitrary schemas
+ * references them with a fallback, e.g.
+ * `var(--{prefix}color-info, var(--{prefix}color-accent))`.
+ */
+export type IntentOptionalKey = "info";
 
 /** Known role color keys (paired, required) */
 export type RolePairedKey = "background" | "muted" | "surface";
@@ -47,8 +62,8 @@ export type WithOptional<TKnown extends string, TValue> = Partial<
 
 /**
  * Helper: require some known keys, offer others as optional, and allow any
- * additional string keys. Used for collections like role.paired where certain
- * keys are mandatory and others are conventional but not required.
+ * additional string keys. Used for collections like `intent` and `role.paired`
+ * where certain keys are mandatory and others are conventional but not required.
  */
 export type WithKnown<
 	TRequired extends string,
@@ -68,14 +83,14 @@ export type WithKnown<
  * To override parts of an existing theme, use `mergeThemeSchema` with a
  * {@link ThemeSchemaOverrides} instead of passing a partial schema here.
  *
- * Defines intent colors (primary, accent, destructive, warning, success),
- * role paired colors (background, muted, surface required; surface-1 optional
- * — each with a foreground), and role single colors (foreground, border,
- * input, ring).
+ * Defines intent colors (primary, accent, destructive, warning, success
+ * required; info optional), role paired colors (background, muted, surface
+ * required; surface-1 optional — each with a foreground), and role single
+ * colors (foreground, border, input, ring).
  */
 export type TokenSchema = {
 	colors: {
-		intent: WithRequired<IntentColorKey, ColorPair>;
+		intent: WithKnown<IntentColorKey, IntentOptionalKey, ColorPair>;
 		role: {
 			paired: WithKnown<RolePairedKey, RolePairedOptionalKey, ColorPair>;
 			single: WithRequired<RoleSingleKey, SingleColor>;
@@ -90,12 +105,14 @@ export type TokenSchema = {
  * Deliberately carries no index signatures (unlike {@link TokenSchema}), so a
  * typo'd key in an override literal is a compile error instead of a silently
  * minted junk token. To introduce a genuinely new key, author it on the base
- * schema object (e.g. `{ ...base.light.colors.intent, info: … }`) rather than
- * through an override.
+ * schema object (e.g. `{ ...base.light.colors.intent, brand: … }`) rather than
+ * through an override. The same holds for a known optional key the base lacks
+ * (`info`, `surface-1`): an override replaces it where the base has it, and
+ * never adds it.
  */
 export type TokenSchemaOverrides = {
 	colors?: {
-		intent?: Partial<Record<IntentColorKey, ColorPair>>;
+		intent?: Partial<Record<IntentColorKey | IntentOptionalKey, ColorPair>>;
 		role?: {
 			paired?: Partial<Record<RolePairedKey | RolePairedOptionalKey, ColorPair>>;
 			single?: Partial<Record<RoleSingleKey, SingleColor>>;

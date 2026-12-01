@@ -104,6 +104,39 @@ test("validation - a ColorPair missing foreground names the path and key", () =>
 	}
 });
 
+test("validation - a malformed optional info entry gets the ColorPair error naming its path", () => {
+	const schema = {
+		...completeMode,
+		colors: {
+			...completeMode.colors,
+			intent: { ...completeMode.colors.intent, info: { DEFAULT: "#2563eb" } },
+		},
+	} as unknown as TokenSchema;
+	for (const fallback of ["none", "static"] as const) {
+		assert.throws(
+			() => generateCssTokens(schema, "my-", { fallback }),
+			(e: unknown) =>
+				e instanceof Error &&
+				e.message.includes(
+					`"colors.intent.info" must declare a string "foreground" (got undefined)`,
+				),
+		);
+	}
+	const asString = {
+		...completeMode,
+		colors: {
+			...completeMode.colors,
+			intent: { ...completeMode.colors.intent, info: "#2563eb" },
+		},
+	} as unknown as TokenSchema;
+	assert.throws(
+		() => generateCssTokens(asString, "my-"),
+		(e: unknown) =>
+			e instanceof Error &&
+			e.message.includes(`"colors.intent.info" must be an object`),
+	);
+});
+
 test("validation - non-string leaves are named with their actual value", () => {
 	const withBadDefault = structuredClone(completeMode) as unknown as {
 		colors: { intent: Record<string, unknown> };

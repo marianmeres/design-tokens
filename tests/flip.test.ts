@@ -300,6 +300,38 @@ test("bundled themes: the flipped ring is the new primary's colour at the ring's
 	}
 });
 
+// `info` is not a brand role: a flip leaves the entry where it is, so a derived flip
+// (violet-cyan) carries its source's `info` without declaring one.
+test("bundled themes: a flip leaves the optional info intent alone, in place", () => {
+	for (const [name, theme] of themes) {
+		const flipped = flipThemeSchema(theme);
+		for (const mode of ["light", "dark"] as const) {
+			const source = theme[mode];
+			const target = flipped[mode];
+			if (!source || !target) continue;
+			assert.ok(source.colors.intent.info, `${name} ${mode}: no info`);
+			assert.deepStrictEqual(
+				target.colors.intent.info,
+				source.colors.intent.info,
+				`${name} ${mode}`,
+			);
+			assert.deepStrictEqual(
+				Object.keys(target.colors.intent),
+				Object.keys(source.colors.intent),
+				`${name} ${mode}: key order`,
+			);
+		}
+	}
+	assert.deepStrictEqual(
+		bundledThemes.violetCyan.light.colors.intent.info,
+		bundledThemes.cyanViolet.light.colors.intent.info,
+	);
+	assert.deepStrictEqual(
+		bundledThemes.violetCyan.dark?.colors.intent.info,
+		bundledThemes.cyanViolet.dark?.colors.intent.info,
+	);
+});
+
 test("bundled themes: a flip introduces no lint finding", () => {
 	for (const [name, theme] of themes) {
 		assert.deepStrictEqual(lintThemeSchema(flipThemeSchema(theme)), [], name);

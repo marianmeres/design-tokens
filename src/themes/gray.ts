@@ -11,6 +11,7 @@ const theme: ThemeSchema = {
 				destructive: { DEFAULT: colors.gray[500], foreground: colors.white }, // gray-500, white
 				warning: { DEFAULT: colors.gray[400], foreground: colors.black }, // gray-400, black
 				success: { DEFAULT: colors.gray[500], foreground: colors.white }, // gray-500, white
+				info: { DEFAULT: colors.gray[500], foreground: colors.white }, // gray-500, white
 			},
 			role: {
 				paired: {
@@ -42,6 +43,7 @@ const theme: ThemeSchema = {
 				destructive: { DEFAULT: colors.gray[500], foreground: colors.white }, // gray-500, white
 				warning: { DEFAULT: colors.gray[400], foreground: colors.black }, // gray-400, black
 				success: { DEFAULT: colors.gray[500], foreground: colors.white }, // gray-500, white
+				info: { DEFAULT: colors.gray[500], foreground: colors.white }, // gray-500, white
 			},
 			role: {
 				paired: {

@@ -1,6 +1,7 @@
 import { rgba } from "../color.ts";
 import { colors } from "../colors.ts";
 import type { ThemeSchema } from "../types.ts";
+import { infoBlue08 } from "./_info.ts";
 
 // Coral amber — terracotta brick primary with a warm gold accent on peach-cream
 // surfaces. Neither signature color exists in the bundled palette (Tailwind's
@@ -56,6 +57,10 @@ const light = {
 			},
 			success: {
 				DEFAULT: colors.emerald[600],
+				foreground: colors.white,
+			},
+			info: {
+				DEFAULT: infoBlue08[600],
 				foreground: colors.white,
 			},
 		},
@@ -115,6 +120,10 @@ const dark = {
 			success: {
 				DEFAULT: colors.emerald[500],
 				foreground: colors.black,
+			},
+			info: {
+				DEFAULT: infoBlue08[500],
+				foreground: colors.white,
 			},
 		},
 		role: {

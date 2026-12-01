@@ -2,7 +2,6 @@
 // preview bundle carries both libraries — the builder UI is authored with it.
 export * from "@marianmeres/vanilla";
 
-export { colors } from "../../src/colors.ts";
 export { flipThemeSchema } from "../../src/flip.ts";
 export { generateCssTokens, toCssString } from "../../src/generate.ts";
 export * as themes from "../../src/themes/mod.ts";
@@ -15,10 +14,35 @@ export type {
 } from "../../src/types.ts";
 
 import { formatColor, parseColor, rgba } from "../../src/color.ts";
-import type { colors } from "../../src/colors.ts";
+import { colors } from "../../src/colors.ts";
+import { infoBlue08, infoBlue11 } from "../../src/themes/_info.ts";
 import type { SingleColor, ThemeSchema } from "../../src/types.ts";
 
-type ColorsMap = typeof colors;
+export { colors };
+
+/**
+ * Families the pickers offer beyond the Tailwind palette: the blues the bundled themes
+ * draw `info` in (`src/themes/_info.ts`). Keyed by the name a picker shows; `ref` is how
+ * a theme file spells the family.
+ */
+const EXTRA_FAMILIES = {
+	"info-blue-08": { ref: "infoBlue08", ramp: infoBlue08 },
+	"info-blue-11": { ref: "infoBlue11", ramp: infoBlue11 },
+} as const;
+
+/** A family is one colour (`black`, `white`) or a ramp of shades. */
+type ColorsMap = Record<string, string | Record<string, string>>;
+
+/**
+ * What the pickers look a colour up in: `colors` (first, so a hex both hold keeps its
+ * Tailwind name) and the extra families.
+ */
+export const palette: ColorsMap = {
+	...colors,
+	...Object.fromEntries(
+		Object.entries(EXTRA_FAMILIES).map(([name, { ramp }]) => [name, ramp]),
+	),
+};
 
 /** Build a hex → name reverse map (e.g. "#2563eb" → "blue-600") */
 export function buildHexToNameMap(c: ColorsMap): Map<string, string> {
@@ -28,7 +52,7 @@ export function buildHexToNameMap(c: ColorsMap): Map<string, string> {
 			// black, white
 			map.set(value.toLowerCase(), family);
 		} else {
-			for (const [shade, hex] of Object.entries(value as Record<string, string>)) {
+			for (const [shade, hex] of Object.entries(value)) {
 				if (!map.has(hex.toLowerCase())) {
 					map.set(hex.toLowerCase(), `${family}-${shade}`);
 				}
@@ -63,12 +87,9 @@ export function hexForSelection(
 	family: string,
 	shade: number | null,
 ): string | null {
-	if (family === "black") return c.black;
-	if (family === "white") return c.white;
-	const fam = (c as Record<string, unknown>)[family];
-	if (fam && typeof fam === "object" && shade !== null) {
-		return (fam as Record<string, string>)[String(shade)] ?? null;
-	}
+	const fam = c[family];
+	if (typeof fam === "string") return fam;
+	if (fam && shade !== null) return fam[String(shade)] ?? null;
 	return null;
 }
 
@@ -94,7 +115,8 @@ function hexRef(hex: string, hexToName: Map<string, string>): string {
 	const sel = selectionForHex(hex, hexToName);
 	if (!sel) return `"${hex}"`;
 	if (sel.shade === null) return `colors.${sel.family}`;
-	return `colors.${sel.family}[${sel.shade}]`;
+	const extra = EXTRA_FAMILIES[sel.family as keyof typeof EXTRA_FAMILIES];
+	return `${extra ? extra.ref : `colors.${sel.family}`}[${sel.shade}]`;
 }
 
 // Helper: format any color value for TS export; translucent ones become rgba(ref, a)
@@ -193,10 +215,16 @@ ${singleLines.join(",\n")},
 	const lightTs = modeToTs("light");
 	const darkTs = schema.dark ? modeToTs("dark") : "";
 
+	// the extra families live beside the themes, and are imported only when used
+	const extraImports = Object.values(EXTRA_FAMILIES)
+		.filter(({ ref }) => `${lightTs}${darkTs}`.includes(`${ref}[`))
+		.map(({ ref }) => `import { ${ref} } from "./_info.ts";\n`)
+		.join("");
+
 	let out = `import type { ThemeSchema } from "../types.ts";
 import { colors } from "../colors.ts";
 import { rgba } from "../color.ts";
-
+${extraImports}
 ${lightTs}
 `;
 

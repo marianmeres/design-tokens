@@ -1,6 +1,7 @@
 import { rgba } from "../color.ts";
 import { colors } from "../colors.ts";
 import type { ThemeSchema } from "../types.ts";
+import { infoBlue11 } from "./_info.ts";
 
 const light = {
 	colors: {
@@ -24,6 +25,10 @@ const light = {
 			},
 			success: {
 				DEFAULT: colors.green[600],
+				foreground: colors.white,
+			},
+			info: {
+				DEFAULT: infoBlue11[600],
 				foreground: colors.white,
 			},
 		},
@@ -87,6 +92,10 @@ const dark = {
 			},
 			success: {
 				DEFAULT: colors.green[600],
+				foreground: colors.white,
+			},
+			info: {
+				DEFAULT: infoBlue11[600],
 				foreground: colors.white,
 			},
 		},

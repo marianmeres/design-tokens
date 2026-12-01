@@ -45,6 +45,9 @@ const theme: ThemeSchema = {
 				destructive: { DEFAULT: "#dc2626", foreground: "#ffffff" },
 				warning: { DEFAULT: "#f59e0b", foreground: "#000000" },
 				success: { DEFAULT: "#16a34a", foreground: "#ffffff" },
+				// Optional fourth semantic intent (all bundled themes include it,
+				// as this near-grey blue).
+				info: { DEFAULT: "#57709f", foreground: "#ffffff" },
 			},
 			role: {
 				paired: {
@@ -108,6 +111,7 @@ const myTheme: ThemeSchema = {
 				destructive: { DEFAULT: colors.red[600], foreground: colors.white },
 				warning: { DEFAULT: colors.amber[500], foreground: colors.black },
 				success: { DEFAULT: colors.emerald[600], foreground: colors.white },
+				info: { DEFAULT: colors.sky[600], foreground: colors.white },
 			},
 			role: {
 				paired: {
@@ -145,6 +149,16 @@ const css = generateThemeCss(myTheme, "my-");
 
 Hover/active states are auto-derived via `color-mix(in oklab, ...)` when omitted. You can
 provide explicit values to override the derivation.
+
+`primary` and `accent` are the brand and can be any hue. `destructive`, `warning`,
+`success` and `info` are semantic, so pick them to stay apart from one another. `info`
+(neutral information: a planned job, a notice) is the one optional intent. Every bundled
+theme defines it, as a near-grey blue that stays quieter than the other three (the
+Tailwind palette has no such colour, so it is a literal there: `#57709f` on a light page,
+`#6b88b8` on a dark one). A schema without `info` generates no `--{prefix}color-info*`
+tokens, so CSS written for arbitrary schemas references them with a fallback:
+`var(--app-color-info, var(--app-color-accent))`. See
+[`IntentOptionalKey`](API.md#intentoptionalkey).
 
 The `rgba()` helper is the `color-mix()`-free way to write a translucent tint. It is
 exactly equivalent to `color-mix(in srgb, <color> 25%, transparent)` — mixing with

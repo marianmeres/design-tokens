@@ -358,6 +358,14 @@
 				background: var(--dt-color-success-hover);
 				color: var(--dt-color-success-foreground-hover);
 			}
+			.swatch-info {
+				background: var(--dt-color-info);
+				color: var(--dt-color-info-foreground);
+			}
+			.swatch-info:hover {
+				background: var(--dt-color-info-hover);
+				color: var(--dt-color-info-foreground-hover);
+			}
 
 			/* Single role indicators */
 			.role-singles {
@@ -859,7 +867,7 @@
 				gap: 12px;
 				padding: 12px 14px;
 				border-radius: 11px;
-				font-size: 13px;
+				font-size: 14px;
 				background: var(--dt-color-surface-success);
 				color: var(--dt-color-surface-success-foreground);
 				border: 1px solid var(--dt-color-surface-success-border);
@@ -884,7 +892,7 @@
 			}
 			.appmock .callout-dismiss {
 				font: inherit;
-				font-size: 13px;
+				font-size: 14px;
 				line-height: 1;
 				padding: 4px 7px;
 				cursor: pointer;
@@ -895,6 +903,20 @@
 			}
 			.appmock .callout-dismiss:hover {
 				background: rgb(0 0 0 / 0.06);
+			}
+
+			/* the info variant: the same box in the info intent's tokens */
+			.appmock .callout-info {
+				background: var(--dt-color-surface-info);
+				color: var(--dt-color-surface-info-foreground);
+				border-color: var(--dt-color-surface-info-border);
+			}
+			.appmock .callout-info .callout-ico {
+				background: var(--dt-color-info);
+				color: var(--dt-color-info-foreground);
+			}
+			.appmock .callout-info .callout-dismiss {
+				border-color: var(--dt-color-surface-info-border);
 			}
 
 			/* ---------- Panel / table ---------- */
@@ -986,6 +1008,11 @@
 				color: var(--dt-color-surface-destructive-foreground);
 				border-color: var(--dt-color-surface-destructive-border);
 			}
+			.appmock .badge-info {
+				background: var(--dt-color-surface-info);
+				color: var(--dt-color-surface-info-foreground);
+				border-color: var(--dt-color-surface-info-border);
+			}
 
 			.appmock .panel-foot {
 				display: flex;
@@ -1068,6 +1095,18 @@
 			.appmock .btn-destructive:active {
 				background: var(--dt-color-destructive-active);
 				color: var(--dt-color-destructive-foreground-active);
+			}
+			.appmock .btn-info {
+				background: var(--dt-color-info);
+				color: var(--dt-color-info-foreground);
+			}
+			.appmock .btn-info:hover {
+				background: var(--dt-color-info-hover);
+				color: var(--dt-color-info-foreground-hover);
+			}
+			.appmock .btn-info:active {
+				background: var(--dt-color-info-active);
+				color: var(--dt-color-info-foreground-active);
 			}
 
 			/* ============================================================
@@ -1428,6 +1467,7 @@
 					</div>
 					<div class="intent-swatch swatch-warning">warning</div>
 					<div class="intent-swatch swatch-success">success</div>
+					<div class="intent-swatch swatch-info">info</div>
 				</div>
 				<div class="link-demo">
 					<a href="#link-demo">Hover &amp; click me</a>
@@ -1632,6 +1672,26 @@
 							</button>
 						</section>
 
+						<section
+							class="callout callout-info"
+							role="note"
+							aria-label="Scheduled maintenance"
+						>
+							<span class="callout-ico" aria-hidden="true">i</span>
+							<div class="callout-text">
+								<strong>Maintenance on Sunday.</strong>
+								The EU region is read-only from 02:00 to 02:30
+								UTC.
+							</div>
+							<button
+								class="callout-dismiss"
+								type="button"
+								aria-label="Dismiss maintenance notice"
+							>
+								&#10005;
+							</button>
+						</section>
+
 						<section class="panel" aria-label="Recent activity">
 							<div class="panel-head">
 								<div>
@@ -1706,6 +1766,18 @@
 									</tr>
 									<tr>
 										<td class="cell-main">
+											search-index &middot; rebuild
+										</td>
+										<td>A. Novak</td>
+										<td class="cell-muted">2 hr ago</td>
+										<td>
+											<span class="badge badge-info"
+												>Scheduled</span
+											>
+										</td>
+									</tr>
+									<tr>
+										<td class="cell-main">
 											design-tokens &middot; sync
 										</td>
 										<td>L. Chen</td>
@@ -1720,7 +1792,7 @@
 							</table>
 
 							<div class="panel-foot">
-								<p class="foot-note">Showing 4 of 128 events</p>
+								<p class="foot-note">Showing 5 of 128 events</p>
 								<div class="foot-buttons">
 									<button
 										class="btn btn-neutral"
@@ -1733,6 +1805,9 @@
 										type="button"
 									>
 										Invite member
+									</button>
+									<button class="btn btn-info" type="button">
+										View schedule
 									</button>
 									<button
 										class="btn btn-destructive"
@@ -1838,6 +1913,7 @@
 				hexForSelection,
 				mount,
 				observable,
+				palette,
 				parseAlphaValue,
 				reactTo,
 				refs,
@@ -1878,16 +1954,22 @@
 				"fuchsia",
 				"pink",
 				"rose",
+				// not Tailwind: the blues the bundled themes draw `info` in
+				"info-blue-08",
+				"info-blue-11",
 			];
 			const SHADES = [
 				50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950,
 			];
+			// `info` is the optional one: every bundled theme ships it, a schema
+			// set from the console may not (see setColor).
 			const INTENTS = [
 				"primary",
 				"accent",
 				"destructive",
 				"warning",
 				"success",
+				"info",
 			];
 			const PAIRED_ROLES = [
 				"background",
@@ -1900,7 +1982,7 @@
 			// on every fill layer (page, muted, surface, surface-1).
 			const BORDER_ALPHA = 15;
 
-			const hexToName = buildHexToNameMap(colors);
+			const hexToName = buildHexToNameMap(palette);
 
 			// Role-base presets: one family expands into a full set of role colors.
 			const ROLE_PRESETS = {
@@ -2022,8 +2104,12 @@
 				parent[last] = value;
 			}
 
-			/** Immutably set one leaf in the current schema (fans out reactively). */
+			/** Immutably set one leaf in the current schema (fans out reactively).
+			 *  A leaf of an entry the schema does not have (the optional `info`
+			 *  intent) is left absent: half an entry would not generate. */
 			function setColor(mode, path, value) {
+				const entry = path.slice(0, path.lastIndexOf("."));
+				if (getNested(schema.get()[mode], entry) === undefined) return;
 				schema.update((s) => {
 					const next = structuredClone(s);
 					setNested(next[mode], path, value);
@@ -2108,10 +2194,8 @@
 			/** The hex currently selected in a row (defaulting shade to 500). */
 			function hexFromRow(r) {
 				const family = r.family.value;
-				if (family === "black" || family === "white")
-					return colors[family];
 				return hexForSelection(
-					colors,
+					palette,
 					family,
 					parseInt(r.shade.value || "500", 10),
 				);
@@ -2220,8 +2304,10 @@
 				return createView((track) => {
 					const el = fromTemplate("tpl-role-base");
 					const r = refs(el);
+					// a role base is one of the palette's ramps: not black / white,
+					// and not the info blues
 					for (const f of COLOR_FAMILIES) {
-						if (f !== "black" && f !== "white") addOption(r.family, f, f);
+						if (typeof colors[f] === "object") addOption(r.family, f, f);
 					}
 					track(
 						delegate(el, {

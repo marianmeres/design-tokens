@@ -1,6 +1,7 @@
 import { rgba } from "../color.ts";
 import { colors } from "../colors.ts";
 import type { ThemeSchema } from "../types.ts";
+import { infoBlue11 } from "./_info.ts";
 
 // Night candy — highlighter lime and bubblegum pink on a midnight indigo. The
 // theme is dark-first: dark mode is the real design, light mode is its daylight
@@ -56,6 +57,10 @@ const light = {
 			},
 			success: {
 				DEFAULT: colors.emerald[600],
+				foreground: colors.white,
+			},
+			info: {
+				DEFAULT: infoBlue11[600],
 				foreground: colors.white,
 			},
 		},
@@ -115,6 +120,10 @@ const dark = {
 			success: {
 				DEFAULT: colors.emerald[500],
 				foreground: colors.black,
+			},
+			info: {
+				DEFAULT: infoBlue11[500],
+				foreground: colors.white,
 			},
 		},
 		role: {

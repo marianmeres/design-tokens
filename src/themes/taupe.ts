@@ -11,6 +11,7 @@ const theme: ThemeSchema = {
 				destructive: { DEFAULT: colors.taupe[500], foreground: colors.white },
 				warning: { DEFAULT: colors.taupe[400], foreground: colors.black },
 				success: { DEFAULT: colors.taupe[500], foreground: colors.white },
+				info: { DEFAULT: colors.taupe[500], foreground: colors.white },
 			},
 			role: {
 				paired: {
@@ -45,6 +46,7 @@ const theme: ThemeSchema = {
 				destructive: { DEFAULT: colors.taupe[500], foreground: colors.white },
 				warning: { DEFAULT: colors.taupe[400], foreground: colors.black },
 				success: { DEFAULT: colors.taupe[500], foreground: colors.white },
+				info: { DEFAULT: colors.taupe[500], foreground: colors.white },
 			},
 			role: {
 				paired: {

@@ -79,6 +79,27 @@ test("generateRebootBridge - maps semantic colors", () => {
 	assert.deepStrictEqual(bridge["bs-success"], "var(--my-color-success)");
 });
 
+test("generateRebootBridge - maps the optional info intent, and skips it when absent", () => {
+	const without = generateRebootBridge(generateCssTokens(schema, PREFIX), PREFIX);
+	assert.deepStrictEqual("bs-info" in without, false);
+
+	const withInfo: TokenSchema = {
+		...schema,
+		colors: {
+			...schema.colors,
+			intent: {
+				...schema.colors.intent,
+				info: { DEFAULT: "#0dcaf0", foreground: "#000000" },
+			},
+		},
+	};
+	const bridge = generateRebootBridge(generateCssTokens(withInfo, PREFIX), PREFIX);
+	assert.deepStrictEqual(bridge["bs-info"], "var(--my-color-info)");
+	// nothing else moves
+	const { "bs-info": _info, ...rest } = bridge;
+	assert.deepStrictEqual(rest, without);
+});
+
 test("generateRebootBridge - maps border", () => {
 	const tokens = generateCssTokens(schema, PREFIX);
 	const bridge = generateRebootBridge(tokens, PREFIX);

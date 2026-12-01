@@ -103,7 +103,7 @@ The merge recurses through the containers (`light`/`dark` → `colors` → `inte
 **Parameters:**
 
 - `base` (`ThemeSchema`) — A complete theme, e.g. a bundled theme from `./themes`
-- `overrides` (`ThemeSchemaOverrides`) — Sparse overrides. Keys must already exist in the base (typo protection — a key the base does not have throws instead of minting junk tokens); non-empty `dark` overrides require the base to have a dark mode (an empty `dark: {}` is a no-op against any base). To change the key set, author it on the base schema object.
+- `overrides` (`ThemeSchemaOverrides`) — Sparse overrides. Keys must already exist in the base (typo protection — a key the base does not have throws instead of minting junk tokens); non-empty `dark` overrides require the base to have a dark mode (an empty `dark: {}` is a no-op against any base). To change the key set, author it on the base schema object. That includes the optional known keys (`info`, `surface-1`): an override replaces one where the base has it (every bundled theme does) and never adds it.
 
 **Returns:** `ThemeSchema` — A new complete theme, ready for `generateThemeCss`
 
@@ -397,7 +397,7 @@ Bootstrap derives alpha variants via `rgba(var(--bs-foo-rgb), α)`, which needs 
 - `tokens` (`GeneratedTokens`) — Generated token pairs (from `generateCssTokens`)
 - `prefix` (`string`) — The same prefix used in `generateCssTokens` (trailing dash optional)
 
-**Returns:** `GeneratedTokens` — Bootstrap bridge variables (`bs-body-bg`, `bs-link-color`, etc.)
+**Returns:** `GeneratedTokens` — Bootstrap bridge variables (`bs-body-bg`, `bs-link-color`, etc.). The semantic intents map to `bs-danger`, `bs-warning`, `bs-success` and, when the tokens carry the optional `info` intent, `bs-info`.
 
 **Note on `-rgb` companions:** Bootstrap's alpha-blended rules (e.g. `rgba(var(--bs-link-color-rgb), 0.5)`) require raw RGB triplets. This bridge emits `--bs-*-rgb` only when the underlying token resolves to a literal hex color. Auto-derived hover/active tokens are `color-mix()` expressions and cannot produce triplets — the companions are omitted, and Reboot rules that rely on them fall back to defaults. Provide explicit hex `hover` / `active` values on your `ColorPair`s if you need full alpha-blend support.
 
@@ -472,7 +472,7 @@ Complete theme definition with required light mode and optional dark mode.
 ```typescript
 type TokenSchema = {
 	colors: {
-		intent: WithRequired<IntentColorKey, ColorPair>;
+		intent: WithKnown<IntentColorKey, IntentOptionalKey, ColorPair>;
 		role: {
 			paired: WithKnown<RolePairedKey, RolePairedOptionalKey, ColorPair>;
 			single: WithRequired<RoleSingleKey, SingleColor>;
@@ -481,7 +481,7 @@ type TokenSchema = {
 };
 ```
 
-Complete single-mode token schema. Intent colors define primary UI actions; role colors define structural UI elements. Arbitrary string keys are allowed on every collection (for custom additions).
+Complete single-mode token schema. Intent colors define primary UI actions; role colors define structural UI elements. Arbitrary string keys are allowed on every collection (for custom additions). Two known keys are optional: the [`info`](#intentoptionalkey) intent and the [`surface-1`](#rolepairedoptionalkey) paired role. Reading either through this type gives `ColorPair | undefined`.
 
 Completeness is load-bearing, not ceremonial: the generator derives tokens whose values reference `--{prefix}color-background` (every `surface-{intent}` token) and `--{prefix}color-foreground` (role hover/active derivation), and only `role.paired.background` / `role.single.foreground` declare those. A sparse schema would generate a stylesheet that references tokens it never declares, so the generator rejects it. To override parts of an existing theme, use [`mergeThemeSchema`](#mergethemeschemabase-overrides) with a `ThemeSchemaOverrides`.
 
@@ -505,7 +505,7 @@ Sparse theme overrides for `mergeThemeSchema` — **not** accepted by `generateT
 ```typescript
 type TokenSchemaOverrides = {
 	colors?: {
-		intent?: Partial<Record<IntentColorKey, ColorPair>>;
+		intent?: Partial<Record<IntentColorKey | IntentOptionalKey, ColorPair>>;
 		role?: {
 			paired?: Partial<Record<RolePairedKey | RolePairedOptionalKey, ColorPair>>;
 			single?: Partial<Record<RoleSingleKey, SingleColor>>;
@@ -514,7 +514,7 @@ type TokenSchemaOverrides = {
 };
 ```
 
-Sparse single-mode overrides for `mergeThemeSchema` — **not** accepted by `generateCssTokens`. Deliberately carries no index signatures (unlike `TokenSchema`), so a typo'd key in an override literal is a compile error instead of a silently minted junk token. To introduce a genuinely new key, author it on the base schema object (e.g. `{ ...base.light.colors.intent, info: … }`).
+Sparse single-mode overrides for `mergeThemeSchema` — **not** accepted by `generateCssTokens`. Deliberately carries no index signatures (unlike `TokenSchema`), so a typo'd key in an override literal is a compile error instead of a silently minted junk token. To introduce a genuinely new key, author it on the base schema object (e.g. `{ ...base.light.colors.intent, brand: … }`). The same holds for a known optional key the base lacks (`info`, `surface-1`): an override replaces it where the base has it and never adds it.
 
 ---
 
@@ -700,6 +700,43 @@ Generated CSS token key-value pairs (keys without the `--` prefix).
 type IntentColorKey = "primary" | "accent" | "destructive" | "warning" | "success";
 ```
 
+Required intent keys. They are of two kinds: `primary` and `accent` are the brand and may take any hue; `destructive`, `warning` and `success` are semantic, each meaning one thing in every theme.
+
+---
+
+### `IntentOptionalKey`
+
+```typescript
+type IntentOptionalKey = "info";
+```
+
+Optional intent keys. `info` is the fourth semantic intent, neutral information: a state that is in hand, neither good news nor a warning (a planned job, a notice). It is optional in the type, so a schema written before it existed still compiles, and all bundled themes define it. Additional arbitrary string keys are also allowed.
+
+A schema with `info` generates the same nine tokens as every other intent:
+
+| Token                                     | Value                                           |
+| ----------------------------------------- | ----------------------------------------------- |
+| `--{prefix}color-info`                    | the entry's `DEFAULT`                           |
+| `--{prefix}color-info-hover`              | `hover`, or derived (10% toward black / white)  |
+| `--{prefix}color-info-active`             | `active`, or derived (20% toward black / white) |
+| `--{prefix}color-info-foreground`         | the entry's `foreground`                        |
+| `--{prefix}color-info-foreground-hover`   | `foregroundHover`, or the `foreground`          |
+| `--{prefix}color-info-foreground-active`  | `foregroundActive`, or the `foreground`         |
+| `--{prefix}color-surface-info`            | derived: `info` 15% over `background`           |
+| `--{prefix}color-surface-info-foreground` | derived: `info` mixed 50% toward black / white  |
+| `--{prefix}color-surface-info-border`     | derived: `info` 30% over `background`           |
+
+A schema without `info` generates none of them: the generator emits what the schema declares and does not substitute another colour. So CSS that styles an `info` intent for arbitrary schemas references the tokens with a fallback:
+
+```css
+.pill[data-intent="info"] {
+	background: var(--app-color-info, var(--app-color-accent));
+	color: var(--app-color-info-foreground, var(--app-color-accent-foreground));
+}
+```
+
+The fallback fires because the token is undefined there. (That differs from a token whose value is an unsupported `color-mix()`, which is defined and unusable; the `@supports` block covers those, `info`'s included.)
+
 ---
 
 ### `RolePairedKey`
@@ -822,6 +859,8 @@ _Import from `@marianmeres/design-tokens/themes`_
 `amberOliveSafari`, `blueOrange`, `coralAmber`, `cyanAmber`, `cyanFuchsia`, `cyanInk`, `cyanRed`, `cyanSlate`, `cyanViolet`, `disco`, `electricLemonade`, `emeraldAmberForest`, `emeraldPink`, `fuchsiaEmerald`, `gray`, `hummingbird`, `indigoAmber`, `limeFuchsiaNeon`, `mauve`, `mauveLimeElectric`, `mauveTeal`, `mintGraphite`, `mist`, `mistIndigoFjord`, `mistVioletAurora`, `monokaiCyan`, `monokaiGreen`, `monokaiPink`, `nebula`, `nightCandy`, `oldGlory`, `olive`, `oliveAmberSafari`, `orangePinkSunset`, `peacock`, `pinkEmerald`, `pinkTeal`, `purpleYellow`, `rainbow`, `redBlue`, `redCyan`, `redSky`, `redSkySlate`, `roseTeal`, `skyAmber`, `slateCyan`, `slateTealOcean`, `stone`, `stoneOrangeEarth`, `stoneTealOasis`, `taupe`, `taupeOliveClay`, `taupeRoseBlush`, `tealRose`, `velvet`, `violetCyan`, `violetLime`, `violetRoseDusk`, `watermelon`, `zinc`
 
 All bundled themes include a `surface-1` paired role (on top of the required `background`, `muted`, `surface`) as a conventional extra elevation.
+
+All bundled themes also include the optional [`info`](#intentoptionalkey) intent, in both modes. It is a near-grey blue, so that neutral information does not compete with `destructive` or `success`: Tailwind `blue` at the shade step the theme's `success` uses, with its OKLCH chroma brought down from about 0.2 to 0.08 (`#57709f` on the light page and `#6b88b8` on the dark one in most themes). The eight themes whose own grey or accent is a blue-grey use 0.11 instead (`#4d6fb0` / `#5f87c9`), so that `info` does not read as that grey. These values are not in `colors`, which stays the Tailwind palette. `info` is kept at least ΔE_OK 0.10 from `success`, `warning` and `destructive`, and 0.05 from the theme's `muted.foreground`. Its `foreground` is white where white reaches 3:1 on the fill, otherwise black. The monochrome themes (`gray`, `mauve`, `mist`, `olive`, `stone`, `taupe`) draw every semantic intent in one neutral, and their `info` is the same entry as their `success`.
 
 `violetCyan` is derived, not authored: it is `flipThemeSchema(cyanViolet)`, so it follows any change to `cyanViolet`. The older reversed-name pairs (`cyanRed` / `redCyan`, `pinkEmerald` / `emeraldPink`, `tealRose` / `roseTeal`, `slateCyan` / `cyanSlate`, `amberOliveSafari` / `oliveAmberSafari`) are authored separately and are not exact flips of each other.
 

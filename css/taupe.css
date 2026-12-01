@@ -35,6 +35,13 @@
 	--stuic-color-success-foreground-hover:       #ffffff;
 	--stuic-color-success-foreground-active:      #ffffff;
 
+	--stuic-color-info:                           #7c6d67;
+	--stuic-color-info-hover:                     color-mix(in oklab, var(--stuic-color-info), black 10%);
+	--stuic-color-info-active:                    color-mix(in oklab, var(--stuic-color-info), black 20%);
+	--stuic-color-info-foreground:                #ffffff;
+	--stuic-color-info-foreground-hover:          #ffffff;
+	--stuic-color-info-foreground-active:         #ffffff;
+
 	--stuic-color-surface-primary:                color-mix(in srgb, var(--stuic-color-primary) 15%, var(--stuic-color-background));
 	--stuic-color-surface-primary-foreground:     color-mix(in srgb, var(--stuic-color-primary), black 50%);
 	--stuic-color-surface-primary-border:         color-mix(in srgb, var(--stuic-color-primary) 30%, var(--stuic-color-background));
@@ -50,6 +57,9 @@
 	--stuic-color-surface-success:                color-mix(in srgb, var(--stuic-color-success) 15%, var(--stuic-color-background));
 	--stuic-color-surface-success-foreground:     color-mix(in srgb, var(--stuic-color-success), black 50%);
 	--stuic-color-surface-success-border:         color-mix(in srgb, var(--stuic-color-success) 30%, var(--stuic-color-background));
+	--stuic-color-surface-info:                   color-mix(in srgb, var(--stuic-color-info) 15%, var(--stuic-color-background));
+	--stuic-color-surface-info-foreground:        color-mix(in srgb, var(--stuic-color-info), black 50%);
+	--stuic-color-surface-info-border:            color-mix(in srgb, var(--stuic-color-info) 30%, var(--stuic-color-background));
 	--stuic-color-surface:                        #e8e4e3;
 	--stuic-color-surface-hover:                  color-mix(in oklab, var(--stuic-color-surface), var(--stuic-color-foreground) 10%);
 	--stuic-color-surface-active:                 color-mix(in oklab, var(--stuic-color-surface), var(--stuic-color-foreground) 20%);
@@ -131,6 +141,13 @@
 	--stuic-color-success-foreground-hover:       #ffffff;
 	--stuic-color-success-foreground-active:      #ffffff;
 
+	--stuic-color-info:                           #7c6d67;
+	--stuic-color-info-hover:                     color-mix(in oklab, var(--stuic-color-info), white 10%);
+	--stuic-color-info-active:                    color-mix(in oklab, var(--stuic-color-info), white 20%);
+	--stuic-color-info-foreground:                #ffffff;
+	--stuic-color-info-foreground-hover:          #ffffff;
+	--stuic-color-info-foreground-active:         #ffffff;
+
 	--stuic-color-surface-primary:                color-mix(in srgb, var(--stuic-color-primary) 15%, var(--stuic-color-background));
 	--stuic-color-surface-primary-foreground:     color-mix(in srgb, var(--stuic-color-primary), white 50%);
 	--stuic-color-surface-primary-border:         color-mix(in srgb, var(--stuic-color-primary) 30%, var(--stuic-color-background));
@@ -146,6 +163,9 @@
 	--stuic-color-surface-success:                color-mix(in srgb, var(--stuic-color-success) 15%, var(--stuic-color-background));
 	--stuic-color-surface-success-foreground:     color-mix(in srgb, var(--stuic-color-success), white 50%);
 	--stuic-color-surface-success-border:         color-mix(in srgb, var(--stuic-color-success) 30%, var(--stuic-color-background));
+	--stuic-color-surface-info:                   color-mix(in srgb, var(--stuic-color-info) 15%, var(--stuic-color-background));
+	--stuic-color-surface-info-foreground:        color-mix(in srgb, var(--stuic-color-info), white 50%);
+	--stuic-color-surface-info-border:            color-mix(in srgb, var(--stuic-color-info) 30%, var(--stuic-color-background));
 	--stuic-color-surface:                        #473c39;
 	--stuic-color-surface-hover:                  color-mix(in oklab, var(--stuic-color-surface), var(--stuic-color-foreground) 10%);
 	--stuic-color-surface-active:                 color-mix(in oklab, var(--stuic-color-surface), var(--stuic-color-foreground) 20%);
@@ -208,6 +228,9 @@
 		--stuic-color-success-hover:                  #6b5e59;
 		--stuic-color-success-active:                 #5a4f4b;
 
+		--stuic-color-info-hover:                     #6b5e59;
+		--stuic-color-info-active:                    #5a4f4b;
+
 		--stuic-color-surface-primary:                #dcdad9;
 		--stuic-color-surface-primary-foreground:     #161211;
 		--stuic-color-surface-primary-border:         #bdbab9;
@@ -223,6 +246,9 @@
 		--stuic-color-surface-success:                #e8e5e3;
 		--stuic-color-surface-success-foreground:     #3e3734;
 		--stuic-color-surface-success-border:         #d5d0cd;
+		--stuic-color-surface-info:                   #e8e5e3;
+		--stuic-color-surface-info-foreground:        #3e3734;
+		--stuic-color-surface-info-border:            #d5d0cd;
 		--stuic-color-surface-hover:                  #d1cdcc;
 		--stuic-color-surface-active:                 #bbb6b5;
 		--stuic-color-surface-1-hover:                #c3bdbb;
@@ -253,6 +279,9 @@
 		--stuic-color-success-hover:                  #887b75;
 		--stuic-color-success-active:                 #958883;
 
+		--stuic-color-info-hover:                     #887b75;
+		--stuic-color-info-active:                    #958883;
+
 		--stuic-color-surface-primary:                #3b3735;
 		--stuic-color-surface-primary-foreground:     #f3f2f1;
 		--stuic-color-surface-primary-border:         #5a5553;
@@ -268,6 +297,9 @@
 		--stuic-color-surface-success:                #2b2522;
 		--stuic-color-surface-success-foreground:     #beb6b3;
 		--stuic-color-surface-success-border:         #39312e;
+		--stuic-color-surface-info:                   #2b2522;
+		--stuic-color-surface-info-foreground:        #beb6b3;
+		--stuic-color-surface-info-border:            #39312e;
 		--stuic-color-surface-hover:                  #574d4a;
 		--stuic-color-surface-active:                 #685e5b;
 		--stuic-color-surface-1-hover:                #6a5e5b;

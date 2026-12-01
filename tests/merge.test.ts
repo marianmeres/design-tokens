@@ -226,6 +226,46 @@ test("mergeThemeSchema - prototype-chain key names cannot bypass the no-minting 
 	}
 });
 
+// --- optional `info` intent: replaced where the base has it, never minted ---
+
+test("mergeThemeSchema - info is overridable where the base has it (every bundled theme)", () => {
+	const overrides: ThemeSchemaOverrides = {
+		light: {
+			colors: { intent: { info: { DEFAULT: "#0369a1", foreground: "#ffffff" } } },
+		},
+	};
+	for (const name of bundledThemeNames) {
+		const theme = getBundledTheme(name)!;
+		const merged = mergeThemeSchema(theme, overrides);
+		assert.deepStrictEqual(
+			merged.light.colors.intent.info,
+			{ DEFAULT: "#0369a1", foreground: "#ffffff" },
+			name,
+		);
+		assert.deepStrictEqual(
+			merged.dark?.colors.intent.info,
+			theme.dark?.colors.intent.info,
+			name,
+		);
+	}
+});
+
+test("mergeThemeSchema - info over a base without it throws; an override never mints it", () => {
+	const overrides: ThemeSchemaOverrides = {
+		light: {
+			colors: { intent: { info: { DEFAULT: "#2563eb", foreground: "#ffffff" } } },
+		},
+	};
+	assert.throws(
+		() => mergeThemeSchema(base, overrides),
+		(e: unknown) =>
+			e instanceof Error &&
+			e.message.includes(
+				`"light.colors.intent.info" does not exist in the base theme`,
+			),
+	);
+});
+
 // --- mode edge cases ---
 
 test("mergeThemeSchema - dark overrides against a light-only base throw", () => {

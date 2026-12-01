@@ -11,6 +11,7 @@ const theme: ThemeSchema = {
 				destructive: { DEFAULT: colors.olive[500], foreground: colors.white },
 				warning: { DEFAULT: colors.olive[400], foreground: colors.black },
 				success: { DEFAULT: colors.olive[500], foreground: colors.white },
+				info: { DEFAULT: colors.olive[500], foreground: colors.white },
 			},
 			role: {
 				paired: {
@@ -45,6 +46,7 @@ const theme: ThemeSchema = {
 				destructive: { DEFAULT: colors.olive[500], foreground: colors.white },
 				warning: { DEFAULT: colors.olive[400], foreground: colors.black },
 				success: { DEFAULT: colors.olive[500], foreground: colors.white },
+				info: { DEFAULT: colors.olive[500], foreground: colors.white },
 			},
 			role: {
 				paired: {

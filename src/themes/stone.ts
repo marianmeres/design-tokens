@@ -11,6 +11,7 @@ const theme: ThemeSchema = {
 				destructive: { DEFAULT: colors.stone[500], foreground: colors.white }, // stone-500, white
 				warning: { DEFAULT: colors.stone[400], foreground: colors.black }, // stone-400, black
 				success: { DEFAULT: colors.stone[500], foreground: colors.white }, // stone-500, white
+				info: { DEFAULT: colors.stone[500], foreground: colors.white }, // stone-500, white
 			},
 			role: {
 				paired: {
@@ -45,6 +46,7 @@ const theme: ThemeSchema = {
 				destructive: { DEFAULT: colors.stone[500], foreground: colors.white }, // stone-500, white
 				warning: { DEFAULT: colors.stone[400], foreground: colors.black }, // stone-400, black
 				success: { DEFAULT: colors.stone[500], foreground: colors.white }, // stone-500, white
+				info: { DEFAULT: colors.stone[500], foreground: colors.white }, // stone-500, white
 			},
 			role: {
 				paired: {

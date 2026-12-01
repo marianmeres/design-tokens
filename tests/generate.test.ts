@@ -327,6 +327,89 @@ test("generateCssTokens - surface-1 paired token is auto-derived", () => {
 	assert.ok(tokens["my-color-surface-1-hover"].includes("color-mix"));
 });
 
+// --- optional `info` intent ---
+
+const INFO_TOKENS = [
+	"my-color-info",
+	"my-color-info-hover",
+	"my-color-info-active",
+	"my-color-info-foreground",
+	"my-color-info-foreground-hover",
+	"my-color-info-foreground-active",
+	"my-color-surface-info",
+	"my-color-surface-info-foreground",
+	"my-color-surface-info-border",
+];
+
+const withInfo: TokenSchema = {
+	...minimalSchema,
+	colors: {
+		...minimalSchema.colors,
+		intent: {
+			...minimalSchema.colors.intent,
+			info: { DEFAULT: "#2563eb", foreground: "#ffffff" },
+		},
+	},
+};
+
+test("generateCssTokens - an info intent adds its nine tokens and changes no other", () => {
+	for (const mode of ["light", "dark"] as const) {
+		const without = generateCssTokens(minimalSchema, PREFIX, mode);
+		const tokens = generateCssTokens(withInfo, PREFIX, mode);
+		const added = Object.keys(tokens).filter((k) => !(k in without));
+		assert.deepStrictEqual(added.sort(), [...INFO_TOKENS].sort(), mode);
+		for (const [key, value] of Object.entries(without)) {
+			assert.deepStrictEqual(tokens[key], value, `${mode} ${key}`);
+		}
+		const target = mode === "light" ? "black" : "white";
+		assert.deepStrictEqual(tokens["my-color-info"], "#2563eb");
+		assert.deepStrictEqual(tokens["my-color-info-foreground"], "#ffffff");
+		assert.deepStrictEqual(
+			tokens["my-color-info-hover"],
+			`color-mix(in oklab, var(--my-color-info), ${target} 10%)`,
+		);
+		assert.deepStrictEqual(
+			tokens["my-color-surface-info"],
+			"color-mix(in srgb, var(--my-color-info) 15%, var(--my-color-background))",
+		);
+	}
+});
+
+// `info` is optional: absent from the schema means absent from the stylesheet, so a
+// consumer's `var(--x-color-info, <fallback>)` fires. The generator never invents it.
+test("generateCssTokens - a schema without info emits no info token", () => {
+	const tokens = generateCssTokens(minimalSchema, PREFIX);
+	assert.deepStrictEqual(
+		Object.keys(tokens).filter((k) => /-info(-|$)/.test(k)),
+		[],
+	);
+	const css = generateThemeCss({ light: minimalSchema, dark: minimalSchema }, PREFIX);
+	assert.ok(!css.includes("info"));
+});
+
+test("generateThemeCss - the @supports block carries info's five color-mix tokens as literals", () => {
+	const css = generateThemeCss({ light: withInfo, dark: withInfo }, PREFIX);
+	const block = css.slice(css.indexOf("@supports not "));
+	const literals = [
+		...block.matchAll(/^\s*--(my-color-(?:surface-)?info[\w-]*):\s*(.+);$/gm),
+	];
+	// both modes, in declaration order
+	const expected = [
+		"my-color-info-hover",
+		"my-color-info-active",
+		"my-color-surface-info",
+		"my-color-surface-info-foreground",
+		"my-color-surface-info-border",
+	];
+	assert.deepStrictEqual(
+		literals.map((m) => m[1]),
+		[...expected, ...expected],
+	);
+	for (const [, key, value] of literals) {
+		assert.match(value, /^#[0-9a-f]{6}$/, key);
+	}
+});
+
 // --- token grouping (B7) ---
 
 test("toCssString - surface-1 and surface group together", () => {

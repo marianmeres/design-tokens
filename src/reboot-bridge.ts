@@ -103,6 +103,8 @@ export function generateRebootBridge(
 	set("danger", "destructive");
 	set("warning", "warning");
 	set("success", "success");
+	// `info` is an optional intent: `set` skips it for a schema without one
+	set("info", "info");
 
 	// Secondary (muted)
 	set("secondary-color", "muted-foreground");

@@ -63,8 +63,11 @@ export type { ColorValue } from "./types.ts";
 /** Generated CSS token key-value pairs (without the `--` prefix on keys). */
 export type { GeneratedTokens } from "./types.ts";
 
-/** Known intent color keys: primary, accent, destructive, warning, success. */
+/** Known intent color keys (required): primary, accent, destructive, warning, success. */
 export type { IntentColorKey } from "./types.ts";
+
+/** Known intent color keys (optional): info, the fourth semantic intent. */
+export type { IntentOptionalKey } from "./types.ts";
 
 /** Known role color keys (paired with foreground, required): background, muted, surface. */
 export type { RolePairedKey } from "./types.ts";

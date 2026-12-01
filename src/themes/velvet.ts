@@ -1,6 +1,7 @@
 import { rgba } from "../color.ts";
 import { colors } from "../colors.ts";
 import type { ThemeSchema } from "../types.ts";
+import { infoBlue08 } from "./_info.ts";
 
 // Velvet — burgundy and gold, rose-monochrome luxe. Light mode is blush
 // velvet (rose surfaces with a deep wine primary), dark mode is the same
@@ -27,7 +28,11 @@ const light = {
 			},
 			success: {
 				DEFAULT: colors.emerald[600],
-				foreground: colors.black,
+				foreground: colors.white,
+			},
+			info: {
+				DEFAULT: infoBlue08[600],
+				foreground: colors.white,
 			},
 		},
 		role: {
@@ -85,6 +90,10 @@ const dark = {
 			},
 			success: {
 				DEFAULT: colors.emerald[500],
+				foreground: colors.white,
+			},
+			info: {
+				DEFAULT: infoBlue08[500],
 				foreground: colors.white,
 			},
 		},

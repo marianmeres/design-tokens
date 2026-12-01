@@ -1,6 +1,7 @@
 import { rgba } from "../color.ts";
 import { colors } from "../colors.ts";
 import type { ThemeSchema } from "../types.ts";
+import { infoBlue11 } from "./_info.ts";
 
 // Cyan ink: a neutral accent like cyan-slate's, moved to the end of the slate ramp so it
 // contrasts with the primary by lightness alone and adds no second hue. It inverts with
@@ -34,6 +35,10 @@ const light = {
 			},
 			success: {
 				DEFAULT: colors.emerald[600],
+				foreground: colors.white,
+			},
+			info: {
+				DEFAULT: infoBlue11[600],
 				foreground: colors.white,
 			},
 		},
@@ -95,6 +100,10 @@ const dark = {
 			success: {
 				DEFAULT: colors.emerald[500],
 				foreground: colors.black,
+			},
+			info: {
+				DEFAULT: infoBlue11[500],
+				foreground: colors.white,
 			},
 		},
 		role: {

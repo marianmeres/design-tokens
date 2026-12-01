@@ -287,6 +287,725 @@ function loadComponent(url) {
   return p;
 }
 
+// src/color.ts
+var NAMED = {
+  transparent: "#00000000",
+  black: "#000000",
+  silver: "#c0c0c0",
+  gray: "#808080",
+  grey: "#808080",
+  white: "#ffffff",
+  maroon: "#800000",
+  red: "#ff0000",
+  purple: "#800080",
+  fuchsia: "#ff00ff",
+  magenta: "#ff00ff",
+  green: "#008000",
+  lime: "#00ff00",
+  olive: "#808000",
+  yellow: "#ffff00",
+  navy: "#000080",
+  blue: "#0000ff",
+  teal: "#008080",
+  aqua: "#00ffff",
+  cyan: "#00ffff",
+  orange: "#ffa500"
+};
+var clamp01 = (n) => n < 0 ? 0 : Math.min(n, 1);
+function splitTopLevel(input, separator) {
+  const out = [];
+  let depth = 0;
+  let cur = "";
+  for (const ch of input) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    if (ch === separator && depth === 0) {
+      out.push(cur.trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur.trim());
+  return out;
+}
+function splitWhitespace(input) {
+  const out = [];
+  let depth = 0;
+  let cur = "";
+  for (const ch of input) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    if (/\s/.test(ch) && depth === 0) {
+      if (cur) out.push(cur);
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+function unwrapFn(input, name) {
+  const lower = input.toLowerCase();
+  if (!lower.startsWith(`${name}(`) || !input.endsWith(")")) return null;
+  const inner = input.slice(name.length + 1, -1);
+  let depth = 0;
+  for (const ch of inner) {
+    if (ch === "(") depth++;
+    else if (ch === ")") {
+      depth--;
+      if (depth < 0) return null;
+    }
+  }
+  return depth === 0 ? inner : null;
+}
+function parseNumeric(token, pctBasis) {
+  const t = token.trim().toLowerCase();
+  if (t === "none") return 0;
+  if (t.endsWith("%")) {
+    const n2 = Number(t.slice(0, -1));
+    return Number.isFinite(n2) ? n2 / 100 * pctBasis : null;
+  }
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function parseAngle(token) {
+  const t = token.trim().toLowerCase();
+  if (t === "none") return 0;
+  const m = t.match(/^([+-]?[\d.]+)(deg|rad|grad|turn)?$/);
+  if (!m) return null;
+  const n = Number(m[1]);
+  if (!Number.isFinite(n)) return null;
+  switch (m[2]) {
+    case "rad":
+      return n * 180 / Math.PI;
+    case "grad":
+      return n * 0.9;
+    case "turn":
+      return n * 360;
+    default:
+      return n;
+  }
+}
+function normalizeFnArgs(inner) {
+  const slash = splitTopLevel(inner, "/");
+  if (slash.length === 2) {
+    const parts = splitWhitespace(slash[0]);
+    return parts.length === 3 ? { parts, alpha: slash[1] } : null;
+  }
+  if (slash.length > 2) return null;
+  const commas = splitTopLevel(inner, ",");
+  if (commas.length === 3) return { parts: commas, alpha: null };
+  if (commas.length === 4) {
+    return { parts: commas.slice(0, 3), alpha: commas[3] };
+  }
+  if (commas.length === 1) {
+    const parts = splitWhitespace(inner);
+    if (parts.length === 3) return { parts, alpha: null };
+  }
+  return null;
+}
+function parseAlpha(token) {
+  if (token === null) return 1;
+  const n = parseNumeric(token, 1);
+  return n === null ? null : clamp01(n);
+}
+function hslToRgb(h, s, l) {
+  h = (h % 360 + 360) % 360;
+  s = clamp01(s);
+  l = clamp01(l);
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(h / 60 % 2 - 1));
+  const m = l - c / 2;
+  const seg = Math.floor(h / 60) % 6;
+  const rgb = seg === 0 ? [c, x, 0] : seg === 1 ? [x, c, 0] : seg === 2 ? [0, c, x] : seg === 3 ? [0, x, c] : seg === 4 ? [x, 0, c] : [c, 0, x];
+  return [rgb[0] + m, rgb[1] + m, rgb[2] + m];
+}
+function parseColor(value) {
+  const input = value.trim();
+  if (!input) return null;
+  const named = NAMED[input.toLowerCase()];
+  if (named) return parseColor(named);
+  if (input.startsWith("#")) {
+    let hex = input.slice(1);
+    if (!/^[0-9a-fA-F]+$/.test(hex)) return null;
+    if (hex.length === 3 || hex.length === 4) {
+      hex = hex.split("").map((c) => c + c).join("");
+    }
+    if (hex.length !== 6 && hex.length !== 8) return null;
+    return {
+      r: parseInt(hex.slice(0, 2), 16) / 255,
+      g: parseInt(hex.slice(2, 4), 16) / 255,
+      b: parseInt(hex.slice(4, 6), 16) / 255,
+      a: hex.length === 8 ? parseInt(hex.slice(6, 8), 16) / 255 : 1
+    };
+  }
+  for (const name of ["rgba", "rgb"]) {
+    const inner = unwrapFn(input, name);
+    if (inner === null) continue;
+    const args = normalizeFnArgs(inner);
+    if (!args) return null;
+    const [r, g, b] = args.parts.map((p) => parseNumeric(p, 255));
+    const a = parseAlpha(args.alpha);
+    if (r === null || g === null || b === null || a === null) return null;
+    return { r: clamp01(r / 255), g: clamp01(g / 255), b: clamp01(b / 255), a };
+  }
+  for (const name of ["hsla", "hsl"]) {
+    const inner = unwrapFn(input, name);
+    if (inner === null) continue;
+    const args = normalizeFnArgs(inner);
+    if (!args) return null;
+    const h = parseAngle(args.parts[0]);
+    const s = parseNumeric(args.parts[1], 1);
+    const l = parseNumeric(args.parts[2], 1);
+    const a = parseAlpha(args.alpha);
+    if (h === null || s === null || l === null || a === null) return null;
+    const sNorm = args.parts[1].trim().endsWith("%") ? s : s / 100;
+    const lNorm = args.parts[2].trim().endsWith("%") ? l : l / 100;
+    const [r, g, b] = hslToRgb(h, sNorm, lNorm);
+    return { r: clamp01(r), g: clamp01(g), b: clamp01(b), a };
+  }
+  const oklabInner = unwrapFn(input, "oklab");
+  if (oklabInner !== null) {
+    const args = normalizeFnArgs(oklabInner);
+    if (!args) return null;
+    const L = parseNumeric(args.parts[0], 1);
+    const A = parseNumeric(args.parts[1], 0.4);
+    const B = parseNumeric(args.parts[2], 0.4);
+    const alpha = parseAlpha(args.alpha);
+    if (L === null || A === null || B === null || alpha === null) return null;
+    return { ...oklabToSrgb(L, A, B), a: alpha };
+  }
+  const oklchInner = unwrapFn(input, "oklch");
+  if (oklchInner !== null) {
+    const args = normalizeFnArgs(oklchInner);
+    if (!args) return null;
+    const L = parseNumeric(args.parts[0], 1);
+    const C = parseNumeric(args.parts[1], 0.4);
+    const H = parseAngle(args.parts[2]);
+    const alpha = parseAlpha(args.alpha);
+    if (L === null || C === null || H === null || alpha === null) return null;
+    const rad = H * Math.PI / 180;
+    return {
+      ...oklabToSrgb(L, C * Math.cos(rad), C * Math.sin(rad)),
+      a: alpha
+    };
+  }
+  return null;
+}
+function formatColor(color) {
+  const to255 = (n) => Math.round(clamp01(n) * 255);
+  const r = to255(color.r);
+  const g = to255(color.g);
+  const b = to255(color.b);
+  const a = clamp01(color.a);
+  if (a >= 0.9995) {
+    return `#${[r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
+  }
+  return `rgba(${r}, ${g}, ${b}, ${Number(a.toFixed(3))})`;
+}
+var toLinear = (c) => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+var toGamma = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+function srgbToOklab(r, g, b) {
+  const lr = toLinear(r);
+  const lg = toLinear(g);
+  const lb = toLinear(b);
+  const l = 0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb;
+  const m = 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb;
+  const s = 0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb;
+  const l_ = Math.cbrt(l);
+  const m_ = Math.cbrt(m);
+  const s_ = Math.cbrt(s);
+  return [
+    0.2104542553 * l_ + 0.793617785 * m_ - 0.0040720468 * s_,
+    1.9779984951 * l_ - 2.428592205 * m_ + 0.4505937099 * s_,
+    0.0259040371 * l_ + 0.7827717662 * m_ - 0.808675766 * s_
+  ];
+}
+function oklabToSrgb(L, A, B) {
+  const l_ = L + 0.3963377774 * A + 0.2158037573 * B;
+  const m_ = L - 0.1055613458 * A - 0.0638541728 * B;
+  const s_ = L - 0.0894841775 * A - 1.291485548 * B;
+  const l = l_ * l_ * l_;
+  const m = m_ * m_ * m_;
+  const s = s_ * s_ * s_;
+  const lr = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+  const lg = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+  const lb = -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s;
+  return {
+    r: clamp01(toGamma(lr)),
+    g: clamp01(toGamma(lg)),
+    b: clamp01(toGamma(lb))
+  };
+}
+function toSpace(color, space) {
+  switch (space) {
+    case "srgb":
+      return [color.r, color.g, color.b];
+    case "srgb-linear":
+      return [toLinear(color.r), toLinear(color.g), toLinear(color.b)];
+    case "oklab":
+      return srgbToOklab(color.r, color.g, color.b);
+  }
+}
+function fromSpace(coords, space) {
+  switch (space) {
+    case "srgb":
+      return {
+        r: clamp01(coords[0]),
+        g: clamp01(coords[1]),
+        b: clamp01(coords[2])
+      };
+    case "srgb-linear":
+      return {
+        r: clamp01(toGamma(coords[0])),
+        g: clamp01(toGamma(coords[1])),
+        b: clamp01(toGamma(coords[2]))
+      };
+    case "oklab":
+      return oklabToSrgb(coords[0], coords[1], coords[2]);
+  }
+}
+function mixColors(space, c1, p1, c2, p2) {
+  let a1;
+  let a2;
+  if (p1 !== null && p2 !== null) {
+    a1 = p1;
+    a2 = p2;
+  } else if (p1 !== null) {
+    a1 = p1;
+    a2 = 100 - a1;
+  } else if (p2 !== null) {
+    a2 = p2;
+    a1 = 100 - a2;
+  } else {
+    a1 = 50;
+    a2 = 50;
+  }
+  a1 = Math.max(0, Math.min(100, a1));
+  a2 = Math.max(0, Math.min(100, a2));
+  const sum = a1 + a2;
+  if (sum === 0) return null;
+  const w1 = a1 / sum;
+  const w2 = a2 / sum;
+  const alphaMultiplier = sum < 100 ? sum / 100 : 1;
+  const s1 = toSpace(c1, space);
+  const s2 = toSpace(c2, space);
+  const alpha = w1 * c1.a + w2 * c2.a;
+  const coords = [0, 1, 2].map((i) => {
+    const mixed = w1 * s1[i] * c1.a + w2 * s2[i] * c2.a;
+    return alpha === 0 ? 0 : mixed / alpha;
+  });
+  return { ...fromSpace(coords, space), a: clamp01(alpha * alphaMultiplier) };
+}
+function splitColorAndPct(arg) {
+  const tokens = splitWhitespace(arg);
+  const colorTokens = [];
+  let pct = null;
+  for (const token of tokens) {
+    if (pct === null && /^[+-]?(\d+\.?\d*|\.\d+)%$/.test(token)) {
+      pct = Number(token.slice(0, -1));
+    } else {
+      colorTokens.push(token);
+    }
+  }
+  return { color: colorTokens.join(" "), pct };
+}
+function evaluateColorExpression(expr, lookup = () => void 0) {
+  return evaluate(expr, lookup, /* @__PURE__ */ new Set());
+}
+function evaluate(expr, lookup, seen) {
+  const input = expr.trim();
+  if (!input) return null;
+  const varInner = unwrapFn(input, "var");
+  if (varInner !== null) {
+    const args = splitTopLevel(varInner, ",");
+    const name = args[0].trim().replace(/^--/, "");
+    const fallback = args.length > 1 ? args.slice(1).join(",").trim() : null;
+    if (seen.has(name)) return null;
+    const value = lookup(name);
+    if (value === void 0) {
+      return fallback === null ? null : evaluate(fallback, lookup, seen);
+    }
+    const next = new Set(seen);
+    next.add(name);
+    return evaluate(value, lookup, next);
+  }
+  const mixInner = unwrapFn(input, "color-mix");
+  if (mixInner !== null) {
+    const args = splitTopLevel(mixInner, ",");
+    if (args.length !== 3) return null;
+    const spaceTokens = splitWhitespace(args[0]);
+    if (spaceTokens.length !== 2 || spaceTokens[0].toLowerCase() !== "in") {
+      return null;
+    }
+    const space = spaceTokens[1].toLowerCase();
+    if (space !== "srgb" && space !== "srgb-linear" && space !== "oklab") return null;
+    const left = splitColorAndPct(args[1]);
+    const right = splitColorAndPct(args[2]);
+    const c1 = evaluate(left.color, lookup, seen);
+    const c2 = evaluate(right.color, lookup, seen);
+    if (!c1 || !c2) return null;
+    return mixColors(space, c1, left.pct, c2, right.pct);
+  }
+  return parseColor(input);
+}
+function rgba(color, alpha) {
+  const parsed = parseColor(color);
+  if (!parsed) throw new TypeError(`Unparseable color: ${color}`);
+  return formatColor({ ...parsed, a: clamp01(parsed.a * alpha) });
+}
+
+// src/flip.ts
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function flipRing(ring, primary) {
+  const current = isPlainObject(ring) ? ring.DEFAULT : ring;
+  if (typeof current !== "string" || typeof primary !== "string") return ring;
+  const from = evaluateColorExpression(current);
+  const to = evaluateColorExpression(primary);
+  if (!from || !to) return ring;
+  const value = formatColor({ ...to, a: from.a });
+  return isPlainObject(ring) ? { DEFAULT: value } : value;
+}
+function flipMode(mode, path) {
+  const intent = mode?.colors?.intent;
+  for (const key of ["primary", "accent"]) {
+    if (!isPlainObject(intent) || !isPlainObject(intent[key])) {
+      throw new Error(
+        `flipThemeSchema: "${path}.colors.intent.${key}" is missing. A flip needs both "primary" and "accent" in every mode.`
+      );
+    }
+  }
+  const flipped = structuredClone(mode);
+  const { primary, accent } = flipped.colors.intent;
+  flipped.colors.intent.primary = accent;
+  flipped.colors.intent.accent = primary;
+  const single = flipped.colors.role?.single;
+  if (isPlainObject(single) && single.ring !== void 0) {
+    single.ring = flipRing(single.ring, accent.DEFAULT);
+  }
+  return flipped;
+}
+function flipThemeSchema(theme61) {
+  if (!isPlainObject(theme61) || !isPlainObject(theme61.light)) {
+    throw new Error(
+      `flipThemeSchema: "theme" must be a complete ThemeSchema with a "light" mode (e.g. a bundled theme).`
+    );
+  }
+  return {
+    light: flipMode(theme61.light, "light"),
+    ...theme61.dark ? { dark: flipMode(theme61.dark, "dark") } : {}
+  };
+}
+
+// src/generate.ts
+function staticValue(value, lookup) {
+  if (!value.includes("color-mix(")) return null;
+  const resolved = evaluateColorExpression(value, lookup);
+  return resolved ? formatColor(resolved) : null;
+}
+function resolveStaticOverrides(tokens) {
+  const lookup = (name) => tokens[name];
+  const out = {};
+  for (const [key, value] of Object.entries(tokens)) {
+    const literal = staticValue(value, lookup);
+    if (literal !== null) out[key] = literal;
+  }
+  return out;
+}
+function resolveStaticTokens(tokens) {
+  return { ...tokens, ...resolveStaticOverrides(tokens) };
+}
+function normalizePrefix(prefix) {
+  if (prefix === "") return "";
+  return prefix.endsWith("-") ? prefix : `${prefix}-`;
+}
+var TokenSchemaError = class extends Error {
+  name = "TokenSchemaError";
+};
+var MERGE_HINT = "To override parts of an existing theme, merge your overrides over a complete base first: mergeThemeSchema(base, overrides).";
+function isPlainObject2(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function assertSchemaContainers(schema) {
+  const bad = (path, got) => {
+    throw new TokenSchemaError(
+      `Invalid TokenSchema: "${path}" is ${got === void 0 ? "missing" : "not an object"} \u2014 a complete schema has the shape { colors: { intent, role: { paired, single } } }. ${MERGE_HINT}`
+    );
+  };
+  if (!isPlainObject2(schema)) bad("(schema)", schema);
+  if (!isPlainObject2(schema.colors)) bad("colors", schema.colors);
+  if (!isPlainObject2(schema.colors.intent)) bad("colors.intent", schema.colors.intent);
+  if (!isPlainObject2(schema.colors.role)) bad("colors.role", schema.colors.role);
+  if (!isPlainObject2(schema.colors.role.paired)) {
+    bad("colors.role.paired", schema.colors.role.paired);
+  }
+  if (!isPlainObject2(schema.colors.role.single)) {
+    bad("colors.role.single", schema.colors.role.single);
+  }
+}
+function assertColorPair(value, path) {
+  if (!isPlainObject2(value)) {
+    throw new TokenSchemaError(
+      `Invalid TokenSchema: "${path}" must be an object with string "DEFAULT" and "foreground" (got ${describe(value)}). ${MERGE_HINT}`
+    );
+  }
+  for (const key of ["DEFAULT", "foreground"]) {
+    if (typeof value[key] !== "string") {
+      throw new TokenSchemaError(
+        `Invalid TokenSchema: "${path}" must declare a string "${key}" (got ${describe(value[key])}). ${MERGE_HINT}`
+      );
+    }
+  }
+  assertOptionalStates(
+    value,
+    ["hover", "active", "foregroundHover", "foregroundActive"],
+    path
+  );
+}
+function assertOptionalStates(value, keys, path) {
+  for (const key of keys) {
+    const v = value[key];
+    if (v !== void 0 && v !== null && typeof v !== "string") {
+      throw new TokenSchemaError(
+        `Invalid TokenSchema: "${path}.${key}" must be a string when present (got ${describe(v)}). ${MERGE_HINT}`
+      );
+    }
+  }
+}
+function assertSingleColor(value, path) {
+  if (typeof value === "string") return;
+  if (!isPlainObject2(value) || typeof value.DEFAULT !== "string") {
+    throw new TokenSchemaError(
+      `Invalid TokenSchema: "${path}" must be a string or an object with a string "DEFAULT" (got ${describe(value)}). ${MERGE_HINT}`
+    );
+  }
+  assertOptionalStates(value, ["hover", "active"], path);
+}
+function describe(value) {
+  if (value === null) return "null";
+  if (Array.isArray(value)) return "an array";
+  if (typeof value === "object") {
+    return `an object with keys [${Object.keys(value).join(", ")}]`;
+  }
+  return typeof value === "string" ? JSON.stringify(value) : String(value);
+}
+function isSingleColorObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value) && "DEFAULT" in value;
+}
+function deriveColorMixStates(cssVarRef, strategy) {
+  const target = strategy.kind === "contrast" ? strategy.mode === "light" ? "black" : "white" : strategy.ref;
+  return {
+    hover: `color-mix(in oklab, ${cssVarRef}, ${target} 10%)`,
+    active: `color-mix(in oklab, ${cssVarRef}, ${target} 20%)`
+  };
+}
+function fillPairStates(pair, prefix, key, strategy) {
+  if (pair.hover !== void 0 && pair.active !== void 0) return pair;
+  const derived = deriveColorMixStates(`var(--${prefix}color-${key})`, strategy);
+  return {
+    ...pair,
+    hover: pair.hover ?? derived.hover,
+    active: pair.active ?? derived.active
+  };
+}
+function fillColorValueStates(color, prefix, key, strategy) {
+  if (color.hover !== void 0 && color.active !== void 0) return color;
+  const derived = deriveColorMixStates(`var(--${prefix}color-${key})`, strategy);
+  return {
+    ...color,
+    hover: color.hover ?? derived.hover,
+    active: color.active ?? derived.active
+  };
+}
+function generatePairedColorTokens(tokens, key, pair, prefix) {
+  tokens[`${prefix}color-${key}`] = pair.DEFAULT;
+  tokens[`${prefix}color-${key}-hover`] = pair.hover ?? pair.DEFAULT;
+  tokens[`${prefix}color-${key}-active`] = pair.active ?? pair.DEFAULT;
+  tokens[`${prefix}color-${key}-foreground`] = pair.foreground;
+  tokens[`${prefix}color-${key}-foreground-hover`] = pair.foregroundHover ?? pair.foreground;
+  tokens[`${prefix}color-${key}-foreground-active`] = pair.foregroundActive ?? pair.foreground;
+}
+function generateSingleColorTokens(tokens, key, color, prefix) {
+  if (isSingleColorObject(color)) {
+    tokens[`${prefix}color-${key}`] = color.DEFAULT;
+    tokens[`${prefix}color-${key}-hover`] = color.hover ?? color.DEFAULT;
+    tokens[`${prefix}color-${key}-active`] = color.active ?? color.DEFAULT;
+  } else {
+    tokens[`${prefix}color-${key}`] = color;
+    tokens[`${prefix}color-${key}-hover`] = color;
+    tokens[`${prefix}color-${key}-active`] = color;
+  }
+}
+function generateCssTokens(schema, prefix, options = {}) {
+  const opts = typeof options === "string" ? { mode: options } : options;
+  const mode = opts.mode ?? "light";
+  const deriveStates = opts.deriveStates ?? true;
+  const surfaceContrast = opts.surfaceForegroundContrast ?? 50;
+  const fallback = opts.fallback ?? "none";
+  assertSchemaContainers(schema);
+  const p = normalizePrefix(prefix);
+  const tokens = {};
+  let referencesForeground = false;
+  const intentStrategy = { kind: "contrast", mode };
+  for (const [key, pair] of Object.entries(schema.colors.intent)) {
+    assertColorPair(pair, `colors.intent.${key}`);
+    const filled = deriveStates ? fillPairStates(pair, p, key, intentStrategy) : pair;
+    generatePairedColorTokens(tokens, key, filled, p);
+  }
+  const contrastMix = mode === "light" ? "black" : "white";
+  for (const key of Object.keys(schema.colors.intent)) {
+    tokens[`${p}color-surface-${key}`] = `color-mix(in srgb, var(--${p}color-${key}) 15%, var(--${p}color-background))`;
+    tokens[`${p}color-surface-${key}-foreground`] = `color-mix(in srgb, var(--${p}color-${key}), ${contrastMix} ${surfaceContrast}%)`;
+    tokens[`${p}color-surface-${key}-border`] = `color-mix(in srgb, var(--${p}color-${key}) 30%, var(--${p}color-background))`;
+  }
+  const roleStrategy = {
+    kind: "foreground",
+    ref: `var(--${p}color-foreground)`
+  };
+  for (const [key, pair] of Object.entries(schema.colors.role.paired)) {
+    assertColorPair(pair, `colors.role.paired.${key}`);
+    const derive = key !== "background" && deriveStates;
+    if (derive && (pair.hover === void 0 || pair.active === void 0)) {
+      referencesForeground = true;
+    }
+    const filled = derive ? fillPairStates(pair, p, key, roleStrategy) : pair;
+    generatePairedColorTokens(tokens, key, filled, p);
+  }
+  for (const [key, color] of Object.entries(schema.colors.role.single)) {
+    assertSingleColor(color, `colors.role.single.${key}`);
+    if (isSingleColorObject(color) && deriveStates) {
+      if (color.hover === void 0 || color.active === void 0) {
+        referencesForeground = true;
+      }
+      generateSingleColorTokens(
+        tokens,
+        key,
+        fillColorValueStates(color, p, key, roleStrategy),
+        p
+      );
+    } else {
+      generateSingleColorTokens(tokens, key, color, p);
+    }
+  }
+  if (Object.keys(schema.colors.intent).length > 0 && tokens[`${p}color-background`] === void 0) {
+    throw new TokenSchemaError(
+      `Invalid TokenSchema: "colors.role.paired.background" is required when intent colors are present \u2014 every surface-{intent} token references var(--${p}color-background), which this schema's output would never declare. ${MERGE_HINT}`
+    );
+  }
+  if (referencesForeground && tokens[`${p}color-foreground`] === void 0) {
+    throw new TokenSchemaError(
+      `Invalid TokenSchema: "colors.role.single.foreground" is required when role hover/active states are derived \u2014 derived values reference var(--${p}color-foreground), which this schema's output would never declare. Declare it, or pass deriveStates: false. ${MERGE_HINT}`
+    );
+  }
+  return fallback === "static" ? resolveStaticTokens(tokens) : tokens;
+}
+function getBaseColor(key) {
+  const match = key.match(/color-([a-z]+)/);
+  return match ? match[1] : key;
+}
+function toCssString(tokens, selector = ":root") {
+  const keys = Object.keys(tokens);
+  if (keys.length === 0) return `${selector} {
+}
+`;
+  const maxLen = Math.max(...keys.map((k) => `--${k}`.length));
+  const groups = /* @__PURE__ */ new Map();
+  for (const [key, value] of Object.entries(tokens)) {
+    const base = getBaseColor(key);
+    let group = groups.get(base);
+    if (!group) {
+      group = [];
+      groups.set(base, group);
+    }
+    group.push([key, value]);
+  }
+  const formatVar = ([key, value]) => {
+    const cssKey = `--${key}:`;
+    return `	${cssKey.padEnd(maxLen + 1)} ${value};`;
+  };
+  const parts = [];
+  for (const entries of groups.values()) {
+    parts.push(entries.map(formatVar).join("\n"));
+  }
+  return `${selector} {
+${parts.join("\n\n")}
+}
+`;
+}
+
+// src/themes/mod.ts
+var mod_exports = {};
+__export(mod_exports, {
+  amberOliveSafari: () => amber_olive_safari_default,
+  blueOrange: () => blue_orange_default,
+  bundledThemeNames: () => bundledThemeNames,
+  bundledThemes: () => bundledThemes,
+  coralAmber: () => coral_amber_default,
+  cyanAmber: () => cyan_amber_default,
+  cyanFuchsia: () => cyan_fuchsia_default,
+  cyanInk: () => cyan_ink_default,
+  cyanRed: () => cyan_red_default,
+  cyanSlate: () => cyan_slate_default,
+  cyanViolet: () => cyan_violet_default,
+  disco: () => disco_default,
+  electricLemonade: () => electric_lemonade_default,
+  emeraldAmberForest: () => emerald_amber_forest_default,
+  emeraldPink: () => emerald_pink_default,
+  fuchsiaEmerald: () => fuchsia_emerald_default,
+  getBundledTheme: () => getBundledTheme,
+  gray: () => gray_default,
+  hummingbird: () => hummingbird_default,
+  indigoAmber: () => indigo_amber_default,
+  limeFuchsiaNeon: () => lime_fuchsia_neon_default,
+  mauve: () => mauve_default,
+  mauveLimeElectric: () => mauve_lime_electric_default,
+  mauveTeal: () => mauve_teal_default,
+  mintGraphite: () => mint_graphite_default,
+  mist: () => mist_default,
+  mistIndigoFjord: () => mist_indigo_fjord_default,
+  mistVioletAurora: () => mist_violet_aurora_default,
+  monokaiCyan: () => monokai_cyan_default,
+  monokaiGreen: () => monokai_green_default,
+  monokaiPink: () => monokai_pink_default,
+  nebula: () => nebula_default,
+  nightCandy: () => night_candy_default,
+  oldGlory: () => old_glory_default,
+  olive: () => olive_default,
+  oliveAmberSafari: () => olive_amber_safari_default,
+  orangePinkSunset: () => orange_pink_sunset_default,
+  peacock: () => peacock_default,
+  pinkEmerald: () => pink_emerald_default,
+  pinkTeal: () => pink_teal_default,
+  purpleYellow: () => purple_yellow_default,
+  rainbow: () => rainbow_default,
+  redBlue: () => red_blue_default,
+  redCyan: () => red_cyan_default,
+  redSky: () => red_sky_default,
+  redSkySlate: () => red_sky_slate_default,
+  roseTeal: () => rose_teal_default,
+  skyAmber: () => sky_amber_default,
+  slateCyan: () => slate_cyan_default,
+  slateTealOcean: () => slate_teal_ocean_default,
+  stone: () => stone_default,
+  stoneOrangeEarth: () => stone_orange_earth_default,
+  stoneTealOasis: () => stone_teal_oasis_default,
+  taupe: () => taupe_default,
+  taupeOliveClay: () => taupe_olive_clay_default,
+  taupeRoseBlush: () => taupe_rose_blush_default,
+  tealRose: () => teal_rose_default,
+  themeNames: () => themeNames,
+  velvet: () => velvet_default,
+  violetCyan: () => violet_cyan_default,
+  violetLime: () => violet_lime_default,
+  violetRoseDusk: () => violet_rose_dusk_default,
+  watermelon: () => watermelon_default,
+  zinc: () => zinc_default
+});
+
 // src/colors.ts
 var colors = {
   black: "#000000",
@@ -631,720 +1350,33 @@ var colors = {
   }
 };
 
-// src/color.ts
-var NAMED = {
-  transparent: "#00000000",
-  black: "#000000",
-  silver: "#c0c0c0",
-  gray: "#808080",
-  grey: "#808080",
-  white: "#ffffff",
-  maroon: "#800000",
-  red: "#ff0000",
-  purple: "#800080",
-  fuchsia: "#ff00ff",
-  magenta: "#ff00ff",
-  green: "#008000",
-  lime: "#00ff00",
-  olive: "#808000",
-  yellow: "#ffff00",
-  navy: "#000080",
-  blue: "#0000ff",
-  teal: "#008080",
-  aqua: "#00ffff",
-  cyan: "#00ffff",
-  orange: "#ffa500"
+// src/themes/_info.ts
+var infoBlue08 = {
+  50: "#eff6ff",
+  100: "#dbeafe",
+  200: "#bfdbfe",
+  300: "#9bc5f3",
+  400: "#80a5d4",
+  500: "#6b88b8",
+  600: "#57709f",
+  700: "#495f8e",
+  800: "#394d7a",
+  900: "#2d406d",
+  950: "#182650"
 };
-var clamp01 = (n) => n < 0 ? 0 : n > 1 ? 1 : n;
-function splitTopLevel(input, separator) {
-  const out = [];
-  let depth = 0;
-  let cur = "";
-  for (const ch of input) {
-    if (ch === "(") depth++;
-    else if (ch === ")") depth--;
-    if (ch === separator && depth === 0) {
-      out.push(cur.trim());
-      cur = "";
-    } else {
-      cur += ch;
-    }
-  }
-  out.push(cur.trim());
-  return out;
-}
-function splitWhitespace(input) {
-  const out = [];
-  let depth = 0;
-  let cur = "";
-  for (const ch of input) {
-    if (ch === "(") depth++;
-    else if (ch === ")") depth--;
-    if (/\s/.test(ch) && depth === 0) {
-      if (cur) out.push(cur);
-      cur = "";
-    } else {
-      cur += ch;
-    }
-  }
-  if (cur) out.push(cur);
-  return out;
-}
-function unwrapFn(input, name) {
-  const lower = input.toLowerCase();
-  if (!lower.startsWith(name + "(") || !input.endsWith(")")) return null;
-  const inner = input.slice(name.length + 1, -1);
-  let depth = 0;
-  for (const ch of inner) {
-    if (ch === "(") depth++;
-    else if (ch === ")") {
-      depth--;
-      if (depth < 0) return null;
-    }
-  }
-  return depth === 0 ? inner : null;
-}
-function parseNumeric(token, pctBasis) {
-  const t = token.trim().toLowerCase();
-  if (t === "none") return 0;
-  if (t.endsWith("%")) {
-    const n2 = Number(t.slice(0, -1));
-    return Number.isFinite(n2) ? n2 / 100 * pctBasis : null;
-  }
-  const n = Number(t);
-  return Number.isFinite(n) ? n : null;
-}
-function parseAngle(token) {
-  const t = token.trim().toLowerCase();
-  if (t === "none") return 0;
-  const m = t.match(/^([+-]?[\d.]+)(deg|rad|grad|turn)?$/);
-  if (!m) return null;
-  const n = Number(m[1]);
-  if (!Number.isFinite(n)) return null;
-  switch (m[2]) {
-    case "rad":
-      return n * 180 / Math.PI;
-    case "grad":
-      return n * 0.9;
-    case "turn":
-      return n * 360;
-    default:
-      return n;
-  }
-}
-function normalizeFnArgs(inner) {
-  const slash = splitTopLevel(inner, "/");
-  if (slash.length === 2) {
-    const parts = splitWhitespace(slash[0]);
-    return parts.length === 3 ? { parts, alpha: slash[1] } : null;
-  }
-  if (slash.length > 2) return null;
-  const commas = splitTopLevel(inner, ",");
-  if (commas.length === 3) return { parts: commas, alpha: null };
-  if (commas.length === 4) {
-    return { parts: commas.slice(0, 3), alpha: commas[3] };
-  }
-  if (commas.length === 1) {
-    const parts = splitWhitespace(inner);
-    if (parts.length === 3) return { parts, alpha: null };
-  }
-  return null;
-}
-function parseAlpha(token) {
-  if (token === null) return 1;
-  const n = parseNumeric(token, 1);
-  return n === null ? null : clamp01(n);
-}
-function hslToRgb(h, s, l) {
-  h = (h % 360 + 360) % 360;
-  s = clamp01(s);
-  l = clamp01(l);
-  const c = (1 - Math.abs(2 * l - 1)) * s;
-  const x = c * (1 - Math.abs(h / 60 % 2 - 1));
-  const m = l - c / 2;
-  const seg = Math.floor(h / 60) % 6;
-  const rgb = seg === 0 ? [c, x, 0] : seg === 1 ? [x, c, 0] : seg === 2 ? [0, c, x] : seg === 3 ? [0, x, c] : seg === 4 ? [x, 0, c] : [c, 0, x];
-  return [rgb[0] + m, rgb[1] + m, rgb[2] + m];
-}
-function parseColor(value) {
-  const input = value.trim();
-  if (!input) return null;
-  const named = NAMED[input.toLowerCase()];
-  if (named) return parseColor(named);
-  if (input.startsWith("#")) {
-    let hex = input.slice(1);
-    if (!/^[0-9a-fA-F]+$/.test(hex)) return null;
-    if (hex.length === 3 || hex.length === 4) {
-      hex = hex.split("").map((c) => c + c).join("");
-    }
-    if (hex.length !== 6 && hex.length !== 8) return null;
-    return {
-      r: parseInt(hex.slice(0, 2), 16) / 255,
-      g: parseInt(hex.slice(2, 4), 16) / 255,
-      b: parseInt(hex.slice(4, 6), 16) / 255,
-      a: hex.length === 8 ? parseInt(hex.slice(6, 8), 16) / 255 : 1
-    };
-  }
-  for (const name of ["rgba", "rgb"]) {
-    const inner = unwrapFn(input, name);
-    if (inner === null) continue;
-    const args = normalizeFnArgs(inner);
-    if (!args) return null;
-    const [r, g, b] = args.parts.map((p) => parseNumeric(p, 255));
-    const a = parseAlpha(args.alpha);
-    if (r === null || g === null || b === null || a === null) return null;
-    return { r: clamp01(r / 255), g: clamp01(g / 255), b: clamp01(b / 255), a };
-  }
-  for (const name of ["hsla", "hsl"]) {
-    const inner = unwrapFn(input, name);
-    if (inner === null) continue;
-    const args = normalizeFnArgs(inner);
-    if (!args) return null;
-    const h = parseAngle(args.parts[0]);
-    const s = parseNumeric(args.parts[1], 1);
-    const l = parseNumeric(args.parts[2], 1);
-    const a = parseAlpha(args.alpha);
-    if (h === null || s === null || l === null || a === null) return null;
-    const sNorm = args.parts[1].trim().endsWith("%") ? s : s / 100;
-    const lNorm = args.parts[2].trim().endsWith("%") ? l : l / 100;
-    const [r, g, b] = hslToRgb(h, sNorm, lNorm);
-    return { r: clamp01(r), g: clamp01(g), b: clamp01(b), a };
-  }
-  const oklabInner = unwrapFn(input, "oklab");
-  if (oklabInner !== null) {
-    const args = normalizeFnArgs(oklabInner);
-    if (!args) return null;
-    const L = parseNumeric(args.parts[0], 1);
-    const A = parseNumeric(args.parts[1], 0.4);
-    const B = parseNumeric(args.parts[2], 0.4);
-    const alpha = parseAlpha(args.alpha);
-    if (L === null || A === null || B === null || alpha === null) return null;
-    return { ...oklabToSrgb(L, A, B), a: alpha };
-  }
-  const oklchInner = unwrapFn(input, "oklch");
-  if (oklchInner !== null) {
-    const args = normalizeFnArgs(oklchInner);
-    if (!args) return null;
-    const L = parseNumeric(args.parts[0], 1);
-    const C = parseNumeric(args.parts[1], 0.4);
-    const H = parseAngle(args.parts[2]);
-    const alpha = parseAlpha(args.alpha);
-    if (L === null || C === null || H === null || alpha === null) return null;
-    const rad = H * Math.PI / 180;
-    return {
-      ...oklabToSrgb(L, C * Math.cos(rad), C * Math.sin(rad)),
-      a: alpha
-    };
-  }
-  return null;
-}
-function formatColor(color) {
-  const to255 = (n) => Math.round(clamp01(n) * 255);
-  const r = to255(color.r);
-  const g = to255(color.g);
-  const b = to255(color.b);
-  const a = clamp01(color.a);
-  if (a >= 0.9995) {
-    return "#" + [r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("");
-  }
-  return `rgba(${r}, ${g}, ${b}, ${Number(a.toFixed(3))})`;
-}
-var toLinear = (c) => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-var toGamma = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
-function srgbToOklab(r, g, b) {
-  const lr = toLinear(r);
-  const lg = toLinear(g);
-  const lb = toLinear(b);
-  const l = 0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb;
-  const m = 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb;
-  const s = 0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb;
-  const l_ = Math.cbrt(l);
-  const m_ = Math.cbrt(m);
-  const s_ = Math.cbrt(s);
-  return [
-    0.2104542553 * l_ + 0.793617785 * m_ - 0.0040720468 * s_,
-    1.9779984951 * l_ - 2.428592205 * m_ + 0.4505937099 * s_,
-    0.0259040371 * l_ + 0.7827717662 * m_ - 0.808675766 * s_
-  ];
-}
-function oklabToSrgb(L, A, B) {
-  const l_ = L + 0.3963377774 * A + 0.2158037573 * B;
-  const m_ = L - 0.1055613458 * A - 0.0638541728 * B;
-  const s_ = L - 0.0894841775 * A - 1.291485548 * B;
-  const l = l_ * l_ * l_;
-  const m = m_ * m_ * m_;
-  const s = s_ * s_ * s_;
-  const lr = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
-  const lg = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
-  const lb = -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s;
-  return {
-    r: clamp01(toGamma(lr)),
-    g: clamp01(toGamma(lg)),
-    b: clamp01(toGamma(lb))
-  };
-}
-function toSpace(color, space) {
-  switch (space) {
-    case "srgb":
-      return [color.r, color.g, color.b];
-    case "srgb-linear":
-      return [toLinear(color.r), toLinear(color.g), toLinear(color.b)];
-    case "oklab":
-      return srgbToOklab(color.r, color.g, color.b);
-  }
-}
-function fromSpace(coords, space) {
-  switch (space) {
-    case "srgb":
-      return {
-        r: clamp01(coords[0]),
-        g: clamp01(coords[1]),
-        b: clamp01(coords[2])
-      };
-    case "srgb-linear":
-      return {
-        r: clamp01(toGamma(coords[0])),
-        g: clamp01(toGamma(coords[1])),
-        b: clamp01(toGamma(coords[2]))
-      };
-    case "oklab":
-      return oklabToSrgb(coords[0], coords[1], coords[2]);
-  }
-}
-function mixColors(space, c1, p1, c2, p2) {
-  let a1;
-  let a2;
-  if (p1 === null && p2 === null) {
-    a1 = 50;
-    a2 = 50;
-  } else if (p1 === null) {
-    a2 = p2;
-    a1 = 100 - a2;
-  } else if (p2 === null) {
-    a1 = p1;
-    a2 = 100 - a1;
-  } else {
-    a1 = p1;
-    a2 = p2;
-  }
-  a1 = Math.max(0, Math.min(100, a1));
-  a2 = Math.max(0, Math.min(100, a2));
-  const sum = a1 + a2;
-  if (sum === 0) return null;
-  const w1 = a1 / sum;
-  const w2 = a2 / sum;
-  const alphaMultiplier = sum < 100 ? sum / 100 : 1;
-  const s1 = toSpace(c1, space);
-  const s2 = toSpace(c2, space);
-  const alpha = w1 * c1.a + w2 * c2.a;
-  const coords = [0, 1, 2].map((i) => {
-    const mixed = w1 * s1[i] * c1.a + w2 * s2[i] * c2.a;
-    return alpha === 0 ? 0 : mixed / alpha;
-  });
-  return { ...fromSpace(coords, space), a: clamp01(alpha * alphaMultiplier) };
-}
-function splitColorAndPct(arg) {
-  const tokens = splitWhitespace(arg);
-  const colorTokens = [];
-  let pct = null;
-  for (const token of tokens) {
-    if (pct === null && /^[+-]?(\d+\.?\d*|\.\d+)%$/.test(token)) {
-      pct = Number(token.slice(0, -1));
-    } else {
-      colorTokens.push(token);
-    }
-  }
-  return { color: colorTokens.join(" "), pct };
-}
-function evaluateColorExpression(expr, lookup = () => void 0) {
-  return evaluate(expr, lookup, /* @__PURE__ */ new Set());
-}
-function evaluate(expr, lookup, seen) {
-  const input = expr.trim();
-  if (!input) return null;
-  const varInner = unwrapFn(input, "var");
-  if (varInner !== null) {
-    const args = splitTopLevel(varInner, ",");
-    const name = args[0].trim().replace(/^--/, "");
-    const fallback = args.length > 1 ? args.slice(1).join(",").trim() : null;
-    if (seen.has(name)) return null;
-    const value = lookup(name);
-    if (value === void 0) {
-      return fallback === null ? null : evaluate(fallback, lookup, seen);
-    }
-    const next = new Set(seen);
-    next.add(name);
-    return evaluate(value, lookup, next);
-  }
-  const mixInner = unwrapFn(input, "color-mix");
-  if (mixInner !== null) {
-    const args = splitTopLevel(mixInner, ",");
-    if (args.length !== 3) return null;
-    const spaceTokens = splitWhitespace(args[0]);
-    if (spaceTokens.length !== 2 || spaceTokens[0].toLowerCase() !== "in") {
-      return null;
-    }
-    const space = spaceTokens[1].toLowerCase();
-    if (space !== "srgb" && space !== "srgb-linear" && space !== "oklab") return null;
-    const left = splitColorAndPct(args[1]);
-    const right = splitColorAndPct(args[2]);
-    const c1 = evaluate(left.color, lookup, seen);
-    const c2 = evaluate(right.color, lookup, seen);
-    if (!c1 || !c2) return null;
-    return mixColors(space, c1, left.pct, c2, right.pct);
-  }
-  return parseColor(input);
-}
-function rgba(color, alpha) {
-  const parsed = parseColor(color);
-  if (!parsed) throw new TypeError(`Unparseable color: ${color}`);
-  return formatColor({ ...parsed, a: clamp01(parsed.a * alpha) });
-}
-
-// src/flip.ts
-function isPlainObject(value) {
-  return value !== null && typeof value === "object" && !Array.isArray(value);
-}
-function flipRing(ring, primary) {
-  const current = isPlainObject(ring) ? ring.DEFAULT : ring;
-  if (typeof current !== "string" || typeof primary !== "string") return ring;
-  const from = evaluateColorExpression(current);
-  const to = evaluateColorExpression(primary);
-  if (!from || !to) return ring;
-  const value = formatColor({ ...to, a: from.a });
-  return isPlainObject(ring) ? { DEFAULT: value } : value;
-}
-function flipMode(mode, path) {
-  const intent = mode?.colors?.intent;
-  for (const key of ["primary", "accent"]) {
-    if (!isPlainObject(intent) || !isPlainObject(intent[key])) {
-      throw new Error(
-        `flipThemeSchema: "${path}.colors.intent.${key}" is missing. A flip needs both "primary" and "accent" in every mode.`
-      );
-    }
-  }
-  const flipped = structuredClone(mode);
-  const { primary, accent } = flipped.colors.intent;
-  flipped.colors.intent.primary = accent;
-  flipped.colors.intent.accent = primary;
-  const single = flipped.colors.role?.single;
-  if (isPlainObject(single) && single.ring !== void 0) {
-    single.ring = flipRing(single.ring, accent.DEFAULT);
-  }
-  return flipped;
-}
-function flipThemeSchema(theme61) {
-  if (!isPlainObject(theme61) || !isPlainObject(theme61.light)) {
-    throw new Error(
-      `flipThemeSchema: "theme" must be a complete ThemeSchema with a "light" mode (e.g. a bundled theme).`
-    );
-  }
-  return {
-    light: flipMode(theme61.light, "light"),
-    ...theme61.dark ? { dark: flipMode(theme61.dark, "dark") } : {}
-  };
-}
-
-// src/generate.ts
-function staticValue(value, lookup) {
-  if (!value.includes("color-mix(")) return null;
-  const resolved = evaluateColorExpression(value, lookup);
-  return resolved ? formatColor(resolved) : null;
-}
-function resolveStaticOverrides(tokens) {
-  const lookup = (name) => tokens[name];
-  const out = {};
-  for (const [key, value] of Object.entries(tokens)) {
-    const literal = staticValue(value, lookup);
-    if (literal !== null) out[key] = literal;
-  }
-  return out;
-}
-function resolveStaticTokens(tokens) {
-  return { ...tokens, ...resolveStaticOverrides(tokens) };
-}
-function normalizePrefix(prefix) {
-  if (prefix === "") return "";
-  return prefix.endsWith("-") ? prefix : prefix + "-";
-}
-var TokenSchemaError = class extends Error {
-  name = "TokenSchemaError";
+var infoBlue11 = {
+  50: "#eff6ff",
+  100: "#dbeafe",
+  200: "#bfdbfe",
+  300: "#93c5fd",
+  400: "#72a6e6",
+  500: "#5f87c9",
+  600: "#4d6fb0",
+  700: "#405d9e",
+  800: "#314a8a",
+  900: "#253e7c",
+  950: "#172554"
 };
-var MERGE_HINT = "To override parts of an existing theme, merge your overrides over a complete base first: mergeThemeSchema(base, overrides).";
-function isPlainObject2(value) {
-  return value !== null && typeof value === "object" && !Array.isArray(value);
-}
-function assertSchemaContainers(schema) {
-  const bad = (path, got) => {
-    throw new TokenSchemaError(
-      `Invalid TokenSchema: "${path}" is ${got === void 0 ? "missing" : "not an object"} \u2014 a complete schema has the shape { colors: { intent, role: { paired, single } } }. ${MERGE_HINT}`
-    );
-  };
-  if (!isPlainObject2(schema)) bad("(schema)", schema);
-  if (!isPlainObject2(schema.colors)) bad("colors", schema.colors);
-  if (!isPlainObject2(schema.colors.intent)) bad("colors.intent", schema.colors.intent);
-  if (!isPlainObject2(schema.colors.role)) bad("colors.role", schema.colors.role);
-  if (!isPlainObject2(schema.colors.role.paired)) {
-    bad("colors.role.paired", schema.colors.role.paired);
-  }
-  if (!isPlainObject2(schema.colors.role.single)) {
-    bad("colors.role.single", schema.colors.role.single);
-  }
-}
-function assertColorPair(value, path) {
-  if (!isPlainObject2(value)) {
-    throw new TokenSchemaError(
-      `Invalid TokenSchema: "${path}" must be an object with string "DEFAULT" and "foreground" (got ${describe(value)}). ${MERGE_HINT}`
-    );
-  }
-  for (const key of ["DEFAULT", "foreground"]) {
-    if (typeof value[key] !== "string") {
-      throw new TokenSchemaError(
-        `Invalid TokenSchema: "${path}" must declare a string "${key}" (got ${describe(value[key])}). ${MERGE_HINT}`
-      );
-    }
-  }
-  assertOptionalStates(
-    value,
-    ["hover", "active", "foregroundHover", "foregroundActive"],
-    path
-  );
-}
-function assertOptionalStates(value, keys, path) {
-  for (const key of keys) {
-    const v = value[key];
-    if (v !== void 0 && v !== null && typeof v !== "string") {
-      throw new TokenSchemaError(
-        `Invalid TokenSchema: "${path}.${key}" must be a string when present (got ${describe(v)}). ${MERGE_HINT}`
-      );
-    }
-  }
-}
-function assertSingleColor(value, path) {
-  if (typeof value === "string") return;
-  if (!isPlainObject2(value) || typeof value.DEFAULT !== "string") {
-    throw new TokenSchemaError(
-      `Invalid TokenSchema: "${path}" must be a string or an object with a string "DEFAULT" (got ${describe(value)}). ${MERGE_HINT}`
-    );
-  }
-  assertOptionalStates(value, ["hover", "active"], path);
-}
-function describe(value) {
-  if (value === null) return "null";
-  if (Array.isArray(value)) return "an array";
-  if (typeof value === "object") {
-    return `an object with keys [${Object.keys(value).join(", ")}]`;
-  }
-  return typeof value === "string" ? JSON.stringify(value) : String(value);
-}
-function isSingleColorObject(value) {
-  return value !== null && typeof value === "object" && !Array.isArray(value) && "DEFAULT" in value;
-}
-function deriveColorMixStates(cssVarRef, strategy) {
-  const target = strategy.kind === "contrast" ? strategy.mode === "light" ? "black" : "white" : strategy.ref;
-  return {
-    hover: `color-mix(in oklab, ${cssVarRef}, ${target} 10%)`,
-    active: `color-mix(in oklab, ${cssVarRef}, ${target} 20%)`
-  };
-}
-function fillPairStates(pair, prefix, key, strategy) {
-  if (pair.hover !== void 0 && pair.active !== void 0) return pair;
-  const derived = deriveColorMixStates(`var(--${prefix}color-${key})`, strategy);
-  return {
-    ...pair,
-    hover: pair.hover ?? derived.hover,
-    active: pair.active ?? derived.active
-  };
-}
-function fillColorValueStates(color, prefix, key, strategy) {
-  if (color.hover !== void 0 && color.active !== void 0) return color;
-  const derived = deriveColorMixStates(`var(--${prefix}color-${key})`, strategy);
-  return {
-    ...color,
-    hover: color.hover ?? derived.hover,
-    active: color.active ?? derived.active
-  };
-}
-function generatePairedColorTokens(tokens, key, pair, prefix) {
-  tokens[`${prefix}color-${key}`] = pair.DEFAULT;
-  tokens[`${prefix}color-${key}-hover`] = pair.hover ?? pair.DEFAULT;
-  tokens[`${prefix}color-${key}-active`] = pair.active ?? pair.DEFAULT;
-  tokens[`${prefix}color-${key}-foreground`] = pair.foreground;
-  tokens[`${prefix}color-${key}-foreground-hover`] = pair.foregroundHover ?? pair.foreground;
-  tokens[`${prefix}color-${key}-foreground-active`] = pair.foregroundActive ?? pair.foreground;
-}
-function generateSingleColorTokens(tokens, key, color, prefix) {
-  if (isSingleColorObject(color)) {
-    tokens[`${prefix}color-${key}`] = color.DEFAULT;
-    tokens[`${prefix}color-${key}-hover`] = color.hover ?? color.DEFAULT;
-    tokens[`${prefix}color-${key}-active`] = color.active ?? color.DEFAULT;
-  } else {
-    tokens[`${prefix}color-${key}`] = color;
-    tokens[`${prefix}color-${key}-hover`] = color;
-    tokens[`${prefix}color-${key}-active`] = color;
-  }
-}
-function generateCssTokens(schema, prefix, options = {}) {
-  const opts = typeof options === "string" ? { mode: options } : options;
-  const mode = opts.mode ?? "light";
-  const deriveStates = opts.deriveStates ?? true;
-  const surfaceContrast = opts.surfaceForegroundContrast ?? 50;
-  const fallback = opts.fallback ?? "none";
-  assertSchemaContainers(schema);
-  const p = normalizePrefix(prefix);
-  const tokens = {};
-  let referencesForeground = false;
-  const intentStrategy = { kind: "contrast", mode };
-  for (const [key, pair] of Object.entries(schema.colors.intent)) {
-    assertColorPair(pair, `colors.intent.${key}`);
-    const filled = deriveStates ? fillPairStates(pair, p, key, intentStrategy) : pair;
-    generatePairedColorTokens(tokens, key, filled, p);
-  }
-  const contrastMix = mode === "light" ? "black" : "white";
-  for (const key of Object.keys(schema.colors.intent)) {
-    tokens[`${p}color-surface-${key}`] = `color-mix(in srgb, var(--${p}color-${key}) 15%, var(--${p}color-background))`;
-    tokens[`${p}color-surface-${key}-foreground`] = `color-mix(in srgb, var(--${p}color-${key}), ${contrastMix} ${surfaceContrast}%)`;
-    tokens[`${p}color-surface-${key}-border`] = `color-mix(in srgb, var(--${p}color-${key}) 30%, var(--${p}color-background))`;
-  }
-  const roleStrategy = {
-    kind: "foreground",
-    ref: `var(--${p}color-foreground)`
-  };
-  for (const [key, pair] of Object.entries(schema.colors.role.paired)) {
-    assertColorPair(pair, `colors.role.paired.${key}`);
-    const derive = key !== "background" && deriveStates;
-    if (derive && (pair.hover === void 0 || pair.active === void 0)) {
-      referencesForeground = true;
-    }
-    const filled = derive ? fillPairStates(pair, p, key, roleStrategy) : pair;
-    generatePairedColorTokens(tokens, key, filled, p);
-  }
-  for (const [key, color] of Object.entries(schema.colors.role.single)) {
-    assertSingleColor(color, `colors.role.single.${key}`);
-    if (isSingleColorObject(color) && deriveStates) {
-      if (color.hover === void 0 || color.active === void 0) {
-        referencesForeground = true;
-      }
-      generateSingleColorTokens(
-        tokens,
-        key,
-        fillColorValueStates(color, p, key, roleStrategy),
-        p
-      );
-    } else {
-      generateSingleColorTokens(tokens, key, color, p);
-    }
-  }
-  if (Object.keys(schema.colors.intent).length > 0 && tokens[`${p}color-background`] === void 0) {
-    throw new TokenSchemaError(
-      `Invalid TokenSchema: "colors.role.paired.background" is required when intent colors are present \u2014 every surface-{intent} token references var(--${p}color-background), which this schema's output would never declare. ${MERGE_HINT}`
-    );
-  }
-  if (referencesForeground && tokens[`${p}color-foreground`] === void 0) {
-    throw new TokenSchemaError(
-      `Invalid TokenSchema: "colors.role.single.foreground" is required when role hover/active states are derived \u2014 derived values reference var(--${p}color-foreground), which this schema's output would never declare. Declare it, or pass deriveStates: false. ${MERGE_HINT}`
-    );
-  }
-  return fallback === "static" ? resolveStaticTokens(tokens) : tokens;
-}
-function getBaseColor(key) {
-  const match = key.match(/color-([a-z]+)/);
-  return match ? match[1] : key;
-}
-function toCssString(tokens, selector = ":root") {
-  const keys = Object.keys(tokens);
-  if (keys.length === 0) return `${selector} {
-}
-`;
-  const maxLen = Math.max(...keys.map((k) => `--${k}`.length));
-  const groups = /* @__PURE__ */ new Map();
-  for (const [key, value] of Object.entries(tokens)) {
-    const base = getBaseColor(key);
-    if (!groups.has(base)) groups.set(base, []);
-    groups.get(base).push([key, value]);
-  }
-  const formatVar = ([key, value]) => {
-    const cssKey = `--${key}:`;
-    return `	${cssKey.padEnd(maxLen + 1)} ${value};`;
-  };
-  const parts = [];
-  for (const entries of groups.values()) {
-    parts.push(entries.map(formatVar).join("\n"));
-  }
-  return `${selector} {
-${parts.join("\n\n")}
-}
-`;
-}
-
-// src/themes/mod.ts
-var mod_exports = {};
-__export(mod_exports, {
-  amberOliveSafari: () => amber_olive_safari_default,
-  blueOrange: () => blue_orange_default,
-  bundledThemeNames: () => bundledThemeNames,
-  bundledThemes: () => bundledThemes,
-  coralAmber: () => coral_amber_default,
-  cyanAmber: () => cyan_amber_default,
-  cyanFuchsia: () => cyan_fuchsia_default,
-  cyanInk: () => cyan_ink_default,
-  cyanRed: () => cyan_red_default,
-  cyanSlate: () => cyan_slate_default,
-  cyanViolet: () => cyan_violet_default,
-  disco: () => disco_default,
-  electricLemonade: () => electric_lemonade_default,
-  emeraldAmberForest: () => emerald_amber_forest_default,
-  emeraldPink: () => emerald_pink_default,
-  fuchsiaEmerald: () => fuchsia_emerald_default,
-  getBundledTheme: () => getBundledTheme,
-  gray: () => gray_default,
-  hummingbird: () => hummingbird_default,
-  indigoAmber: () => indigo_amber_default,
-  limeFuchsiaNeon: () => lime_fuchsia_neon_default,
-  mauve: () => mauve_default,
-  mauveLimeElectric: () => mauve_lime_electric_default,
-  mauveTeal: () => mauve_teal_default,
-  mintGraphite: () => mint_graphite_default,
-  mist: () => mist_default,
-  mistIndigoFjord: () => mist_indigo_fjord_default,
-  mistVioletAurora: () => mist_violet_aurora_default,
-  monokaiCyan: () => monokai_cyan_default,
-  monokaiGreen: () => monokai_green_default,
-  monokaiPink: () => monokai_pink_default,
-  nebula: () => nebula_default,
-  nightCandy: () => night_candy_default,
-  oldGlory: () => old_glory_default,
-  olive: () => olive_default,
-  oliveAmberSafari: () => olive_amber_safari_default,
-  orangePinkSunset: () => orange_pink_sunset_default,
-  peacock: () => peacock_default,
-  pinkEmerald: () => pink_emerald_default,
-  pinkTeal: () => pink_teal_default,
-  purpleYellow: () => purple_yellow_default,
-  rainbow: () => rainbow_default,
-  redBlue: () => red_blue_default,
-  redCyan: () => red_cyan_default,
-  redSky: () => red_sky_default,
-  redSkySlate: () => red_sky_slate_default,
-  roseTeal: () => rose_teal_default,
-  skyAmber: () => sky_amber_default,
-  slateCyan: () => slate_cyan_default,
-  slateTealOcean: () => slate_teal_ocean_default,
-  stone: () => stone_default,
-  stoneOrangeEarth: () => stone_orange_earth_default,
-  stoneTealOasis: () => stone_teal_oasis_default,
-  taupe: () => taupe_default,
-  taupeOliveClay: () => taupe_olive_clay_default,
-  taupeRoseBlush: () => taupe_rose_blush_default,
-  tealRose: () => teal_rose_default,
-  themeNames: () => themeNames,
-  velvet: () => velvet_default,
-  violetCyan: () => violet_cyan_default,
-  violetLime: () => violet_lime_default,
-  violetRoseDusk: () => violet_rose_dusk_default,
-  watermelon: () => watermelon_default,
-  zinc: () => zinc_default
-});
 
 // src/themes/amber-olive-safari.ts
 var light = {
@@ -1368,6 +1400,10 @@ var light = {
       },
       success: {
         DEFAULT: colors.emerald[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
         foreground: colors.white
       }
     },
@@ -1426,6 +1462,10 @@ var dark = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -1487,6 +1527,10 @@ var light2 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -1544,6 +1588,10 @@ var dark2 = {
       success: {
         DEFAULT: colors.teal[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -1626,6 +1674,10 @@ var light3 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -1683,6 +1735,10 @@ var dark3 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -1744,6 +1800,10 @@ var light4 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -1801,6 +1861,10 @@ var dark4 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -1862,6 +1926,10 @@ var light5 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -1919,6 +1987,10 @@ var dark5 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -1982,6 +2054,10 @@ var light6 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue11[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -2041,6 +2117,10 @@ var dark6 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue11[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -2102,6 +2182,10 @@ var light7 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -2159,6 +2243,10 @@ var dark7 = {
       success: {
         DEFAULT: colors.teal[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -2220,6 +2308,10 @@ var light8 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue11[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -2277,6 +2369,10 @@ var dark8 = {
       success: {
         DEFAULT: colors.teal[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue11[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -2338,6 +2434,10 @@ var light9 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -2395,6 +2495,10 @@ var dark9 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -2456,6 +2560,10 @@ var light10 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -2513,6 +2621,10 @@ var dark10 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -2574,6 +2686,10 @@ var light11 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -2631,6 +2747,10 @@ var dark11 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -2692,6 +2812,10 @@ var light12 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -2749,6 +2873,10 @@ var dark12 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -2810,6 +2938,10 @@ var light13 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -2867,6 +2999,10 @@ var dark13 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -2928,6 +3064,10 @@ var light14 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -2985,6 +3125,10 @@ var dark14 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -3036,7 +3180,9 @@ var theme15 = {
         // gray-500, white
         warning: { DEFAULT: colors.gray[400], foreground: colors.black },
         // gray-400, black
-        success: { DEFAULT: colors.gray[500], foreground: colors.white }
+        success: { DEFAULT: colors.gray[500], foreground: colors.white },
+        // gray-500, white
+        info: { DEFAULT: colors.gray[500], foreground: colors.white }
         // gray-500, white
       },
       role: {
@@ -3079,7 +3225,9 @@ var theme15 = {
         // gray-500, white
         warning: { DEFAULT: colors.gray[400], foreground: colors.black },
         // gray-400, black
-        success: { DEFAULT: colors.gray[500], foreground: colors.white }
+        success: { DEFAULT: colors.gray[500], foreground: colors.white },
+        // gray-500, white
+        info: { DEFAULT: colors.gray[500], foreground: colors.white }
         // gray-500, white
       },
       role: {
@@ -3139,6 +3287,10 @@ var light15 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -3196,6 +3348,10 @@ var dark15 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -3257,6 +3413,10 @@ var light16 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -3314,6 +3474,10 @@ var dark16 = {
       success: {
         DEFAULT: colors.teal[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -3375,6 +3539,10 @@ var light17 = {
       success: {
         DEFAULT: colors.lime[600],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -3432,6 +3600,10 @@ var dark17 = {
       success: {
         DEFAULT: colors.lime[400],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[400],
+        foreground: colors.black
       }
     },
     role: {
@@ -3479,7 +3651,8 @@ var theme19 = {
         accent: { DEFAULT: colors.mauve[500], foreground: colors.white },
         destructive: { DEFAULT: colors.mauve[500], foreground: colors.white },
         warning: { DEFAULT: colors.mauve[400], foreground: colors.black },
-        success: { DEFAULT: colors.mauve[500], foreground: colors.white }
+        success: { DEFAULT: colors.mauve[500], foreground: colors.white },
+        info: { DEFAULT: colors.mauve[500], foreground: colors.white }
       },
       role: {
         paired: {
@@ -3513,7 +3686,8 @@ var theme19 = {
         accent: { DEFAULT: colors.mauve[500], foreground: colors.white },
         destructive: { DEFAULT: colors.mauve[500], foreground: colors.white },
         warning: { DEFAULT: colors.mauve[400], foreground: colors.black },
-        success: { DEFAULT: colors.mauve[500], foreground: colors.white }
+        success: { DEFAULT: colors.mauve[500], foreground: colors.white },
+        info: { DEFAULT: colors.mauve[500], foreground: colors.white }
       },
       role: {
         paired: {
@@ -3566,6 +3740,10 @@ var light18 = {
       success: {
         DEFAULT: colors.lime[600],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -3622,6 +3800,10 @@ var dark18 = {
       },
       success: {
         DEFAULT: colors.lime[400],
+        foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[400],
         foreground: colors.black
       }
     },
@@ -3684,6 +3866,10 @@ var light19 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -3741,6 +3927,10 @@ var dark19 = {
       success: {
         DEFAULT: colors.teal[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -3823,6 +4013,10 @@ var light20 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -3880,6 +4074,10 @@ var dark20 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -3927,7 +4125,8 @@ var theme23 = {
         accent: { DEFAULT: colors.mist[500], foreground: colors.white },
         destructive: { DEFAULT: colors.mist[500], foreground: colors.white },
         warning: { DEFAULT: colors.mist[400], foreground: colors.black },
-        success: { DEFAULT: colors.mist[500], foreground: colors.white }
+        success: { DEFAULT: colors.mist[500], foreground: colors.white },
+        info: { DEFAULT: colors.mist[500], foreground: colors.white }
       },
       role: {
         paired: {
@@ -3961,7 +4160,8 @@ var theme23 = {
         accent: { DEFAULT: colors.mist[500], foreground: colors.white },
         destructive: { DEFAULT: colors.mist[500], foreground: colors.white },
         warning: { DEFAULT: colors.mist[400], foreground: colors.black },
-        success: { DEFAULT: colors.mist[500], foreground: colors.white }
+        success: { DEFAULT: colors.mist[500], foreground: colors.white },
+        info: { DEFAULT: colors.mist[500], foreground: colors.white }
       },
       role: {
         paired: {
@@ -4013,6 +4213,10 @@ var light21 = {
       },
       success: {
         DEFAULT: colors.emerald[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
         foreground: colors.white
       }
     },
@@ -4071,6 +4275,10 @@ var dark21 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -4132,6 +4340,10 @@ var light22 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -4189,6 +4401,10 @@ var dark22 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -4250,6 +4466,10 @@ var light23 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -4307,6 +4527,10 @@ var dark23 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -4368,6 +4592,10 @@ var light24 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -4425,6 +4653,10 @@ var dark24 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -4486,6 +4718,10 @@ var light25 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -4543,6 +4779,10 @@ var dark25 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -4604,6 +4844,10 @@ var light26 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -4661,6 +4905,10 @@ var dark26 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -4743,6 +4991,10 @@ var light27 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue11[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -4800,6 +5052,10 @@ var dark27 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue11[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -4861,6 +5117,10 @@ var light28 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue11[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -4918,6 +5178,10 @@ var dark28 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue11[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -4965,7 +5229,8 @@ var theme32 = {
         accent: { DEFAULT: colors.olive[500], foreground: colors.white },
         destructive: { DEFAULT: colors.olive[500], foreground: colors.white },
         warning: { DEFAULT: colors.olive[400], foreground: colors.black },
-        success: { DEFAULT: colors.olive[500], foreground: colors.white }
+        success: { DEFAULT: colors.olive[500], foreground: colors.white },
+        info: { DEFAULT: colors.olive[500], foreground: colors.white }
       },
       role: {
         paired: {
@@ -4999,7 +5264,8 @@ var theme32 = {
         accent: { DEFAULT: colors.olive[500], foreground: colors.white },
         destructive: { DEFAULT: colors.olive[500], foreground: colors.white },
         warning: { DEFAULT: colors.olive[400], foreground: colors.black },
-        success: { DEFAULT: colors.olive[500], foreground: colors.white }
+        success: { DEFAULT: colors.olive[500], foreground: colors.white },
+        info: { DEFAULT: colors.olive[500], foreground: colors.white }
       },
       role: {
         paired: {
@@ -5051,6 +5317,10 @@ var light29 = {
       },
       success: {
         DEFAULT: colors.emerald[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
         foreground: colors.white
       }
     },
@@ -5109,6 +5379,10 @@ var dark29 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -5170,6 +5444,10 @@ var light30 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -5227,6 +5505,10 @@ var dark30 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -5288,6 +5570,10 @@ var light31 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -5345,6 +5631,10 @@ var dark31 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -5406,6 +5696,10 @@ var light32 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -5462,6 +5756,10 @@ var dark32 = {
       },
       success: {
         DEFAULT: colors.emerald[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
         foreground: colors.white
       }
     },
@@ -5524,6 +5822,10 @@ var light33 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -5580,6 +5882,10 @@ var dark33 = {
       },
       success: {
         DEFAULT: colors.teal[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
         foreground: colors.white
       }
     },
@@ -5642,6 +5948,10 @@ var light34 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -5698,6 +6008,10 @@ var dark34 = {
       },
       success: {
         DEFAULT: colors.teal[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
         foreground: colors.white
       }
     },
@@ -5761,6 +6075,10 @@ var light35 = {
       success: {
         DEFAULT: colors.green[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue11[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -5821,6 +6139,10 @@ var dark35 = {
       },
       success: {
         DEFAULT: colors.green[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue11[600],
         foreground: colors.white
       }
     },
@@ -5883,6 +6205,10 @@ var light36 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue11[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -5939,6 +6265,10 @@ var dark36 = {
       },
       success: {
         DEFAULT: colors.emerald[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue11[600],
         foreground: colors.white
       }
     },
@@ -6001,6 +6331,10 @@ var light37 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -6057,6 +6391,10 @@ var dark37 = {
       },
       success: {
         DEFAULT: colors.teal[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
         foreground: colors.white
       }
     },
@@ -6119,6 +6457,10 @@ var light38 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -6175,6 +6517,10 @@ var dark38 = {
       },
       success: {
         DEFAULT: colors.emerald[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
         foreground: colors.white
       }
     },
@@ -6237,6 +6583,10 @@ var light39 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue11[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -6294,6 +6644,10 @@ var dark39 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue11[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -6355,6 +6709,10 @@ var light40 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -6412,6 +6770,10 @@ var dark40 = {
       success: {
         DEFAULT: colors.teal[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -6473,6 +6835,10 @@ var light41 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -6530,6 +6896,10 @@ var dark41 = {
       success: {
         DEFAULT: colors.teal[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -6591,6 +6961,10 @@ var light42 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -6648,6 +7022,10 @@ var dark42 = {
       success: {
         DEFAULT: colors.teal[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -6709,6 +7087,10 @@ var light43 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue11[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -6766,6 +7148,10 @@ var dark43 = {
       success: {
         DEFAULT: colors.teal[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue11[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -6817,7 +7203,9 @@ var theme48 = {
         // stone-500, white
         warning: { DEFAULT: colors.stone[400], foreground: colors.black },
         // stone-400, black
-        success: { DEFAULT: colors.stone[500], foreground: colors.white }
+        success: { DEFAULT: colors.stone[500], foreground: colors.white },
+        // stone-500, white
+        info: { DEFAULT: colors.stone[500], foreground: colors.white }
         // stone-500, white
       },
       role: {
@@ -6863,7 +7251,9 @@ var theme48 = {
         // stone-500, white
         warning: { DEFAULT: colors.stone[400], foreground: colors.black },
         // stone-400, black
-        success: { DEFAULT: colors.stone[500], foreground: colors.white }
+        success: { DEFAULT: colors.stone[500], foreground: colors.white },
+        // stone-500, white
+        info: { DEFAULT: colors.stone[500], foreground: colors.white }
         // stone-500, white
       },
       role: {
@@ -6924,6 +7314,10 @@ var light44 = {
       success: {
         DEFAULT: colors.green[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -6981,6 +7375,10 @@ var dark44 = {
       success: {
         DEFAULT: colors.green[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -7042,6 +7440,10 @@ var light45 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -7099,6 +7501,10 @@ var dark45 = {
       success: {
         DEFAULT: colors.teal[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -7146,7 +7552,8 @@ var theme51 = {
         accent: { DEFAULT: colors.taupe[500], foreground: colors.white },
         destructive: { DEFAULT: colors.taupe[500], foreground: colors.white },
         warning: { DEFAULT: colors.taupe[400], foreground: colors.black },
-        success: { DEFAULT: colors.taupe[500], foreground: colors.white }
+        success: { DEFAULT: colors.taupe[500], foreground: colors.white },
+        info: { DEFAULT: colors.taupe[500], foreground: colors.white }
       },
       role: {
         paired: {
@@ -7180,7 +7587,8 @@ var theme51 = {
         accent: { DEFAULT: colors.taupe[500], foreground: colors.white },
         destructive: { DEFAULT: colors.taupe[500], foreground: colors.white },
         warning: { DEFAULT: colors.taupe[400], foreground: colors.black },
-        success: { DEFAULT: colors.taupe[500], foreground: colors.white }
+        success: { DEFAULT: colors.taupe[500], foreground: colors.white },
+        info: { DEFAULT: colors.taupe[500], foreground: colors.white }
       },
       role: {
         paired: {
@@ -7232,6 +7640,10 @@ var light46 = {
       },
       success: {
         DEFAULT: colors.olive[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
         foreground: colors.white
       }
     },
@@ -7289,6 +7701,10 @@ var dark46 = {
       },
       success: {
         DEFAULT: colors.olive[400],
+        foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[400],
         foreground: colors.black
       }
     },
@@ -7351,6 +7767,10 @@ var light47 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -7408,6 +7828,10 @@ var dark47 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -7469,6 +7893,10 @@ var light48 = {
       success: {
         DEFAULT: colors.teal[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -7525,6 +7953,10 @@ var dark48 = {
       },
       success: {
         DEFAULT: colors.teal[600],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
         foreground: colors.white
       }
     },
@@ -7586,7 +8018,11 @@ var light49 = {
       },
       success: {
         DEFAULT: colors.emerald[600],
-        foreground: colors.black
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -7643,6 +8079,10 @@ var dark49 = {
       },
       success: {
         DEFAULT: colors.emerald[500],
+        foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
         foreground: colors.white
       }
     },
@@ -7709,6 +8149,10 @@ var light50 = {
       success: {
         DEFAULT: colors.lime[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -7766,6 +8210,10 @@ var dark50 = {
       success: {
         DEFAULT: colors.lime[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -7827,6 +8275,10 @@ var light51 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -7884,6 +8336,10 @@ var dark51 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -7965,6 +8421,10 @@ var light52 = {
       success: {
         DEFAULT: colors.emerald[600],
         foreground: colors.white
+      },
+      info: {
+        DEFAULT: infoBlue08[600],
+        foreground: colors.white
       }
     },
     role: {
@@ -8022,6 +8482,10 @@ var dark52 = {
       success: {
         DEFAULT: colors.emerald[500],
         foreground: colors.black
+      },
+      info: {
+        DEFAULT: infoBlue08[500],
+        foreground: colors.white
       }
     },
     role: {
@@ -8073,8 +8537,10 @@ var theme60 = {
         // rose-600, white
         warning: { DEFAULT: colors.amber[500], foreground: colors.black },
         // amber-500, black
-        success: { DEFAULT: colors.emerald[600], foreground: colors.white }
+        success: { DEFAULT: colors.emerald[600], foreground: colors.white },
         // emerald-600, white
+        info: { DEFAULT: infoBlue08[600], foreground: colors.white }
+        // infoBlue08-600, white
       },
       role: {
         paired: {
@@ -8116,8 +8582,10 @@ var theme60 = {
         // rose-500, white
         warning: { DEFAULT: colors.amber[400], foreground: colors.black },
         // amber-400, black
-        success: { DEFAULT: colors.emerald[500], foreground: colors.white }
+        success: { DEFAULT: colors.emerald[500], foreground: colors.white },
         // emerald-500, white
+        info: { DEFAULT: infoBlue08[500], foreground: colors.white }
+        // infoBlue08-500, white
       },
       role: {
         paired: {
@@ -8282,6 +8750,16 @@ function getBundledTheme(name) {
 }
 
 // theme-preview-builder/src/mod.ts
+var EXTRA_FAMILIES = {
+  "info-blue-08": { ref: "infoBlue08", ramp: infoBlue08 },
+  "info-blue-11": { ref: "infoBlue11", ramp: infoBlue11 }
+};
+var palette = {
+  ...colors,
+  ...Object.fromEntries(
+    Object.entries(EXTRA_FAMILIES).map(([name, { ramp }]) => [name, ramp])
+  )
+};
 function buildHexToNameMap(c) {
   const map = /* @__PURE__ */ new Map();
   for (const [family, value] of Object.entries(c)) {
@@ -8299,7 +8777,7 @@ function buildHexToNameMap(c) {
 }
 function parseAlphaValue(v) {
   const m = v.match(/color-mix\(in srgb,\s*(#[0-9a-fA-F]+)\s+(\d+)%,\s*transparent\)/);
-  if (m) return { hex: m[1], percent: parseInt(m[2]) };
+  if (m) return { hex: m[1], percent: parseInt(m[2], 10) };
   const c = parseColor(v);
   if (!c || c.a >= 1) return null;
   return { hex: formatColor({ ...c, a: 1 }), percent: Math.round(c.a * 100) };
@@ -8308,12 +8786,9 @@ function buildAlphaValue(hex, percent) {
   return rgba(hex, percent / 100);
 }
 function hexForSelection(c, family, shade) {
-  if (family === "black") return c.black;
-  if (family === "white") return c.white;
   const fam = c[family];
-  if (fam && typeof fam === "object" && shade !== null) {
-    return fam[String(shade)] ?? null;
-  }
+  if (typeof fam === "string") return fam;
+  if (fam && shade !== null) return fam[String(shade)] ?? null;
   return null;
 }
 function selectionForHex(hex, hexToName) {
@@ -8325,14 +8800,15 @@ function selectionForHex(hex, hexToName) {
   const idx = name.lastIndexOf("-");
   return {
     family: name.substring(0, idx),
-    shade: parseInt(name.substring(idx + 1))
+    shade: parseInt(name.substring(idx + 1), 10)
   };
 }
 function hexRef(hex, hexToName) {
   const sel = selectionForHex(hex, hexToName);
   if (!sel) return `"${hex}"`;
   if (sel.shade === null) return `colors.${sel.family}`;
-  return `colors.${sel.family}[${sel.shade}]`;
+  const extra = EXTRA_FAMILIES[sel.family];
+  return `${extra ? extra.ref : `colors.${sel.family}`}[${sel.shade}]`;
 }
 function colorRef(value, hexToName) {
   const alpha = parseAlphaValue(value);
@@ -8415,10 +8891,12 @@ ${singleLines.join(",\n")},
   }
   const lightTs = modeToTs("light");
   const darkTs = schema.dark ? modeToTs("dark") : "";
+  const extraImports = Object.values(EXTRA_FAMILIES).filter(({ ref }) => `${lightTs}${darkTs}`.includes(`${ref}[`)).map(({ ref }) => `import { ${ref} } from "./_info.ts";
+`).join("");
   let out = `import type { ThemeSchema } from "../types.ts";
 import { colors } from "../colors.ts";
 import { rgba } from "../color.ts";
-
+${extraImports}
 ${lightTs}
 `;
   if (darkTs) {
@@ -8452,6 +8930,7 @@ export {
   loadTemplates,
   mount,
   observable,
+  palette,
   parseAlphaValue,
   reactTo,
   refs,

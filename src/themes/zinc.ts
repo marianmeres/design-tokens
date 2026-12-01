@@ -1,6 +1,7 @@
 import { rgba } from "../color.ts";
 import { colors } from "../colors.ts";
 import type { ThemeSchema } from "../types.ts";
+import { infoBlue08 } from "./_info.ts";
 
 const theme: ThemeSchema = {
 	light: {
@@ -11,6 +12,7 @@ const theme: ThemeSchema = {
 				destructive: { DEFAULT: colors.rose[600], foreground: colors.white }, // rose-600, white
 				warning: { DEFAULT: colors.amber[500], foreground: colors.black }, // amber-500, black
 				success: { DEFAULT: colors.emerald[600], foreground: colors.white }, // emerald-600, white
+				info: { DEFAULT: infoBlue08[600], foreground: colors.white }, // infoBlue08-600, white
 			},
 			role: {
 				paired: {
@@ -42,6 +44,7 @@ const theme: ThemeSchema = {
 				destructive: { DEFAULT: colors.rose[500], foreground: colors.white }, // rose-500, white
 				warning: { DEFAULT: colors.amber[400], foreground: colors.black }, // amber-400, black
 				success: { DEFAULT: colors.emerald[500], foreground: colors.white }, // emerald-500, white
+				info: { DEFAULT: infoBlue08[500], foreground: colors.white }, // infoBlue08-500, white
 			},
 			role: {
 				paired: {

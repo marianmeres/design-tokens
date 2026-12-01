@@ -1,6 +1,7 @@
 import { rgba } from "../color.ts";
 import { colors } from "../colors.ts";
 import type { ThemeSchema } from "../types.ts";
+import { infoBlue08 } from "./_info.ts";
 
 // Monokai Green — Monokai's bright lime green primary with orange accent
 // Approximation of classic Monokai palette to Tailwind colors
@@ -26,6 +27,10 @@ const light = {
 			},
 			success: {
 				DEFAULT: colors.emerald[600],
+				foreground: colors.white,
+			},
+			info: {
+				DEFAULT: infoBlue08[600],
 				foreground: colors.white,
 			},
 		},
@@ -85,6 +90,10 @@ const dark = {
 			success: {
 				DEFAULT: colors.emerald[500],
 				foreground: colors.black,
+			},
+			info: {
+				DEFAULT: infoBlue08[500],
+				foreground: colors.white,
 			},
 		},
 		role: {
