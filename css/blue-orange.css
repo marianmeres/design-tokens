@@ -10,9 +10,9 @@
 	--stuic-color-accent:                         #f97316;
 	--stuic-color-accent-hover:                   color-mix(in oklab, var(--stuic-color-accent), black 10%);
 	--stuic-color-accent-active:                  color-mix(in oklab, var(--stuic-color-accent), black 20%);
-	--stuic-color-accent-foreground:              #ffffff;
-	--stuic-color-accent-foreground-hover:        #ffffff;
-	--stuic-color-accent-foreground-active:       #ffffff;
+	--stuic-color-accent-foreground:              #000000;
+	--stuic-color-accent-foreground-hover:        #000000;
+	--stuic-color-accent-foreground-active:       #000000;
 
 	--stuic-color-destructive:                    #e11d48;
 	--stuic-color-destructive-hover:              color-mix(in oklab, var(--stuic-color-destructive), black 10%);
@@ -116,9 +116,9 @@
 	--stuic-color-accent:                         #f97316;
 	--stuic-color-accent-hover:                   color-mix(in oklab, var(--stuic-color-accent), white 10%);
 	--stuic-color-accent-active:                  color-mix(in oklab, var(--stuic-color-accent), white 20%);
-	--stuic-color-accent-foreground:              #ffffff;
-	--stuic-color-accent-foreground-hover:        #ffffff;
-	--stuic-color-accent-foreground-active:       #ffffff;
+	--stuic-color-accent-foreground:              #000000;
+	--stuic-color-accent-foreground-hover:        #000000;
+	--stuic-color-accent-foreground-active:       #000000;
 
 	--stuic-color-destructive:                    #f43f5e;
 	--stuic-color-destructive-hover:              color-mix(in oklab, var(--stuic-color-destructive), white 10%);

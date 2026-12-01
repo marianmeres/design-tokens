@@ -12,7 +12,7 @@ const light = {
 			},
 			accent: {
 				DEFAULT: colors.emerald[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			destructive: {
 				DEFAULT: colors.pink[600],
@@ -74,7 +74,7 @@ const dark = {
 			},
 			accent: {
 				DEFAULT: colors.emerald[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			destructive: {
 				DEFAULT: colors.pink[500],

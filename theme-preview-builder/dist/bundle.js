@@ -1513,7 +1513,7 @@ var light2 = {
       },
       accent: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.rose[600],
@@ -1574,7 +1574,7 @@ var dark2 = {
       },
       accent: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.rose[500],
@@ -3055,7 +3055,7 @@ var light14 = {
       },
       accent: {
         DEFAULT: colors.emerald[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.fuchsia[600],
@@ -3587,7 +3587,7 @@ var dark17 = {
     intent: {
       primary: {
         DEFAULT: colors.lime[400],
-        foreground: colors.white
+        foreground: colors.black
       },
       accent: {
         DEFAULT: colors.fuchsia[500],
@@ -3603,7 +3603,7 @@ var dark17 = {
       },
       success: {
         DEFAULT: colors.lime[400],
-        foreground: colors.white
+        foreground: colors.black
       },
       info: {
         DEFAULT: infoBlue08[400],
@@ -3857,7 +3857,7 @@ var light19 = {
       },
       accent: {
         DEFAULT: colors.teal[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.rose[600],
@@ -4207,7 +4207,7 @@ var light21 = {
       },
       accent: {
         DEFAULT: colors.sky[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.rose[600],
@@ -4268,7 +4268,7 @@ var dark21 = {
       },
       accent: {
         DEFAULT: colors.sky[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.rose[500],
@@ -4333,7 +4333,7 @@ var light22 = {
       },
       accent: {
         DEFAULT: colors.cyan[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.rose[600],
@@ -4585,7 +4585,7 @@ var light24 = {
       },
       accent: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.rose[600],
@@ -4711,7 +4711,7 @@ var light25 = {
       },
       accent: {
         DEFAULT: colors.violet[400],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.rose[600],
@@ -5691,7 +5691,7 @@ var light32 = {
       },
       accent: {
         DEFAULT: colors.emerald[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.pink[600],
@@ -5752,7 +5752,7 @@ var dark32 = {
       },
       accent: {
         DEFAULT: colors.emerald[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.pink[500],
@@ -6326,7 +6326,7 @@ var light37 = {
       },
       accent: {
         DEFAULT: colors.cyan[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.red[600],
@@ -6452,7 +6452,7 @@ var light38 = {
       },
       accent: {
         DEFAULT: colors.sky[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.red[600],
@@ -6513,7 +6513,7 @@ var dark38 = {
       },
       accent: {
         DEFAULT: colors.sky[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.red[500],
@@ -6578,7 +6578,7 @@ var light39 = {
       },
       accent: {
         DEFAULT: colors.sky[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.red[600],
@@ -6704,7 +6704,7 @@ var light40 = {
       },
       accent: {
         DEFAULT: colors.teal[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.rose[600],
@@ -6830,7 +6830,7 @@ var light41 = {
       },
       accent: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.rose[600],
@@ -6887,7 +6887,7 @@ var dark41 = {
     intent: {
       primary: {
         DEFAULT: colors.sky[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       accent: {
         DEFAULT: colors.amber[400],
@@ -6956,7 +6956,7 @@ var light42 = {
       },
       accent: {
         DEFAULT: colors.cyan[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.rose[600],
@@ -7082,7 +7082,7 @@ var light43 = {
       },
       accent: {
         DEFAULT: colors.teal[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.red[600],
@@ -7435,7 +7435,7 @@ var light45 = {
       },
       accent: {
         DEFAULT: colors.teal[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       destructive: {
         DEFAULT: colors.red[600],
@@ -7945,7 +7945,7 @@ var dark48 = {
     intent: {
       primary: {
         DEFAULT: colors.teal[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       accent: {
         DEFAULT: colors.rose[500],
@@ -8087,7 +8087,7 @@ var dark49 = {
       },
       success: {
         DEFAULT: colors.emerald[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       info: {
         DEFAULT: infoBlue08[500],
@@ -8588,8 +8588,8 @@ var theme59 = {
         // rose-500, white
         warning: { DEFAULT: colors.amber[400], foreground: colors.black },
         // amber-400, black
-        success: { DEFAULT: colors.emerald[500], foreground: colors.white },
-        // emerald-500, white
+        success: { DEFAULT: colors.emerald[500], foreground: colors.black },
+        // emerald-500, black
         info: { DEFAULT: infoBlue08[500], foreground: colors.white }
         // infoBlue08-500, white
       },

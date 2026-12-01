@@ -12,7 +12,7 @@ const light = {
 			},
 			accent: {
 				DEFAULT: colors.orange[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			destructive: {
 				DEFAULT: colors.rose[600],
@@ -74,7 +74,7 @@ const dark = {
 			},
 			accent: {
 				DEFAULT: colors.orange[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			destructive: {
 				DEFAULT: colors.rose[500],

@@ -15,7 +15,7 @@ const light = {
 			},
 			accent: {
 				DEFAULT: colors.violet[400],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			destructive: {
 				DEFAULT: colors.rose[600],

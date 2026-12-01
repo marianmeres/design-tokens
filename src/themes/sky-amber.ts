@@ -12,7 +12,7 @@ const light = {
 			},
 			accent: {
 				DEFAULT: colors.amber[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			destructive: {
 				DEFAULT: colors.rose[600],
@@ -70,7 +70,7 @@ const dark = {
 		intent: {
 			primary: {
 				DEFAULT: colors.sky[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			accent: {
 				DEFAULT: colors.amber[400],

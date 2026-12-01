@@ -109,9 +109,9 @@
 	--stuic-color-primary:                        #14b8a6;
 	--stuic-color-primary-hover:                  color-mix(in oklab, var(--stuic-color-primary), white 10%);
 	--stuic-color-primary-active:                 color-mix(in oklab, var(--stuic-color-primary), white 20%);
-	--stuic-color-primary-foreground:             #ffffff;
-	--stuic-color-primary-foreground-hover:       #ffffff;
-	--stuic-color-primary-foreground-active:      #ffffff;
+	--stuic-color-primary-foreground:             #000000;
+	--stuic-color-primary-foreground-hover:       #000000;
+	--stuic-color-primary-foreground-active:      #000000;
 
 	--stuic-color-accent:                         #f43f5e;
 	--stuic-color-accent-hover:                   color-mix(in oklab, var(--stuic-color-accent), white 10%);

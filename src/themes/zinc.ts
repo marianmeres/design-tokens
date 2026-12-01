@@ -43,7 +43,7 @@ const theme: ThemeSchema = {
 				accent: { DEFAULT: colors.zinc[500], foreground: colors.white }, // zinc-500, white
 				destructive: { DEFAULT: colors.rose[500], foreground: colors.white }, // rose-500, white
 				warning: { DEFAULT: colors.amber[400], foreground: colors.black }, // amber-400, black
-				success: { DEFAULT: colors.emerald[500], foreground: colors.white }, // emerald-500, white
+				success: { DEFAULT: colors.emerald[500], foreground: colors.black }, // emerald-500, black
 				info: { DEFAULT: infoBlue08[500], foreground: colors.white }, // infoBlue08-500, white
 			},
 			role: {

@@ -12,7 +12,7 @@ const light = {
 			},
 			accent: {
 				DEFAULT: colors.cyan[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			destructive: {
 				DEFAULT: colors.rose[600],

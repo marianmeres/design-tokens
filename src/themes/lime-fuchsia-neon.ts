@@ -70,7 +70,7 @@ const dark = {
 		intent: {
 			primary: {
 				DEFAULT: colors.lime[400],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			accent: {
 				DEFAULT: colors.fuchsia[500],
@@ -86,7 +86,7 @@ const dark = {
 			},
 			success: {
 				DEFAULT: colors.lime[400],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			info: {
 				DEFAULT: infoBlue08[400],
