@@ -8742,6 +8742,169 @@ function getBundledTheme(name) {
   return bundledThemes[name];
 }
 
+// theme-preview-builder/src/contrast.ts
+var CONTRAST_LEVELS = [
+  "AAA",
+  "AA",
+  "AA-large",
+  "fail"
+];
+var CONTRAST_THRESHOLDS = {
+  AAA: 7,
+  AA: 4.5,
+  "AA-large": 3,
+  fail: 0
+};
+var CONTRAST_LEVEL_LABELS = {
+  AAA: "AAA",
+  AA: "AA",
+  "AA-large": "AA large",
+  fail: "Fail"
+};
+var CONTRAST_GROUPS = [
+  {
+    id: "layer",
+    title: "Text on its own layer",
+    note: "Body text on the page, on a card, in a field."
+  },
+  {
+    id: "muted",
+    title: "Muted text on the other layers",
+    note: "Captions, hints and table headers: the secondary text colour."
+  },
+  {
+    id: "fill",
+    title: "Label on a colour fill",
+    note: "Solid buttons and badges."
+  },
+  {
+    id: "tint",
+    title: "Text on a tinted surface",
+    note: "Alerts, callouts and soft badges."
+  },
+  {
+    id: "page",
+    title: "Coloured text on the page",
+    note: "Links, outline buttons, an error under a field."
+  }
+];
+var LAYERS = ["background", "muted", "surface", "surface-1"];
+function over(top, under) {
+  return {
+    r: top.a * top.r + (1 - top.a) * under.r,
+    g: top.a * top.g + (1 - top.a) * under.g,
+    b: top.a * top.b + (1 - top.a) * under.b,
+    a: 1
+  };
+}
+function luminance({ r, g, b }) {
+  const lin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+function contrast(x, y) {
+  const [hi, lo] = [luminance(x), luminance(y)].sort((p, q) => q - p);
+  return (hi + 0.05) / (lo + 0.05);
+}
+function contrastLevel(ratio) {
+  return CONTRAST_LEVELS.find((level) => ratio >= CONTRAST_THRESHOLDS[level]) ?? "fail";
+}
+function formatRatio(ratio) {
+  if (ratio === null) return "n/a";
+  return (Math.floor(ratio * 100 + 1e-9) / 100).toFixed(2);
+}
+function contrastPairs(schema) {
+  const layers = LAYERS.filter((layer) => layer in schema.colors.role.paired);
+  const intents = Object.keys(schema.colors.intent);
+  const pair = (group, text, on) => ({
+    id: `${text}/${on}`,
+    group,
+    text,
+    on
+  });
+  return [
+    ...layers.map((layer) => pair("layer", `${layer}-foreground`, layer)),
+    pair("layer", "foreground", "input"),
+    ...layers.filter((layer) => layer !== "muted").map((layer) => pair("muted", "muted-foreground", layer)),
+    ...intents.map((intent) => pair("fill", `${intent}-foreground`, intent)),
+    ...intents.map(
+      (intent) => pair("tint", `surface-${intent}-foreground`, `surface-${intent}`)
+    ),
+    ...intents.map(
+      (intent) => pair("page", `surface-${intent}-foreground`, "background")
+    )
+  ];
+}
+function summarizeContrast(results) {
+  const counts = {
+    AAA: 0,
+    AA: 0,
+    "AA-large": 0,
+    fail: 0
+  };
+  let unmeasured = 0;
+  let weakest = null;
+  for (const result of results) {
+    if (result.ratio === null || result.level === null) {
+      unmeasured++;
+      continue;
+    }
+    counts[result.level]++;
+    if (weakest === null || result.ratio < weakest.ratio)
+      weakest = result;
+  }
+  return {
+    pairs: results.length,
+    counts,
+    unmeasured,
+    level: unmeasured || !weakest ? null : weakest.level,
+    weakest
+  };
+}
+function checkContrast(schema, mode) {
+  const tokens = generateCssTokens(schema, "", { mode, fallback: "static" });
+  const read = (token) => {
+    const value = tokens[`color-${token}`];
+    return value === void 0 ? null : evaluateColorExpression(value, (name) => tokens[name]);
+  };
+  const page = read("background");
+  const backdrop = page && page.a >= 1 ? page : null;
+  const results = contrastPairs(schema).map((pair) => {
+    const fill = read(pair.on);
+    const on = fill && fill.a < 1 ? backdrop && over(fill, backdrop) : fill;
+    const ink = read(pair.text);
+    const text = ink && on && ink.a < 1 ? over(ink, on) : ink;
+    if (!text || !on) {
+      return {
+        ...pair,
+        mode,
+        ratio: null,
+        level: null,
+        textColor: null,
+        onColor: null
+      };
+    }
+    const ratio = contrast(text, on);
+    return {
+      ...pair,
+      mode,
+      ratio,
+      level: contrastLevel(ratio),
+      textColor: formatColor(text),
+      onColor: formatColor(on)
+    };
+  });
+  return { results, summary: summarizeContrast(results) };
+}
+function checkThemeContrast(theme60) {
+  const light53 = checkContrast(theme60.light, "light");
+  const dark53 = theme60.dark ? checkContrast(theme60.dark, "dark") : null;
+  return {
+    light: light53,
+    dark: dark53,
+    summary: summarizeContrast([...light53.results, ...dark53?.results ?? []])
+  };
+}
+
 // theme-preview-builder/src/recipe.ts
 var SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 var CHROMATIC_FAMILIES = [
@@ -8811,7 +8974,7 @@ function deltaE(x, y) {
   const [l2, a2, b2] = oklab(y);
   return Math.hypot(l1 - l2, a1 - a2, b1 - b2);
 }
-function luminance(value) {
+function luminance2(value) {
   let y = LUMINANCE.get(value);
   if (y === void 0) {
     const { r, g, b } = rgb(value);
@@ -8821,9 +8984,9 @@ function luminance(value) {
   }
   return y;
 }
-function contrast(x, y) {
-  const p = luminance(x);
-  const q = luminance(y);
+function contrast2(x, y) {
+  const p = luminance2(x);
+  const q = luminance2(y);
   return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05);
 }
 function chromaAndHue(family) {
@@ -9083,7 +9246,7 @@ var LADDERS = {
 };
 var PAIRED = ["background", "muted", "surface", "surface-1"];
 function labelOn(fill) {
-  return contrast(WHITE, fill) >= FILL_LABEL_CONTRAST ? WHITE : BLACK;
+  return contrast2(WHITE, fill) >= FILL_LABEL_CONTRAST ? WHITE : BLACK;
 }
 var filled = (fill) => ({
   DEFAULT: fill,
@@ -9106,7 +9269,7 @@ var fillOf = ({ fills }, step) => step === "white" ? WHITE : fills[step];
 function darkShade(color, page) {
   if (isNeutralFamily(color.family)) return mirrored(color.shade);
   let shade = color.shade >= 600 ? lighter(color.shade) : color.shade;
-  while (contrast(ramp(color.family)[shade], page) < DARK_FILL_CONTRAST && shade !== SHADES[0]) {
+  while (contrast2(ramp(color.family)[shade], page) < DARK_FILL_CONTRAST && shade !== SHADES[0]) {
     shade = lighter(shade);
   }
   return shade;
@@ -9187,7 +9350,7 @@ function buildMode(mode, recipe, brand, semantic) {
   const paired = PAIRED.map((_, i) => {
     const surface = fillOf(surfaces, ladder.fills[i]);
     const steps = ladder.text[i];
-    const step = steps.find((s) => contrast(text[s], surface) >= TEXT_CONTRAST) ?? steps[steps.length - 1];
+    const step = steps.find((s) => contrast2(text[s], surface) >= TEXT_CONTRAST) ?? steps[steps.length - 1];
     return { DEFAULT: surface, foreground: text[step] };
   });
   const foreground = text[ladder.foreground];
@@ -9528,6 +9691,8 @@ export default theme;
 }
 export {
   CHROMATIC_FAMILIES,
+  CONTRAST_GROUPS,
+  CONTRAST_LEVEL_LABELS,
   MAX_UPDATE_DEPTH,
   NEUTRAL_FAMILIES,
   accentOptions,
@@ -9535,6 +9700,7 @@ export {
   buildAlphaValue,
   buildHexToNameMap,
   buildRecipeTheme,
+  checkThemeContrast,
   colors,
   computed,
   createView,
@@ -9542,6 +9708,7 @@ export {
   enhance,
   flipThemeSchema,
   flippedThemeToTypeScript,
+  formatRatio,
   fromTemplate,
   generateCssTokens,
   hexForSelection,

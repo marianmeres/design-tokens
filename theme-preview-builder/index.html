@@ -68,11 +68,12 @@
 				gap: 0.4rem;
 				max-width: 100%;
 			}
+			/* 20rem holds the longest bundled name with its contrast mark */
 			.theme-nav select {
 				font-size: 0.9rem;
 				padding: 0.35rem 0.5rem;
 				min-width: 0;
-				max-width: 16rem;
+				max-width: 20rem;
 			}
 			.theme-label {
 				font-size: 0.85rem;
@@ -160,7 +161,7 @@
 			}
 			.layout-switch button {
 				font: inherit;
-				font-size: 0.8rem;
+				font-size: 0.875rem;
 				font-weight: 600;
 				padding: 0.4rem 0.75rem;
 				border: none;
@@ -497,6 +498,219 @@
 				outline: 3px solid var(--dt-color-ring);
 				outline-offset: 1px;
 				background: var(--dt-color-input);
+			}
+
+			/* ============================================================
+			 * Contrast preview layout — the WCAG text-contrast report. Drawn
+			 * in the builder's own chrome, so a grade reads the same on every
+			 * theme; only the sample chips carry the theme's colours. (Ahead
+			 * of the app screen's rules: its table selectors are the more
+			 * specific ones.)
+			 * ========================================================== */
+			.layout-contrast .preview-panel-inner {
+				background: white;
+				color: #1a1a1a;
+			}
+			.contrast {
+				container-type: inline-size;
+			}
+			.contrast-legend {
+				margin: -0.5rem 0 1rem;
+				font-size: 0.875rem;
+				color: #374151;
+			}
+			.contrast-summary {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.4rem 0.6rem;
+				font-size: 0.9375rem;
+			}
+			.contrast-group {
+				margin-top: 1.25rem;
+			}
+			.contrast-group h3 {
+				font-size: 0.9375rem;
+				text-transform: none;
+				letter-spacing: 0;
+				color: #1a1a1a;
+				margin-bottom: 0;
+			}
+			.contrast-note {
+				font-size: 0.875rem;
+				color: #555;
+			}
+			.contrast-rows {
+				list-style: none;
+				margin-top: 0.4rem;
+				border-top: 1px solid #e5e7eb;
+			}
+			/* A grade: AAA, AA, AA large, Fail. The label says it; the colour and
+			   the mark only repeat it. */
+			.grade {
+				display: inline-block;
+				padding: 0.1rem 0.55rem;
+				border-radius: 999px;
+				font-size: 0.875rem;
+				font-weight: 600;
+				white-space: nowrap;
+				background: #e5e7eb;
+				color: #374151;
+			}
+			.grade[data-level="AAA"],
+			.grade[data-level="AA"] {
+				background: #dcfce7;
+				color: #166534;
+			}
+			.grade[data-level="AAA"]::before,
+			.grade[data-level="AA"]::before {
+				content: "\2713\00a0";
+			}
+			.grade[data-level="AA-large"] {
+				background: #fef3c7;
+				color: #92400e;
+			}
+			.grade[data-level="fail"] {
+				background: #fee2e2;
+				color: #991b1b;
+			}
+			.grade[data-level="fail"]::before {
+				content: "\2717\00a0";
+			}
+
+			.contrast-row {
+				display: grid;
+				/* the last column holds "AA large"; "Not measured" widens its own row */
+				grid-template-columns: auto minmax(0, 1fr) auto minmax(5.75rem, auto);
+				grid-template-areas: "sample pair ratio grade";
+				align-items: center;
+				gap: 0.25rem 0.75rem;
+				padding: 0.4rem 0;
+				border-bottom: 1px solid #e5e7eb;
+				font-size: 0.875rem;
+			}
+			/* a narrow panel: the pair takes the first line, its numbers the second */
+			@container (max-width: 30rem) {
+				.contrast-row {
+					grid-template-columns: auto auto minmax(0, 1fr);
+					grid-template-areas:
+						"sample pair pair"
+						"sample ratio grade";
+				}
+			}
+			.contrast-sample {
+				grid-area: sample;
+				display: inline-grid;
+				place-items: center;
+				width: 3.25rem;
+				height: 2.25rem;
+				border: 1px solid rgba(128, 128, 128, 0.4);
+				border-radius: 6px;
+				font-size: 1rem;
+			}
+			/* a pair that could not be measured has no colours to show */
+			.contrast-sample[data-unmeasured] {
+				color: transparent;
+				background: repeating-linear-gradient(
+					45deg,
+					#f3f4f6 0 6px,
+					#e5e7eb 6px 12px
+				);
+			}
+			.contrast-pair {
+				grid-area: pair;
+				color: #555;
+				overflow-wrap: anywhere;
+			}
+			.contrast-pair code {
+				font-family: ui-monospace, "SF Mono", Monaco, monospace;
+				font-size: 0.875rem;
+				color: #1a1a1a;
+			}
+			.contrast-ratio {
+				grid-area: ratio;
+				font-variant-numeric: tabular-nums;
+				font-weight: 600;
+				text-align: right;
+			}
+			.contrast-row .grade {
+				grid-area: grade;
+				justify-self: start;
+			}
+			/* Every bundled theme, under the two panels. */
+			.contrast-overview {
+				background: white;
+				border: 1px solid #ddd;
+				border-radius: 8px;
+				padding: 1rem;
+				margin-bottom: 2rem;
+			}
+			.contrast-overview h2 {
+				margin-bottom: 0.25rem;
+			}
+			/* the table scrolls sideways in its own box, never the page */
+			.table-scroll {
+				overflow-x: auto;
+				margin-top: 0.75rem;
+			}
+			.contrast-overview table {
+				width: 100%;
+				border-collapse: collapse;
+				font-size: 0.875rem;
+			}
+			.contrast-overview th,
+			.contrast-overview td {
+				padding: 0.4rem 0.6rem;
+				text-align: left;
+				white-space: nowrap;
+				border-bottom: 1px solid #e5e7eb;
+			}
+			.contrast-overview thead th {
+				font-weight: 600;
+				color: #374151;
+				border-bottom-color: #d1d5db;
+			}
+			.contrast-overview .num {
+				text-align: right;
+				font-variant-numeric: tabular-nums;
+			}
+			.overview-row {
+				background: white;
+			}
+			.overview-row[aria-current="true"] {
+				background: #eff6ff;
+			}
+			/* the name stays in view while the other columns scroll under it */
+			.overview-name {
+				position: sticky;
+				left: 0;
+				background: inherit;
+				font-weight: 500;
+			}
+			@media (max-width: 600px) {
+				.contrast-overview th,
+				.contrast-overview td {
+					padding: 0.4rem 0.3rem;
+				}
+			}
+			button.link-btn {
+				font: inherit;
+				font-family: ui-monospace, "SF Mono", Monaco, monospace;
+				padding: 0;
+				border: none;
+				background: none;
+				color: #1d4ed8;
+				text-decoration: underline;
+				text-underline-offset: 2px;
+				cursor: pointer;
+			}
+			@media (max-width: 600px) {
+				/* a long name wraps at its dashes, so both mode columns fit beside it */
+				.overview-name .link-btn {
+					max-width: 7.5rem;
+					white-space: normal;
+					text-align: left;
+				}
 			}
 
 			/* ============================================================
@@ -1512,6 +1726,7 @@
 			button.nav-btn:focus-visible,
 			button.flip-toggle:focus-visible,
 			button.ghost-btn:focus-visible,
+			button.link-btn:focus-visible,
 			.layout-switch button:focus-visible,
 			.segmented-btn:focus-visible,
 			.swatch:focus-visible,
@@ -1635,6 +1850,15 @@
 						>
 							App screen
 						</button>
+						<button
+							type="button"
+							data-on="click:setLayout"
+							data-arg="contrast"
+							aria-pressed="false"
+							title="Text contrast by WCAG 2, pair by pair"
+						>
+							Contrast
+						</button>
 					</div>
 					<div class="header-actions">
 						<button
@@ -1680,6 +1904,16 @@
 				</button>
 				<div id="build" class="collapsed" data-ref="buildSlot"></div>
 
+				<p class="contrast-legend" data-ref="contrastLegend" hidden>
+					Text contrast by WCAG 2, on the pairs a theme is usually read
+					in. <strong>AA</strong> is 4.5:1, the minimum for text of any
+					size; <strong>AAA</strong> is 7:1. <strong>AA large</strong> is
+					3:1, enough only for large text (24px, or 18.66px bold, and up):
+					a button label is usually smaller. <strong>Fail</strong> is
+					under 3:1. Hover and active states, borders and focus rings are
+					not measured.
+				</p>
+
 				<section id="preview" data-ref="preview">
 					<div class="preview-panel preview-light">
 						<h2>Light</h2>
@@ -1694,6 +1928,34 @@
 							class="preview-panel-inner"
 							data-ref="darkInner"
 						></div>
+					</div>
+				</section>
+
+				<!-- Contrast view only: every bundled theme, best first. Filled
+				     by renderOverview(). -->
+				<section
+					class="contrast-overview"
+					data-ref="overview"
+					aria-labelledby="overview-title"
+					hidden
+				>
+					<h2 id="overview-title">All bundled themes</h2>
+					<p class="contrast-note" data-ref="overviewNote"></p>
+					<div class="table-scroll">
+						<table>
+							<thead>
+								<tr>
+									<th scope="col">Theme</th>
+									<th scope="col">Light</th>
+									<th scope="col">Dark</th>
+									<th scope="col" class="num">AA</th>
+									<th scope="col" class="num">AA large</th>
+									<th scope="col" class="num">Fail</th>
+									<th scope="col">Weakest pair</th>
+								</tr>
+							</thead>
+							<tbody data-ref="overviewRows"></tbody>
+						</table>
 					</div>
 				</section>
 
@@ -2004,6 +2266,64 @@
 					</div>
 				</div>
 			</div>
+		</template>
+
+		<!-- Preview layout 3: the contrast report. Cloned into both panels and
+		     filled by renderContrast(): a summary, then one list per group of
+		     pairs. -->
+		<template id="tpl-preview-contrast">
+			<div class="contrast">
+				<!-- named apart from a row's refs: the rows are inside this root -->
+				<p class="contrast-summary">
+					<span class="grade" data-ref="summaryLevel"></span>
+					<span data-ref="summaryCounts"></span>
+				</p>
+				<div data-ref="groups"></div>
+			</div>
+		</template>
+
+		<!-- One group of pairs in the contrast report. -->
+		<template id="tpl-contrast-group">
+			<section class="contrast-group">
+				<!-- biome-ignore lint/a11y/useHeadingContent: filled by renderContrast() with the group's title -->
+				<h3 data-ref="title"></h3>
+				<p class="contrast-note" data-ref="note"></p>
+				<ul class="contrast-rows" data-ref="rows"></ul>
+			</section>
+		</template>
+
+		<!-- One pair: a sample in its two colours, the tokens, the ratio, the grade. -->
+		<template id="tpl-contrast-row">
+			<li class="contrast-row">
+				<span class="contrast-sample" data-ref="sample" aria-hidden="true"
+					>Aa</span
+				>
+				<span class="contrast-pair"
+					><code data-ref="text"></code> on <code data-ref="on"></code></span
+				>
+				<span class="contrast-ratio" data-ref="ratio"></span>
+				<span class="grade" data-ref="level"></span>
+			</li>
+		</template>
+
+		<!-- One bundled theme in the contrast overview. -->
+		<template id="tpl-overview-row">
+			<tr class="overview-row">
+				<th scope="row" class="overview-name">
+					<button
+						class="link-btn"
+						type="button"
+						data-ref="name"
+						data-on="click:openTheme"
+					></button>
+				</th>
+				<td><span class="grade" data-ref="light"></span></td>
+				<td><span class="grade" data-ref="dark"></span></td>
+				<td class="num" data-ref="ok"></td>
+				<td class="num" data-ref="large"></td>
+				<td class="num" data-ref="fail"></td>
+				<td data-ref="weakest"></td>
+			</tr>
 		</template>
 
 		<!-- Preview layout 2: a realistic app-screen mockup. Cloned into both
@@ -2412,11 +2732,15 @@
 				buildHexToNameMap,
 				buildRecipeTheme,
 				CHROMATIC_FAMILIES,
+				CONTRAST_GROUPS,
+				CONTRAST_LEVEL_LABELS,
+				checkThemeContrast,
 				colors,
 				createView,
 				delegate,
 				flippedThemeToTypeScript,
 				flipThemeSchema,
+				formatRatio,
 				fromTemplate,
 				generateCssTokens,
 				hexForSelection,
@@ -2439,7 +2763,7 @@
 				withAccentFamily,
 				withNeutralFamily,
 				withPrimaryFamily,
-			} from "./dist/bundle.js?v=d4c4f45c";
+			} from "./dist/bundle.js?v=840ba3f1";
 
 			// ── constants ──────────────────────────────────────────────
 
@@ -2685,7 +3009,7 @@
 			// ── URL hash ────────────────────────────────────────────────
 			// What is shown lives in the hash, so a URL opens the same setup and
 			// Back steps through what was looked at:
-			//   #theme=cyan-violet&view=swatches&flip=1         a bundled theme
+			//   #theme=cyan-violet&view=contrast&flip=1         a bundled theme
 			//   #primary=blue-600&accent=amber-500&neutral=slate&page=white
 			//    &dark=soft&name=my-theme&view=swatches         a built theme: the
 			//                                                   whole recipe, so the
@@ -2698,7 +3022,13 @@
 
 			const BASE_TITLE = document.title;
 
-			const VIEWS = ["swatches", "appscreen"];
+			// each view and the template both preview panels are filled from
+			const VIEW_TEMPLATES = {
+				swatches: "tpl-preview-swatches",
+				appscreen: "tpl-preview-app",
+				contrast: "tpl-preview-contrast",
+			};
+			const VIEWS = Object.keys(VIEW_TEMPLATES);
 
 			function hashFor({ source, view, flip }) {
 				const params = new URLSearchParams([
@@ -3482,6 +3812,109 @@
 				});
 			}
 
+			// ── the contrast view ───────────────────────────────────────
+			// Text contrast by WCAG 2 (theme-preview-builder/src/contrast.ts):
+			// the theme on screen pair by pair in both panels, and every
+			// bundled theme in a table under them.
+
+			/** Show a level in a `.grade` badge; null is a pair, or a theme
+			 *  with a pair, that could not be measured. */
+			function paintGrade(el, level) {
+				el.dataset.level = level ?? "none";
+				el.textContent = level
+					? CONTRAST_LEVEL_LABELS[level]
+					: "Not measured";
+			}
+
+			const reachingAA = ({ counts }) => counts.AAA + counts.AA;
+
+			/** A summary's counts as a sentence. */
+			function countsText(summary) {
+				const large = summary.counts["AA-large"];
+				const parts = [
+					`${reachingAA(summary)} of ${summary.pairs} pairs reach AA`,
+					...(large ? [`${large} only as large text`] : []),
+					...(summary.counts.fail
+						? [`${summary.counts.fail} under 3:1`]
+						: []),
+					...(summary.unmeasured
+						? [`${summary.unmeasured} could not be measured`]
+						: []),
+				];
+				return `${parts.join(", ")}.`;
+			}
+
+			/** Fill one preview panel's contrast report from a mode's results. */
+			function renderContrast(inner, { results, summary }) {
+				const r = refs(inner);
+				paintGrade(r.summaryLevel, summary.level);
+				r.summaryCounts.textContent = countsText(summary);
+				r.groups.replaceChildren(
+					...CONTRAST_GROUPS.map((group) => {
+						const rows = results.filter((x) => x.group === group.id);
+						const g = fromTemplate("tpl-contrast-group");
+						const gr = refs(g);
+						gr.title.textContent = group.title;
+						gr.note.textContent = group.note;
+						for (const result of rows) {
+							const row = fromTemplate("tpl-contrast-row");
+							const rr = refs(row);
+							if (result.ratio === null) {
+								rr.sample.dataset.unmeasured = "";
+							} else {
+								rr.sample.style.background = result.onColor;
+								rr.sample.style.color = result.textColor;
+							}
+							rr.text.textContent = result.text;
+							rr.on.textContent = result.on;
+							rr.ratio.textContent = formatRatio(result.ratio);
+							paintGrade(rr.level, result.level);
+							gr.rows.appendChild(row);
+						}
+						return rows.length ? g : null;
+					}).filter(Boolean),
+				);
+			}
+
+			// A stored theme's contrast: measured once and kept (schemas are
+			// replaced, never changed in place). The flip toggle does not enter
+			// into it: a flip swaps whole entries, so every ratio stays and only
+			// the names `primary` and `accent` change places.
+			const contrastCache = new WeakMap();
+			function contrastOf(theme) {
+				if (!contrastCache.has(theme)) {
+					contrastCache.set(theme, checkThemeContrast(theme));
+				}
+				return contrastCache.get(theme);
+			}
+
+			/** What the picker adds to a theme's name in the contrast view. */
+			function contrastMark(theme) {
+				const { summary } = contrastOf(theme);
+				const level = summary.level
+					? CONTRAST_LEVEL_LABELS[summary.level]
+					: "not measured";
+				return ` \u2014 ${level}, ${reachingAA(summary)}/${summary.pairs}`;
+			}
+
+			/** The bundled themes, best first: fewest pairs under 3:1, then
+			 *  fewest that are large-text only, then by name. */
+			function rankedThemes() {
+				return themeNames
+					.map((name) => ({
+						name,
+						report: contrastOf(themes.bundledThemes[name]),
+					}))
+					.sort(
+						(a, b) =>
+							a.report.summary.counts.fail -
+								b.report.summary.counts.fail ||
+							a.report.summary.counts["AA-large"] -
+								b.report.summary.counts["AA-large"] ||
+							a.name.localeCompare(b.name),
+					);
+			}
+
 			// ── the app view ────────────────────────────────────────────
 
 			// The token <style> targets live in <head> (page-lifetime).
@@ -3581,6 +4014,7 @@
 						pickTheme: (_e, t) => pick(t.value),
 						toggleFlip,
 						setLayout: (_e, t) => layout.set(t.dataset.arg),
+						openTheme: (_e, t) => setSource(bundled(t.dataset.arg)),
 						toggleControls: () => controlsOpen.update((v) => !v),
 						toggleBuild: () => buildOpen.update((v) => !v),
 						openSave: () => {
@@ -3726,38 +4160,98 @@
 					}),
 				);
 
+				// The contrast report of the theme on screen, into both panels.
+				const showContrast = () => {
+					if (layout.get() !== "contrast") return;
+					const report = checkThemeContrast(schema.get());
+					renderContrast(r.lightInner, report.light);
+					if (report.dark) renderContrast(r.darkInner, report.dark);
+				};
+
 				// LAYOUT: swap the preview content (both panels) + reflect the
 				// segmented control. Rebuilt only when the layout actually changes.
 				track(
 					reactTo([layout], () => {
-						const tplId =
-							layout.get() === "appscreen"
-								? "tpl-preview-app"
-								: "tpl-preview-swatches";
+						const view = layout.get();
+						const tplId = VIEW_TEMPLATES[view];
 						r.lightInner.replaceChildren(fromTemplate(tplId));
 						r.darkInner.replaceChildren(fromTemplate(tplId));
+						r.preview.classList.toggle("layout-app", view === "appscreen");
 						r.preview.classList.toggle(
-							"layout-app",
-							layout.get() === "appscreen",
+							"layout-contrast",
+							view === "contrast",
 						);
+						r.contrastLegend.hidden = view !== "contrast";
+						r.overview.hidden = view !== "contrast";
 						el.querySelectorAll(
 							"[data-on='click:setLayout']",
 						).forEach((b) => {
 							b.setAttribute(
 								"aria-pressed",
-								String(b.dataset.arg === layout.get()),
+								String(b.dataset.arg === view),
 							);
 						});
+						showContrast();
+					}),
+				);
+
+				// CONTRAST: the report follows the schema, colour edits included.
+				track(reactTo([schema], showContrast));
+
+				// The overview: every bundled theme. It marks the theme on screen
+				// and opens another.
+				track(
+					reactTo([layout, source], () => {
+						if (layout.get() !== "contrast") return;
+						const src = source.get();
+						const ranked = rankedThemes();
+						const reaching = (...levels) =>
+							ranked.filter((t) =>
+								levels.includes(t.report.summary.level),
+							).length;
+						r.overviewNote.textContent =
+							`${reaching("AAA", "AA")} of ${ranked.length} themes reach AA on every pair, ` +
+							`${reaching("AA-large")} reach 3:1 on every pair, ` +
+							`${reaching("fail")} have a pair under 3:1. ` +
+							"Best first. A mode's level is that of its weakest pair; the counts are pairs, both modes together.";
+						r.overviewRows.replaceChildren(
+							...ranked.map(({ name, report }) => {
+								const row = fromTemplate("tpl-overview-row");
+								const rr = refs(row);
+								const { counts, pairs, weakest } = report.summary;
+								rr.name.textContent = kebab(name);
+								rr.name.dataset.arg = name;
+								paintGrade(rr.light, report.light.summary.level);
+								paintGrade(
+									rr.dark,
+									report.dark?.summary.level ?? null,
+								);
+								rr.ok.textContent = `${reachingAA(report.summary)}/${pairs}`;
+								rr.large.textContent = counts["AA-large"];
+								rr.fail.textContent = counts.fail;
+								rr.weakest.textContent = weakest
+									? `${formatRatio(weakest.ratio)} ${weakest.text} on ${weakest.on} (${weakest.mode})`
+									: "";
+								if (src.kind === "bundled" && src.name === name) {
+									row.setAttribute("aria-current", "true");
+								}
+								return row;
+							}),
+						);
 					}),
 				);
 
 				// The picker: rebuilt when the saved list changes, and it reflects
 				// what is on screen. A built theme that is not saved leads the
 				// list under its own name; saving it moves it into "My themes".
+				// In the contrast view each stored theme's name carries its
+				// level and how many of its pairs reach AA.
 				track(
-					reactTo([source, saved], () => {
+					reactTo([source, saved, layout], () => {
 						const src = source.get();
 						const value = pickerValue(src);
+						const mark = (theme) =>
+							layout.get() === "contrast" ? contrastMark(theme) : "";
 						r.themeSelect.replaceChildren();
 						if (value === UNSAVED) {
 							addOption(
@@ -3769,12 +4263,20 @@
 						if (saved.get().length) {
 							const group = addGroup("My themes");
 							for (const entry of saved.get()) {
-								addOption(group, `s:${entry.name}`, entry.name);
+								addOption(
+									group,
+									`s:${entry.name}`,
+									`${entry.name}${mark(entry.schema)}`,
+								);
 							}
 						}
 						const group = addGroup("Bundled themes");
 						for (const name of themeNames) {
-							addOption(group, `b:${name}`, kebab(name));
+							addOption(
+								group,
+								`b:${name}`,
+								`${kebab(name)}${mark(themes.bundledThemes[name])}`,
+							);
 						}
 						r.themeSelect.value = value;
 						// only a saved theme can be deleted

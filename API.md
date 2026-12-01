@@ -862,6 +862,8 @@ All bundled themes include a `surface-1` paired role (on top of the required `ba
 
 All bundled themes also include the optional [`info`](#intentoptionalkey) intent, in both modes. It is a near-grey blue, so that neutral information does not compete with `destructive` or `success`: Tailwind `blue` at the shade step the theme's `success` uses, with its OKLCH chroma brought down from about 0.2 to 0.08 (`#57709f` on the light page and `#6b88b8` on the dark one in most themes). The eight themes whose own grey or accent is a blue-grey use 0.11 instead (`#4d6fb0` / `#5f87c9`), so that `info` does not read as that grey. These values are not in `colors`, which stays the Tailwind palette. `info` is kept at least ΔE_OK 0.10 from `success`, `warning` and `destructive`, and 0.05 from the theme's `muted.foreground`. Its `foreground` is white where white reaches 3:1 on the fill, otherwise black. The monochrome themes (`gray`, `mauve`, `mist`, `olive`, `stone`, `taupe`) draw every semantic intent in one neutral, and their `info` is the same entry as their `success`.
 
+How each theme's text grades by WCAG 2 (AA, AAA) is shown in the theme preview builder's **Contrast** view; see [Text contrast](README.md#text-contrast).
+
 No bundled theme is a flip of another: for any theme with its brand roles swapped, use [`flipThemeSchema`](#flipthemeschematheme). The reversed-name pairs (`cyanRed` / `redCyan`, `pinkEmerald` / `emeraldPink`, `tealRose` / `roseTeal`, `slateCyan` / `cyanSlate`, `amberOliveSafari` / `oliveAmberSafari`) are authored separately and are not exact flips of each other.
 
 ---

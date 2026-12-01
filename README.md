@@ -296,6 +296,25 @@ if (mine.length) console.warn(mine.map((f) => f.message).join("\n"));
 
 Every bundled theme passes at the defaults.
 
+### Text contrast
+
+`lintThemeSchema` does not grade text contrast. The
+[theme preview builder](theme-preview-builder/) does, in its **Contrast** view. For the
+theme on screen it lists the colour pairs text is usually read in: a layer's own text,
+muted text on the other layers, the label on a colour fill, text on a tinted surface and
+coloured text on the page. Each pair has a sample, its WCAG 2 contrast ratio and the level
+it reaches, in light and in dark. The view follows colour edits and themes built in the
+builder. Under it, a table lists every bundled theme, best first.
+
+The levels are WCAG's. **AA** is 4.5:1, the minimum for text of any size, and **AAA** is
+7:1. **AA large** is 3:1, which is enough only for large text (24px, or 18.66px bold, and
+larger); a button label is usually smaller than that. WCAG has no contrast requirement at
+level A. Not every pair of every bundled theme reaches AA: the table shows which do.
+
+In a clone of this repository, `pnpm run contrast:report` prints the same numbers for
+every bundled theme, and `pnpm run contrast:report cyan-violet` for one. The check is
+tooling of this repository, not part of the package's API.
+
 ## Bundled themes
 
 ```ts
@@ -429,6 +448,7 @@ served the `.ts` source (`jsr.json`).
 | `pnpm run css:build`                | regenerates `css/*.css` (`CSS_PREFIX` sets the prefix)        |
 | `pnpm run themes:build`             | regenerates the `src/themes/mod.ts` barrel                    |
 | `pnpm run preview:build`            | bundles the theme preview builder, cache-busted by hash       |
+| `pnpm run contrast:report`          | prints the bundled themes' WCAG 2 text contrast               |
 | `pnpm run jsr:check`                | `deno publish --dry-run` with the `package.json` version      |
 | `pnpm run rp` / `pnpm run rpm`      | patch / minor release, then publish to npm and JSR            |
 

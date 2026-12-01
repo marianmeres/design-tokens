@@ -76,6 +76,7 @@
     "prepublishOnly": "pnpm run ci && pnpm run build",
     "themes:build": "node scripts/build-themes-mod.ts",
     "css:build": "node scripts/build-css.ts",
+    "contrast:report": "node scripts/contrast-report.ts",
     "preview:build": "bundle --root theme-preview-builder/src --outdir theme-preview-builder/dist && node scripts/stamp-preview-bundle.ts",
     "preview:dev": "bundle --root theme-preview-builder/src --outdir theme-preview-builder/dist --watch --watch-dir src",
     "release": "npx --yes @marianmeres/release@^2.2.0 --before-commit \"pnpm run preview:build\"",

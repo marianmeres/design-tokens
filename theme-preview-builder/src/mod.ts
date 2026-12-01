@@ -12,6 +12,13 @@ export type {
 	ThemeSchema,
 	TokenSchema,
 } from "../../src/types.ts";
+// Text contrast by WCAG 2, on the pairs a theme is typically read in (the Contrast view).
+export {
+	CONTRAST_GROUPS,
+	CONTRAST_LEVEL_LABELS,
+	checkThemeContrast,
+	formatRatio,
+} from "./contrast.ts";
 // The recipe: a whole theme derived from five choices (the builder's "Build a theme").
 export {
 	accentOptions,
