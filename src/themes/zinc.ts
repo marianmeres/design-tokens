@@ -52,12 +52,12 @@ const theme: ThemeSchema = {
 						DEFAULT: colors.zinc[900],
 						foreground: colors.zinc[50],
 					}, // zinc-900, zinc-50
-					muted: { DEFAULT: colors.zinc[800], foreground: colors.zinc[400] }, // zinc-800, zinc-400
-					surface: { DEFAULT: colors.zinc[700], foreground: colors.zinc[300] }, // zinc-700, zinc-300
+					muted: { DEFAULT: colors.zinc[800], foreground: colors.zinc[300] }, // zinc-800, zinc-300
+					surface: { DEFAULT: colors.zinc[700], foreground: colors.zinc[200] }, // zinc-700, zinc-200
 					"surface-1": {
 						DEFAULT: colors.zinc[600],
-						foreground: colors.zinc[200],
-					}, // zinc-600, zinc-200
+						foreground: colors.zinc[100],
+					}, // zinc-600, zinc-100
 				},
 				single: {
 					foreground: colors.zinc[50], // zinc-50

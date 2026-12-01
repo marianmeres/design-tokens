@@ -51,12 +51,12 @@ const theme: ThemeSchema = {
 						DEFAULT: colors.gray[900],
 						foreground: colors.gray[50],
 					}, // gray-900, gray-50
-					muted: { DEFAULT: colors.gray[800], foreground: colors.gray[400] }, // gray-800, gray-400
-					surface: { DEFAULT: colors.gray[700], foreground: colors.gray[300] }, // gray-700, gray-300
+					muted: { DEFAULT: colors.gray[800], foreground: colors.gray[300] }, // gray-800, gray-300
+					surface: { DEFAULT: colors.gray[700], foreground: colors.gray[200] }, // gray-700, gray-200
 					"surface-1": {
 						DEFAULT: colors.gray[600],
-						foreground: colors.gray[200],
-					}, // gray-600, gray-200
+						foreground: colors.gray[100],
+					}, // gray-600, gray-100
 				},
 				single: {
 					foreground: colors.gray[50], // gray-50

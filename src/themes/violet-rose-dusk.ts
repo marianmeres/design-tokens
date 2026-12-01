@@ -101,15 +101,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: colors.zinc[900],
-					foreground: colors.zinc[500],
+					foreground: colors.zinc[300],
 				},
 				surface: {
 					DEFAULT: colors.zinc[800],
-					foreground: colors.zinc[400],
+					foreground: colors.zinc[200],
 				},
 				"surface-1": {
 					DEFAULT: colors.zinc[700],
-					foreground: colors.zinc[300],
+					foreground: colors.zinc[100],
 				},
 			},
 			single: {

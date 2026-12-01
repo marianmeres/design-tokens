@@ -135,15 +135,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: night[800],
-					foreground: night[400],
+					foreground: night[300],
 				},
 				surface: {
 					DEFAULT: night[700],
-					foreground: night[300],
+					foreground: night[200],
 				},
 				"surface-1": {
 					DEFAULT: night[600],
-					foreground: night[200],
+					foreground: night[50],
 				},
 			},
 			single: {

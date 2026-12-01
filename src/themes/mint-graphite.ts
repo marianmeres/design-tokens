@@ -135,15 +135,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: graphite[800],
-					foreground: graphite[400],
+					foreground: graphite[300],
 				},
 				surface: {
 					DEFAULT: graphite[700],
-					foreground: graphite[300],
+					foreground: graphite[200],
 				},
 				"surface-1": {
 					DEFAULT: graphite[600],
-					foreground: graphite[200],
+					foreground: graphite[50],
 				},
 			},
 			single: {

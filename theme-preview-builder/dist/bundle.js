@@ -1475,15 +1475,15 @@ var dark = {
         },
         muted: {
           DEFAULT: colors.olive[800],
-          foreground: colors.olive[400]
+          foreground: colors.olive[300]
         },
         surface: {
           DEFAULT: colors.olive[700],
-          foreground: colors.olive[300]
+          foreground: colors.olive[200]
         },
         "surface-1": {
           DEFAULT: colors.olive[600],
-          foreground: colors.olive[200]
+          foreground: colors.olive[100]
         }
       },
       single: {
@@ -1601,15 +1601,15 @@ var dark2 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -1750,15 +1750,15 @@ var dark3 = {
         },
         muted: {
           DEFAULT: roast[800],
-          foreground: roast[400]
+          foreground: roast[300]
         },
         surface: {
           DEFAULT: roast[700],
-          foreground: roast[300]
+          foreground: roast[200]
         },
         "surface-1": {
           DEFAULT: roast[600],
-          foreground: roast[200]
+          foreground: roast[50]
         }
       },
       single: {
@@ -1876,15 +1876,15 @@ var dark4 = {
         },
         muted: {
           DEFAULT: colors.mist[800],
-          foreground: colors.mist[400]
+          foreground: colors.mist[300]
         },
         surface: {
           DEFAULT: colors.mist[700],
-          foreground: colors.mist[300]
+          foreground: colors.mist[200]
         },
         "surface-1": {
           DEFAULT: colors.mist[600],
-          foreground: colors.mist[200]
+          foreground: colors.mist[100]
         }
       },
       single: {
@@ -2002,15 +2002,15 @@ var dark5 = {
         },
         muted: {
           DEFAULT: colors.zinc[800],
-          foreground: colors.zinc[400]
+          foreground: colors.zinc[300]
         },
         surface: {
           DEFAULT: colors.zinc[700],
-          foreground: colors.zinc[300]
+          foreground: colors.zinc[200]
         },
         "surface-1": {
           DEFAULT: colors.zinc[600],
-          foreground: colors.zinc[200]
+          foreground: colors.zinc[100]
         }
       },
       single: {
@@ -2132,15 +2132,15 @@ var dark6 = {
         },
         muted: {
           DEFAULT: colors.slate[800],
-          foreground: colors.slate[400]
+          foreground: colors.slate[300]
         },
         surface: {
           DEFAULT: colors.slate[700],
-          foreground: colors.slate[300]
+          foreground: colors.slate[200]
         },
         "surface-1": {
           DEFAULT: colors.slate[600],
-          foreground: colors.slate[200]
+          foreground: colors.slate[100]
         }
       },
       single: {
@@ -2258,15 +2258,15 @@ var dark7 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -2384,15 +2384,15 @@ var dark8 = {
         },
         muted: {
           DEFAULT: colors.neutral[800],
-          foreground: colors.neutral[400]
+          foreground: colors.neutral[300]
         },
         surface: {
           DEFAULT: colors.neutral[700],
-          foreground: colors.neutral[300]
+          foreground: colors.neutral[200]
         },
         "surface-1": {
           DEFAULT: colors.neutral[600],
-          foreground: colors.neutral[200]
+          foreground: colors.neutral[100]
         }
       },
       single: {
@@ -2510,15 +2510,15 @@ var dark9 = {
         },
         muted: {
           DEFAULT: colors.gray[800],
-          foreground: colors.gray[400]
+          foreground: colors.gray[300]
         },
         surface: {
           DEFAULT: colors.gray[700],
-          foreground: colors.gray[300]
+          foreground: colors.gray[200]
         },
         "surface-1": {
           DEFAULT: colors.gray[600],
-          foreground: colors.gray[200]
+          foreground: colors.gray[100]
         }
       },
       single: {
@@ -2636,15 +2636,15 @@ var dark10 = {
         },
         muted: {
           DEFAULT: colors.violet[900],
-          foreground: colors.violet[300]
+          foreground: colors.violet[200]
         },
         surface: {
           DEFAULT: colors.violet[800],
-          foreground: colors.violet[200]
+          foreground: colors.violet[100]
         },
         "surface-1": {
           DEFAULT: colors.violet[700],
-          foreground: colors.violet[100]
+          foreground: colors.violet[50]
         }
       },
       single: {
@@ -2762,15 +2762,15 @@ var dark11 = {
         },
         muted: {
           DEFAULT: colors.sky[900],
-          foreground: colors.sky[400]
+          foreground: colors.sky[200]
         },
         surface: {
           DEFAULT: colors.sky[800],
-          foreground: colors.sky[200]
+          foreground: colors.sky[50]
         },
         "surface-1": {
           DEFAULT: colors.sky[700],
-          foreground: colors.sky[100]
+          foreground: colors.sky[50]
         }
       },
       single: {
@@ -2891,15 +2891,15 @@ var dark12 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -3017,15 +3017,15 @@ var dark13 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -3143,15 +3143,15 @@ var dark14 = {
         },
         muted: {
           DEFAULT: colors.neutral[800],
-          foreground: colors.neutral[400]
+          foreground: colors.neutral[300]
         },
         surface: {
           DEFAULT: colors.neutral[700],
-          foreground: colors.neutral[300]
+          foreground: colors.neutral[200]
         },
         "surface-1": {
           DEFAULT: colors.neutral[600],
-          foreground: colors.neutral[200]
+          foreground: colors.neutral[100]
         }
       },
       single: {
@@ -3241,15 +3241,15 @@ var theme15 = {
             foreground: colors.gray[50]
           },
           // gray-900, gray-50
-          muted: { DEFAULT: colors.gray[800], foreground: colors.gray[400] },
-          // gray-800, gray-400
-          surface: { DEFAULT: colors.gray[700], foreground: colors.gray[300] },
-          // gray-700, gray-300
+          muted: { DEFAULT: colors.gray[800], foreground: colors.gray[300] },
+          // gray-800, gray-300
+          surface: { DEFAULT: colors.gray[700], foreground: colors.gray[200] },
+          // gray-700, gray-200
           "surface-1": {
             DEFAULT: colors.gray[600],
-            foreground: colors.gray[200]
+            foreground: colors.gray[100]
           }
-          // gray-600, gray-200
+          // gray-600, gray-100
         },
         single: {
           foreground: colors.gray[50],
@@ -3366,15 +3366,15 @@ var dark15 = {
         },
         muted: {
           DEFAULT: colors.teal[900],
-          foreground: colors.teal[400]
+          foreground: colors.teal[200]
         },
         surface: {
           DEFAULT: colors.teal[800],
-          foreground: colors.teal[200]
+          foreground: colors.teal[50]
         },
         "surface-1": {
           DEFAULT: colors.teal[700],
-          foreground: colors.teal[100]
+          foreground: colors.teal[50]
         }
       },
       single: {
@@ -3492,15 +3492,15 @@ var dark16 = {
         },
         muted: {
           DEFAULT: colors.neutral[800],
-          foreground: colors.neutral[400]
+          foreground: colors.neutral[300]
         },
         surface: {
           DEFAULT: colors.neutral[700],
-          foreground: colors.neutral[300]
+          foreground: colors.neutral[200]
         },
         "surface-1": {
           DEFAULT: colors.neutral[600],
-          foreground: colors.neutral[200]
+          foreground: colors.neutral[100]
         }
       },
       single: {
@@ -3618,15 +3618,15 @@ var dark17 = {
         },
         muted: {
           DEFAULT: colors.zinc[900],
-          foreground: colors.zinc[500]
+          foreground: colors.zinc[300]
         },
         surface: {
           DEFAULT: colors.zinc[800],
-          foreground: colors.zinc[400]
+          foreground: colors.zinc[200]
         },
         "surface-1": {
           DEFAULT: colors.zinc[700],
-          foreground: colors.zinc[300]
+          foreground: colors.zinc[100]
         }
       },
       single: {
@@ -3699,14 +3699,14 @@ var theme19 = {
             DEFAULT: colors.mauve[900],
             foreground: colors.mauve[50]
           },
-          muted: { DEFAULT: colors.mauve[800], foreground: colors.mauve[400] },
+          muted: { DEFAULT: colors.mauve[800], foreground: colors.mauve[300] },
           surface: {
             DEFAULT: colors.mauve[700],
-            foreground: colors.mauve[300]
+            foreground: colors.mauve[200]
           },
           "surface-1": {
             DEFAULT: colors.mauve[600],
-            foreground: colors.mauve[200]
+            foreground: colors.mauve[100]
           }
         },
         single: {
@@ -3819,15 +3819,15 @@ var dark18 = {
         },
         muted: {
           DEFAULT: colors.mauve[900],
-          foreground: colors.mauve[500]
+          foreground: colors.mauve[300]
         },
         surface: {
           DEFAULT: colors.mauve[800],
-          foreground: colors.mauve[400]
+          foreground: colors.mauve[200]
         },
         "surface-1": {
           DEFAULT: colors.mauve[700],
-          foreground: colors.mauve[300]
+          foreground: colors.mauve[100]
         }
       },
       single: {
@@ -3945,15 +3945,15 @@ var dark19 = {
         },
         muted: {
           DEFAULT: colors.mauve[800],
-          foreground: colors.mauve[400]
+          foreground: colors.mauve[300]
         },
         surface: {
           DEFAULT: colors.mauve[700],
-          foreground: colors.mauve[300]
+          foreground: colors.mauve[200]
         },
         "surface-1": {
           DEFAULT: colors.mauve[600],
-          foreground: colors.mauve[200]
+          foreground: colors.mauve[100]
         }
       },
       single: {
@@ -4094,15 +4094,15 @@ var dark20 = {
         },
         muted: {
           DEFAULT: graphite[800],
-          foreground: graphite[400]
+          foreground: graphite[300]
         },
         surface: {
           DEFAULT: graphite[700],
-          foreground: graphite[300]
+          foreground: graphite[200]
         },
         "surface-1": {
           DEFAULT: graphite[600],
-          foreground: graphite[200]
+          foreground: graphite[50]
         }
       },
       single: {
@@ -4175,14 +4175,14 @@ var theme23 = {
             DEFAULT: colors.mist[900],
             foreground: colors.mist[50]
           },
-          muted: { DEFAULT: colors.mist[800], foreground: colors.mist[400] },
+          muted: { DEFAULT: colors.mist[800], foreground: colors.mist[300] },
           surface: {
             DEFAULT: colors.mist[700],
-            foreground: colors.mist[300]
+            foreground: colors.mist[200]
           },
           "surface-1": {
             DEFAULT: colors.mist[600],
-            foreground: colors.mist[200]
+            foreground: colors.mist[100]
           }
         },
         single: {
@@ -4295,15 +4295,15 @@ var dark21 = {
         },
         muted: {
           DEFAULT: colors.mist[800],
-          foreground: colors.mist[400]
+          foreground: colors.mist[300]
         },
         surface: {
           DEFAULT: colors.mist[700],
-          foreground: colors.mist[300]
+          foreground: colors.mist[200]
         },
         "surface-1": {
           DEFAULT: colors.mist[600],
-          foreground: colors.mist[200]
+          foreground: colors.mist[100]
         }
       },
       single: {
@@ -4421,15 +4421,15 @@ var dark22 = {
         },
         muted: {
           DEFAULT: colors.mist[900],
-          foreground: colors.mist[500]
+          foreground: colors.mist[300]
         },
         surface: {
           DEFAULT: colors.mist[800],
-          foreground: colors.mist[400]
+          foreground: colors.mist[200]
         },
         "surface-1": {
           DEFAULT: colors.mist[700],
-          foreground: colors.mist[300]
+          foreground: colors.mist[100]
         }
       },
       single: {
@@ -4547,15 +4547,15 @@ var dark23 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -4673,15 +4673,15 @@ var dark24 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -4799,15 +4799,15 @@ var dark25 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -4925,15 +4925,15 @@ var dark26 = {
         },
         muted: {
           DEFAULT: colors.indigo[900],
-          foreground: colors.indigo[300]
+          foreground: colors.indigo[200]
         },
         surface: {
           DEFAULT: colors.indigo[800],
-          foreground: colors.indigo[200]
+          foreground: colors.indigo[100]
         },
         "surface-1": {
           DEFAULT: colors.indigo[700],
-          foreground: colors.indigo[100]
+          foreground: colors.indigo[50]
         }
       },
       single: {
@@ -5074,15 +5074,15 @@ var dark27 = {
         },
         muted: {
           DEFAULT: night[800],
-          foreground: night[400]
+          foreground: night[300]
         },
         surface: {
           DEFAULT: night[700],
-          foreground: night[300]
+          foreground: night[200]
         },
         "surface-1": {
           DEFAULT: night[600],
-          foreground: night[200]
+          foreground: night[50]
         }
       },
       single: {
@@ -5200,15 +5200,15 @@ var dark28 = {
         },
         muted: {
           DEFAULT: colors.slate[800],
-          foreground: colors.slate[400]
+          foreground: colors.slate[300]
         },
         surface: {
           DEFAULT: colors.slate[700],
-          foreground: colors.slate[300]
+          foreground: colors.slate[200]
         },
         "surface-1": {
           DEFAULT: colors.slate[600],
-          foreground: colors.slate[200]
+          foreground: colors.slate[100]
         }
       },
       single: {
@@ -5281,14 +5281,14 @@ var theme32 = {
             DEFAULT: colors.olive[900],
             foreground: colors.olive[50]
           },
-          muted: { DEFAULT: colors.olive[800], foreground: colors.olive[400] },
+          muted: { DEFAULT: colors.olive[800], foreground: colors.olive[300] },
           surface: {
             DEFAULT: colors.olive[700],
-            foreground: colors.olive[300]
+            foreground: colors.olive[200]
           },
           "surface-1": {
             DEFAULT: colors.olive[600],
-            foreground: colors.olive[200]
+            foreground: colors.olive[100]
           }
         },
         single: {
@@ -5401,15 +5401,15 @@ var dark29 = {
         },
         muted: {
           DEFAULT: colors.olive[800],
-          foreground: colors.olive[400]
+          foreground: colors.olive[300]
         },
         surface: {
           DEFAULT: colors.olive[700],
-          foreground: colors.olive[300]
+          foreground: colors.olive[200]
         },
         "surface-1": {
           DEFAULT: colors.olive[600],
-          foreground: colors.olive[200]
+          foreground: colors.olive[100]
         }
       },
       single: {
@@ -5527,15 +5527,15 @@ var dark30 = {
         },
         muted: {
           DEFAULT: colors.stone[900],
-          foreground: colors.stone[500]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -5653,15 +5653,15 @@ var dark31 = {
         },
         muted: {
           DEFAULT: colors.teal[900],
-          foreground: colors.teal[400]
+          foreground: colors.teal[200]
         },
         surface: {
           DEFAULT: colors.teal[800],
-          foreground: colors.teal[200]
+          foreground: colors.teal[50]
         },
         "surface-1": {
           DEFAULT: colors.teal[700],
-          foreground: colors.teal[100]
+          foreground: colors.teal[50]
         }
       },
       single: {
@@ -5779,15 +5779,15 @@ var dark32 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -5905,15 +5905,15 @@ var dark33 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -6031,15 +6031,15 @@ var dark34 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -6162,15 +6162,15 @@ var dark35 = {
         },
         muted: {
           DEFAULT: colors.slate[800],
-          foreground: colors.slate[400]
+          foreground: colors.slate[300]
         },
         surface: {
           DEFAULT: colors.slate[700],
-          foreground: colors.slate[300]
+          foreground: colors.slate[200]
         },
         "surface-1": {
           DEFAULT: colors.slate[600],
-          foreground: colors.slate[200]
+          foreground: colors.slate[100]
         }
       },
       single: {
@@ -6288,15 +6288,15 @@ var dark36 = {
         },
         muted: {
           DEFAULT: colors.slate[800],
-          foreground: colors.slate[400]
+          foreground: colors.slate[300]
         },
         surface: {
           DEFAULT: colors.slate[700],
-          foreground: colors.slate[300]
+          foreground: colors.slate[200]
         },
         "surface-1": {
           DEFAULT: colors.slate[600],
-          foreground: colors.slate[200]
+          foreground: colors.slate[100]
         }
       },
       single: {
@@ -6414,15 +6414,15 @@ var dark37 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -6540,15 +6540,15 @@ var dark38 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -6666,15 +6666,15 @@ var dark39 = {
         },
         muted: {
           DEFAULT: colors.slate[800],
-          foreground: colors.slate[400]
+          foreground: colors.slate[300]
         },
         surface: {
           DEFAULT: colors.slate[700],
-          foreground: colors.slate[300]
+          foreground: colors.slate[200]
         },
         "surface-1": {
           DEFAULT: colors.slate[600],
-          foreground: colors.slate[200]
+          foreground: colors.slate[100]
         }
       },
       single: {
@@ -6792,15 +6792,15 @@ var dark40 = {
         },
         muted: {
           DEFAULT: colors.neutral[800],
-          foreground: colors.neutral[400]
+          foreground: colors.neutral[300]
         },
         surface: {
           DEFAULT: colors.neutral[700],
-          foreground: colors.neutral[300]
+          foreground: colors.neutral[200]
         },
         "surface-1": {
           DEFAULT: colors.neutral[600],
-          foreground: colors.neutral[200]
+          foreground: colors.neutral[100]
         }
       },
       single: {
@@ -6918,15 +6918,15 @@ var dark41 = {
         },
         muted: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[600],
-          foreground: colors.stone[200]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -7044,15 +7044,15 @@ var dark42 = {
         },
         muted: {
           DEFAULT: colors.neutral[800],
-          foreground: colors.neutral[400]
+          foreground: colors.neutral[300]
         },
         surface: {
           DEFAULT: colors.neutral[700],
-          foreground: colors.neutral[300]
+          foreground: colors.neutral[200]
         },
         "surface-1": {
           DEFAULT: colors.neutral[600],
-          foreground: colors.neutral[200]
+          foreground: colors.neutral[100]
         }
       },
       single: {
@@ -7170,15 +7170,15 @@ var dark43 = {
         },
         muted: {
           DEFAULT: colors.slate[900],
-          foreground: colors.slate[500]
+          foreground: colors.slate[300]
         },
         surface: {
           DEFAULT: colors.slate[800],
-          foreground: colors.slate[400]
+          foreground: colors.slate[200]
         },
         "surface-1": {
           DEFAULT: colors.slate[700],
-          foreground: colors.slate[300]
+          foreground: colors.slate[100]
         }
       },
       single: {
@@ -7271,18 +7271,18 @@ var theme48 = {
             foreground: colors.stone[50]
           },
           // stone-900, stone-50
-          muted: { DEFAULT: colors.stone[800], foreground: colors.stone[400] },
-          // stone-800, stone-400
+          muted: { DEFAULT: colors.stone[800], foreground: colors.stone[300] },
+          // stone-800, stone-300
           surface: {
             DEFAULT: colors.stone[700],
-            foreground: colors.stone[300]
+            foreground: colors.stone[200]
           },
-          // stone-700, stone-300
+          // stone-700, stone-200
           "surface-1": {
             DEFAULT: colors.stone[600],
-            foreground: colors.stone[200]
+            foreground: colors.stone[100]
           }
-          // stone-600, stone-200
+          // stone-600, stone-100
         },
         single: {
           foreground: colors.stone[50],
@@ -7397,15 +7397,15 @@ var dark44 = {
         },
         muted: {
           DEFAULT: colors.stone[900],
-          foreground: colors.stone[500]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -7523,15 +7523,15 @@ var dark45 = {
         },
         muted: {
           DEFAULT: colors.stone[900],
-          foreground: colors.stone[500]
+          foreground: colors.stone[300]
         },
         surface: {
           DEFAULT: colors.stone[800],
-          foreground: colors.stone[400]
+          foreground: colors.stone[200]
         },
         "surface-1": {
           DEFAULT: colors.stone[700],
-          foreground: colors.stone[300]
+          foreground: colors.stone[100]
         }
       },
       single: {
@@ -7604,14 +7604,14 @@ var theme51 = {
             DEFAULT: colors.taupe[900],
             foreground: colors.taupe[50]
           },
-          muted: { DEFAULT: colors.taupe[800], foreground: colors.taupe[400] },
+          muted: { DEFAULT: colors.taupe[800], foreground: colors.taupe[300] },
           surface: {
             DEFAULT: colors.taupe[700],
-            foreground: colors.taupe[300]
+            foreground: colors.taupe[200]
           },
           "surface-1": {
             DEFAULT: colors.taupe[600],
-            foreground: colors.taupe[200]
+            foreground: colors.taupe[100]
           }
         },
         single: {
@@ -7724,15 +7724,15 @@ var dark46 = {
         },
         muted: {
           DEFAULT: colors.taupe[800],
-          foreground: colors.taupe[400]
+          foreground: colors.taupe[300]
         },
         surface: {
           DEFAULT: colors.taupe[700],
-          foreground: colors.taupe[300]
+          foreground: colors.taupe[200]
         },
         "surface-1": {
           DEFAULT: colors.taupe[600],
-          foreground: colors.taupe[200]
+          foreground: colors.taupe[100]
         }
       },
       single: {
@@ -7850,15 +7850,15 @@ var dark47 = {
         },
         muted: {
           DEFAULT: colors.taupe[800],
-          foreground: colors.taupe[400]
+          foreground: colors.taupe[300]
         },
         surface: {
           DEFAULT: colors.taupe[700],
-          foreground: colors.taupe[300]
+          foreground: colors.taupe[200]
         },
         "surface-1": {
           DEFAULT: colors.taupe[600],
-          foreground: colors.taupe[200]
+          foreground: colors.taupe[100]
         }
       },
       single: {
@@ -7976,15 +7976,15 @@ var dark48 = {
         },
         muted: {
           DEFAULT: colors.neutral[800],
-          foreground: colors.neutral[400]
+          foreground: colors.neutral[300]
         },
         surface: {
           DEFAULT: colors.neutral[700],
-          foreground: colors.neutral[300]
+          foreground: colors.neutral[200]
         },
         "surface-1": {
           DEFAULT: colors.neutral[600],
-          foreground: colors.neutral[200]
+          foreground: colors.neutral[100]
         }
       },
       single: {
@@ -8102,15 +8102,15 @@ var dark49 = {
         },
         muted: {
           DEFAULT: colors.rose[900],
-          foreground: colors.rose[300]
+          foreground: colors.rose[200]
         },
         surface: {
           DEFAULT: colors.rose[800],
-          foreground: colors.rose[200]
+          foreground: colors.rose[100]
         },
         "surface-1": {
           DEFAULT: colors.rose[700],
-          foreground: colors.rose[100]
+          foreground: colors.rose[50]
         }
       },
       single: {
@@ -8228,15 +8228,15 @@ var dark50 = {
         },
         muted: {
           DEFAULT: colors.neutral[800],
-          foreground: colors.neutral[400]
+          foreground: colors.neutral[300]
         },
         surface: {
           DEFAULT: colors.neutral[700],
-          foreground: colors.neutral[300]
+          foreground: colors.neutral[200]
         },
         "surface-1": {
           DEFAULT: colors.neutral[600],
-          foreground: colors.neutral[200]
+          foreground: colors.neutral[100]
         }
       },
       single: {
@@ -8354,15 +8354,15 @@ var dark51 = {
         },
         muted: {
           DEFAULT: colors.zinc[900],
-          foreground: colors.zinc[500]
+          foreground: colors.zinc[300]
         },
         surface: {
           DEFAULT: colors.zinc[800],
-          foreground: colors.zinc[400]
+          foreground: colors.zinc[200]
         },
         "surface-1": {
           DEFAULT: colors.zinc[700],
-          foreground: colors.zinc[300]
+          foreground: colors.zinc[100]
         }
       },
       single: {
@@ -8502,15 +8502,15 @@ var dark52 = {
         },
         muted: {
           DEFAULT: flesh[800],
-          foreground: flesh[400]
+          foreground: flesh[300]
         },
         surface: {
           DEFAULT: flesh[700],
-          foreground: flesh[300]
+          foreground: flesh[200]
         },
         "surface-1": {
           DEFAULT: flesh[600],
-          foreground: flesh[200]
+          foreground: flesh[50]
         }
       },
       single: {
@@ -8600,15 +8600,15 @@ var theme59 = {
             foreground: colors.zinc[50]
           },
           // zinc-900, zinc-50
-          muted: { DEFAULT: colors.zinc[800], foreground: colors.zinc[400] },
-          // zinc-800, zinc-400
-          surface: { DEFAULT: colors.zinc[700], foreground: colors.zinc[300] },
-          // zinc-700, zinc-300
+          muted: { DEFAULT: colors.zinc[800], foreground: colors.zinc[300] },
+          // zinc-800, zinc-300
+          surface: { DEFAULT: colors.zinc[700], foreground: colors.zinc[200] },
+          // zinc-700, zinc-200
           "surface-1": {
             DEFAULT: colors.zinc[600],
-            foreground: colors.zinc[200]
+            foreground: colors.zinc[100]
           }
-          // zinc-600, zinc-200
+          // zinc-600, zinc-100
         },
         single: {
           foreground: colors.zinc[50],

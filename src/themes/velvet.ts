@@ -105,15 +105,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: colors.rose[900],
-					foreground: colors.rose[300],
+					foreground: colors.rose[200],
 				},
 				surface: {
 					DEFAULT: colors.rose[800],
-					foreground: colors.rose[200],
+					foreground: colors.rose[100],
 				},
 				"surface-1": {
 					DEFAULT: colors.rose[700],
-					foreground: colors.rose[100],
+					foreground: colors.rose[50],
 				},
 			},
 			single: {

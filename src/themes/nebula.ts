@@ -104,15 +104,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: colors.indigo[900],
-					foreground: colors.indigo[300],
+					foreground: colors.indigo[200],
 				},
 				surface: {
 					DEFAULT: colors.indigo[800],
-					foreground: colors.indigo[200],
+					foreground: colors.indigo[100],
 				},
 				"surface-1": {
 					DEFAULT: colors.indigo[700],
-					foreground: colors.indigo[100],
+					foreground: colors.indigo[50],
 				},
 			},
 			single: {

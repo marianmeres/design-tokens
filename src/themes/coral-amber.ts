@@ -135,15 +135,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: roast[800],
-					foreground: roast[400],
+					foreground: roast[300],
 				},
 				surface: {
 					DEFAULT: roast[700],
-					foreground: roast[300],
+					foreground: roast[200],
 				},
 				"surface-1": {
 					DEFAULT: roast[600],
-					foreground: roast[200],
+					foreground: roast[50],
 				},
 			},
 			single: {

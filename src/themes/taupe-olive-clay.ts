@@ -101,15 +101,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: colors.taupe[800],
-					foreground: colors.taupe[400],
+					foreground: colors.taupe[300],
 				},
 				surface: {
 					DEFAULT: colors.taupe[700],
-					foreground: colors.taupe[300],
+					foreground: colors.taupe[200],
 				},
 				"surface-1": {
 					DEFAULT: colors.taupe[600],
-					foreground: colors.taupe[200],
+					foreground: colors.taupe[100],
 				},
 			},
 			single: {

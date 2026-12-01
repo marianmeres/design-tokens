@@ -105,15 +105,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: colors.sky[900],
-					foreground: colors.sky[400],
+					foreground: colors.sky[200],
 				},
 				surface: {
 					DEFAULT: colors.sky[800],
-					foreground: colors.sky[200],
+					foreground: colors.sky[50],
 				},
 				"surface-1": {
 					DEFAULT: colors.sky[700],
-					foreground: colors.sky[100],
+					foreground: colors.sky[50],
 				},
 			},
 			single: {

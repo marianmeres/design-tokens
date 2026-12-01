@@ -132,15 +132,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: flesh[800],
-					foreground: flesh[400],
+					foreground: flesh[300],
 				},
 				surface: {
 					DEFAULT: flesh[700],
-					foreground: flesh[300],
+					foreground: flesh[200],
 				},
 				"surface-1": {
 					DEFAULT: flesh[600],
-					foreground: flesh[200],
+					foreground: flesh[50],
 				},
 			},
 			single: {

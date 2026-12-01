@@ -169,15 +169,15 @@
 	--stuic-color-surface:                        #262340;
 	--stuic-color-surface-hover:                  color-mix(in oklab, var(--stuic-color-surface), var(--stuic-color-foreground) 10%);
 	--stuic-color-surface-active:                 color-mix(in oklab, var(--stuic-color-surface), var(--stuic-color-foreground) 20%);
-	--stuic-color-surface-foreground:             #b6b3cd;
-	--stuic-color-surface-foreground-hover:       #b6b3cd;
-	--stuic-color-surface-foreground-active:      #b6b3cd;
+	--stuic-color-surface-foreground:             #d9d7e6;
+	--stuic-color-surface-foreground-hover:       #d9d7e6;
+	--stuic-color-surface-foreground-active:      #d9d7e6;
 	--stuic-color-surface-1:                      #33304f;
 	--stuic-color-surface-1-hover:                color-mix(in oklab, var(--stuic-color-surface-1), var(--stuic-color-foreground) 10%);
 	--stuic-color-surface-1-active:               color-mix(in oklab, var(--stuic-color-surface-1), var(--stuic-color-foreground) 20%);
-	--stuic-color-surface-1-foreground:           #d9d7e6;
-	--stuic-color-surface-1-foreground-hover:     #d9d7e6;
-	--stuic-color-surface-1-foreground-active:    #d9d7e6;
+	--stuic-color-surface-1-foreground:           #f6f5fb;
+	--stuic-color-surface-1-foreground-hover:     #f6f5fb;
+	--stuic-color-surface-1-foreground-active:    #f6f5fb;
 
 	--stuic-color-background:                     #14122a;
 	--stuic-color-background-hover:               #14122a;
@@ -189,9 +189,9 @@
 	--stuic-color-muted:                          #1c1a35;
 	--stuic-color-muted-hover:                    color-mix(in oklab, var(--stuic-color-muted), var(--stuic-color-foreground) 10%);
 	--stuic-color-muted-active:                   color-mix(in oklab, var(--stuic-color-muted), var(--stuic-color-foreground) 20%);
-	--stuic-color-muted-foreground:               #8b87ad;
-	--stuic-color-muted-foreground-hover:         #8b87ad;
-	--stuic-color-muted-foreground-active:        #8b87ad;
+	--stuic-color-muted-foreground:               #b6b3cd;
+	--stuic-color-muted-foreground-hover:         #b6b3cd;
+	--stuic-color-muted-foreground-active:        #b6b3cd;
 
 	--stuic-color-foreground:                     #f6f5fb;
 	--stuic-color-foreground-hover:               #f6f5fb;

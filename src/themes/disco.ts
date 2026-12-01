@@ -105,15 +105,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: colors.violet[900],
-					foreground: colors.violet[300],
+					foreground: colors.violet[200],
 				},
 				surface: {
 					DEFAULT: colors.violet[800],
-					foreground: colors.violet[200],
+					foreground: colors.violet[100],
 				},
 				"surface-1": {
 					DEFAULT: colors.violet[700],
-					foreground: colors.violet[100],
+					foreground: colors.violet[50],
 				},
 			},
 			single: {

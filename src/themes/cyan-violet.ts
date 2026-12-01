@@ -108,15 +108,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: colors.gray[800],
-					foreground: colors.gray[400],
+					foreground: colors.gray[300],
 				},
 				surface: {
 					DEFAULT: colors.gray[700],
-					foreground: colors.gray[300],
+					foreground: colors.gray[200],
 				},
 				"surface-1": {
 					DEFAULT: colors.gray[600],
-					foreground: colors.gray[200],
+					foreground: colors.gray[100],
 				},
 			},
 			single: {

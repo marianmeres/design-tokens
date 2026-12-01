@@ -101,15 +101,15 @@ const dark = {
 				},
 				muted: {
 					DEFAULT: colors.stone[800],
-					foreground: colors.stone[400],
+					foreground: colors.stone[300],
 				},
 				surface: {
 					DEFAULT: colors.stone[700],
-					foreground: colors.stone[300],
+					foreground: colors.stone[200],
 				},
 				"surface-1": {
 					DEFAULT: colors.stone[600],
-					foreground: colors.stone[200],
+					foreground: colors.stone[100],
 				},
 			},
 			single: {
