@@ -1368,7 +1368,7 @@
 						<button
 							type="button"
 							data-on="click:setLayout"
-							data-arg="app"
+							data-arg="appscreen"
 							aria-pressed="false"
 						>
 							App screen
@@ -2053,12 +2053,45 @@
 				return schema;
 			}
 
-			const themeName = observable(themeNames[0]);
-			const schema = observable(buildSchema(themeNames[0]));
-			const layout = observable("swatches"); // "swatches" | "app"
+			// ── URL hash: `#theme=cyan-violet&view=swatches&flip=1` ────
+			// The picked theme, the view and the flip live in the hash, so a URL
+			// opens the same setup and Back steps through what was looked at.
+			// Color edits are not in it: loading a theme (from the hash too)
+			// discards them.
+
+			const kebab = (name) => name.replace(/([A-Z])/g, "-$1").toLowerCase();
+			const themeBySlug = new Map(themeNames.map((n) => [kebab(n), n]));
+			const BASE_TITLE = document.title;
+
+			const VIEWS = ["swatches", "appscreen"];
+
+			function hashFor({ name, view, flip }) {
+				return `#theme=${kebab(name)}&view=${view}${flip ? "&flip=1" : ""}`;
+			}
+
+			/** Theme, view and flip from a hash. An unknown or missing theme reads
+			 *  as `fallback`, a missing view as swatches; a bare `flip` is on. */
+			function parseHash(hash, fallback) {
+				const p = new URLSearchParams(hash.replace(/^#/, ""));
+				const slug = p.get("theme") ?? "";
+				const view = p.get("view");
+				const f = p.get("flip");
+				return {
+					name:
+						themeBySlug.get(slug) ??
+						(themeNames.includes(slug) ? slug : fallback),
+					view: VIEWS.includes(view) ? view : VIEWS[0],
+					flip: f !== null && f !== "0" && f !== "false",
+				};
+			}
+
+			const initial = parseHash(location.hash, themeNames[0]);
+			const themeName = observable(initial.name);
+			const schema = observable(buildSchema(initial.name, initial.flip));
+			const layout = observable(initial.view); // one of VIEWS
 			const controlsOpen = observable(false);
 			// Sticky across theme changes, so one can browse every theme flipped.
-			const flipped = observable(false);
+			const flipped = observable(initial.flip);
 
 			function loadTheme(name) {
 				themeName.set(name);
@@ -2090,6 +2123,39 @@
 						: normalizeSchema(flipThemeSchema(schema.get())),
 				);
 			}
+
+			/** Follow the hash (Back / Forward, an edited or pasted URL). Only
+			 *  what differs is applied: a flip alone goes through toggleFlip, so
+			 *  it keeps edits the way the button does, and a view change alone
+			 *  leaves the schema be. */
+			function applyHash() {
+				const next = parseHash(location.hash, themeName.get());
+				if (next.name !== themeName.get()) {
+					flipped.set(next.flip);
+					loadTheme(next.name);
+				} else if (next.flip !== flipped.get()) {
+					toggleFlip();
+				}
+				layout.set(next.view);
+				// Rewrite a hand-typed or unknown hash to what is shown, in place.
+				history.replaceState(null, "", hashFor(next));
+			}
+
+			// The URL names what is shown from the first paint on...
+			history.replaceState(null, "", hashFor(initial));
+			// ...and each change after is a new history entry. (Effects run on a
+			// microtask, after applyHash has set the hash it follows, so a hash
+			// change never pushes an entry of its own.) The title names the theme,
+			// so Back's long-press menu lists them.
+			reactTo([themeName, flipped, layout], () => {
+				const name = themeName.get();
+				const flip = flipped.get();
+				const hash = hashFor({ name, view: layout.get(), flip });
+				if (location.hash !== hash) history.pushState(null, "", hash);
+				document.title = `${kebab(name)}${flip ? " (flipped)" : ""} · ${BASE_TITLE}`;
+			});
+			addEventListener("popstate", applyHash);
+			addEventListener("hashchange", applyHash);
 
 			// ── schema read/write helpers ───────────────────────────────
 
@@ -2440,11 +2506,7 @@
 
 				// Populate the theme picker (camelCase → kebab-case display).
 				for (const name of themeNames) {
-					addOption(
-						r.themeSelect,
-						name,
-						name.replace(/([A-Z])/g, "-$1").toLowerCase(),
-					);
+					addOption(r.themeSelect, name, kebab(name));
 				}
 
 				// Build both control columns.
@@ -2535,14 +2597,14 @@
 				track(
 					reactTo([layout], () => {
 						const tplId =
-							layout.get() === "app"
+							layout.get() === "appscreen"
 								? "tpl-preview-app"
 								: "tpl-preview-swatches";
 						r.lightInner.replaceChildren(fromTemplate(tplId));
 						r.darkInner.replaceChildren(fromTemplate(tplId));
 						r.preview.classList.toggle(
 							"layout-app",
-							layout.get() === "app",
+							layout.get() === "appscreen",
 						);
 						el.querySelectorAll(
 							"[data-on='click:setLayout']",

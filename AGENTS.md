@@ -53,7 +53,7 @@ Entry points:
   build-themes-mod.ts — auto-generates src/themes/mod.ts + inline registry helpers
 /theme-preview-builder — HTML preview tool (GitHub Pages via the root index.html)
   src/mod.ts          — bundled with @marianmeres/vanilla to dist/bundle.js (committed; `pnpm run release` rebuilds it)
-  index.html          — the page; its **Flip** toggle previews any theme flipped and stays on while browsing; exporting an unedited flip yields the derived file
+  index.html          — the page; its **Flip** toggle previews any theme flipped and stays on while browsing; exporting an unedited flip yields the derived file. Theme, view and flip live in the URL hash (`#theme=cyan-violet&view=swatches&flip=1`, view `swatches` | `appscreen`): each change pushes a history entry, a pasted URL opens that setup; colour edits are not in it
 package.json          — manifest of record: version, npm exports (incl. ./css/*), dev deps, scripts
 jsr.json              — JSR manifest: exports, publish.include (no version)
 tsconfig.json         — type gate (src + tests + scripts + theme-preview-builder/src, noEmit)
