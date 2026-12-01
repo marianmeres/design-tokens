@@ -200,6 +200,31 @@ part of your build (e.g. a `prebuild` hook) rather than committing its output â€
 way upstream theme improvements flow in with every dependency update. If you prefer
 committing it, add a CI check that regenerating leaves the file unchanged.
 
+## Flipping a theme
+
+To swap a theme's two brand colours ("indigo-amber, but amber is the primary"), pass it
+through `flipThemeSchema`:
+
+```ts
+import { flipThemeSchema, generateThemeCss } from "@marianmeres/design-tokens";
+import { indigoAmber } from "@marianmeres/design-tokens/themes";
+
+// amber primary, indigo accent
+const css = generateThemeCss(flipThemeSchema(indigoAmber), "app-");
+```
+
+`primary` and `accent` exchange their whole entries in every mode, each colour keeping its
+own `foreground`, and `ring` becomes the new primary at the alpha it already had. Nothing
+else changes: the stylesheet carries the same colours under exchanged names.
+
+A flip moves colours, it does not judge them. An accent is often brighter than a primary
+(white text on a 500 shade), which is fine for an accent and weak on the main button, so
+look at the result before you ship it. The
+[theme preview builder](theme-preview-builder/) has a **Flip** toggle for that. To adjust
+a flip, merge over it: `mergeThemeSchema(flipThemeSchema(theme), overrides)`.
+
+The bundled `violetCyan` is made this way, as the flip of `cyanViolet`.
+
 ## Checking a theme
 
 A schema can be valid and still paint wrong. If `surface-1` has the same colour as

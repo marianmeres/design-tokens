@@ -99,8 +99,30 @@
 
 			/* Keyboard focus indicators for the builder chrome (the app-screen
 			   mockup carries its own token-driven focus rings). */
+			/* Flip toggle: shows the picked theme with primary and accent swapped. */
+			button.flip-toggle {
+				font: inherit;
+				font-size: 0.875rem;
+				font-weight: 600;
+				padding: 0.4rem 0.75rem;
+				border: 1px solid #d1d5db;
+				border-radius: 6px;
+				background: white;
+				color: #555;
+				cursor: pointer;
+			}
+			button.flip-toggle:hover {
+				background: #f3f4f6;
+			}
+			button.flip-toggle[aria-pressed="true"] {
+				background: #2563eb;
+				border-color: #2563eb;
+				color: white;
+			}
+
 			button.export-btn:focus-visible,
 			button.nav-btn:focus-visible,
+			button.flip-toggle:focus-visible,
 			.layout-switch button:focus-visible,
 			.controls-toggle:focus-visible,
 			.theme-nav select:focus-visible {
@@ -1277,6 +1299,16 @@
 						>
 							&rarr;
 						</button>
+						<button
+							class="flip-toggle"
+							type="button"
+							data-ref="flipToggle"
+							data-on="click:toggleFlip"
+							aria-pressed="false"
+							title="Swap primary and accent, as flipThemeSchema() does. Stays on while you browse themes."
+						>
+							&#8644; Flip
+						</button>
 					</div>
 					<div
 						class="layout-switch"
@@ -1791,6 +1823,8 @@
 				colors,
 				createView,
 				delegate,
+				flippedThemeToTypeScript,
+				flipThemeSchema,
 				fromTemplate,
 				generateCssTokens,
 				hexForSelection,
@@ -1894,9 +1928,13 @@
 
 			const themeNames = Object.keys(themes.bundledThemes).sort();
 
-			/** Build a normalized, editable clone of a bundled theme. */
-			function buildSchema(name) {
-				const raw = structuredClone(themes.bundledThemes[name]);
+			/** Build a normalized, editable clone of a bundled theme, flipped
+			 *  (primary and accent swapped) when asked. */
+			function buildSchema(name, flip = false) {
+				const source = themes.bundledThemes[name];
+				const raw = flip
+					? flipThemeSchema(source)
+					: structuredClone(source);
 				if (!raw.dark) raw.dark = structuredClone(raw.light);
 				return normalizeSchema(raw);
 			}
@@ -1929,10 +1967,38 @@
 			const schema = observable(buildSchema(themeNames[0]));
 			const layout = observable("swatches"); // "swatches" | "app"
 			const controlsOpen = observable(false);
+			// Sticky across theme changes, so one can browse every theme flipped.
+			const flipped = observable(false);
 
 			function loadTheme(name) {
 				themeName.set(name);
-				schema.set(buildSchema(name));
+				schema.set(buildSchema(name, flipped.get()));
+			}
+
+			/** True while the working schema is exactly what the theme picker and
+			 *  the flip toggle built, i.e. no color control has changed it. */
+			function isPristine() {
+				return (
+					JSON.stringify(schema.get()) ===
+					JSON.stringify(buildSchema(themeName.get(), flipped.get()))
+				);
+			}
+
+			/**
+			 * Turn the flip on or off. An unedited theme is rebuilt from the
+			 * bundled one, so turning the flip off restores it exactly (a flip
+			 * sets `ring` from the primary, so a second flip would not bring
+			 * back a ring authored in another shade). An edited one is flipped
+			 * as it stands, which keeps the edits.
+			 */
+			function toggleFlip() {
+				const pristine = isPristine();
+				flipped.update((v) => !v);
+				schema.set(
+					pristine
+						? buildSchema(themeName.get(), flipped.get())
+						: normalizeSchema(flipThemeSchema(schema.get())),
+				);
 			}
 
 			// ── schema read/write helpers ───────────────────────────────
@@ -2309,12 +2375,22 @@
 						prev: () => cycle(-1),
 						next: () => cycle(1),
 						pickTheme: (_e, t) => loadTheme(t.value),
+						toggleFlip,
 						setLayout: (_e, t) => layout.set(t.dataset.arg),
 						toggleControls: () => controlsOpen.update((v) => !v),
 						export: async () => {
 							let ts;
 							try {
-								ts = themeToTypeScript(schema.get(), hexToName);
+								// An unedited flip exports as the derived file a
+								// bundled flip is written as, not as a copy of
+								// the source theme's values.
+								ts =
+									flipped.get() && isPristine()
+										? flippedThemeToTypeScript(themeName.get())
+										: themeToTypeScript(
+												schema.get(),
+												hexToName,
+											);
 							} catch {
 								showToast("Export failed");
 								return;
@@ -2385,6 +2461,13 @@
 					}),
 				);
 
+				// Reflect the flip toggle.
+				track(
+					flipped.subscribe((on) => {
+						r.flipToggle.setAttribute("aria-pressed", String(on));
+					}),
+				);
+
 				// Collapsible controls.
 				track(
 					controlsOpen.subscribe((open) => {
@@ -2404,7 +2487,9 @@
 				schema,
 				themeName,
 				layout,
+				flipped,
 				loadTheme,
+				toggleFlip,
 			});
 		</script>
 	</body>

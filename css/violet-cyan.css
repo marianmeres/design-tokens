@@ -1,0 +1,284 @@
+/* prettier-ignore */
+:root {
+	--stuic-color-primary:                        #5b21b6;
+	--stuic-color-primary-hover:                  color-mix(in oklab, var(--stuic-color-primary), black 10%);
+	--stuic-color-primary-active:                 color-mix(in oklab, var(--stuic-color-primary), black 20%);
+	--stuic-color-primary-foreground:             #ffffff;
+	--stuic-color-primary-foreground-hover:       #ffffff;
+	--stuic-color-primary-foreground-active:      #ffffff;
+
+	--stuic-color-accent:                         #0891b2;
+	--stuic-color-accent-hover:                   color-mix(in oklab, var(--stuic-color-accent), black 10%);
+	--stuic-color-accent-active:                  color-mix(in oklab, var(--stuic-color-accent), black 20%);
+	--stuic-color-accent-foreground:              #ffffff;
+	--stuic-color-accent-foreground-hover:        #ffffff;
+	--stuic-color-accent-foreground-active:       #ffffff;
+
+	--stuic-color-destructive:                    #e11d48;
+	--stuic-color-destructive-hover:              color-mix(in oklab, var(--stuic-color-destructive), black 10%);
+	--stuic-color-destructive-active:             color-mix(in oklab, var(--stuic-color-destructive), black 20%);
+	--stuic-color-destructive-foreground:         #ffffff;
+	--stuic-color-destructive-foreground-hover:   #ffffff;
+	--stuic-color-destructive-foreground-active:  #ffffff;
+
+	--stuic-color-warning:                        #f59e0b;
+	--stuic-color-warning-hover:                  color-mix(in oklab, var(--stuic-color-warning), black 10%);
+	--stuic-color-warning-active:                 color-mix(in oklab, var(--stuic-color-warning), black 20%);
+	--stuic-color-warning-foreground:             #ffffff;
+	--stuic-color-warning-foreground-hover:       #ffffff;
+	--stuic-color-warning-foreground-active:      #ffffff;
+
+	--stuic-color-success:                        #059669;
+	--stuic-color-success-hover:                  color-mix(in oklab, var(--stuic-color-success), black 10%);
+	--stuic-color-success-active:                 color-mix(in oklab, var(--stuic-color-success), black 20%);
+	--stuic-color-success-foreground:             #ffffff;
+	--stuic-color-success-foreground-hover:       #ffffff;
+	--stuic-color-success-foreground-active:      #ffffff;
+
+	--stuic-color-surface-primary:                color-mix(in srgb, var(--stuic-color-primary) 15%, var(--stuic-color-background));
+	--stuic-color-surface-primary-foreground:     color-mix(in srgb, var(--stuic-color-primary), black 50%);
+	--stuic-color-surface-primary-border:         color-mix(in srgb, var(--stuic-color-primary) 30%, var(--stuic-color-background));
+	--stuic-color-surface-accent:                 color-mix(in srgb, var(--stuic-color-accent) 15%, var(--stuic-color-background));
+	--stuic-color-surface-accent-foreground:      color-mix(in srgb, var(--stuic-color-accent), black 50%);
+	--stuic-color-surface-accent-border:          color-mix(in srgb, var(--stuic-color-accent) 30%, var(--stuic-color-background));
+	--stuic-color-surface-destructive:            color-mix(in srgb, var(--stuic-color-destructive) 15%, var(--stuic-color-background));
+	--stuic-color-surface-destructive-foreground: color-mix(in srgb, var(--stuic-color-destructive), black 50%);
+	--stuic-color-surface-destructive-border:     color-mix(in srgb, var(--stuic-color-destructive) 30%, var(--stuic-color-background));
+	--stuic-color-surface-warning:                color-mix(in srgb, var(--stuic-color-warning) 15%, var(--stuic-color-background));
+	--stuic-color-surface-warning-foreground:     color-mix(in srgb, var(--stuic-color-warning), black 50%);
+	--stuic-color-surface-warning-border:         color-mix(in srgb, var(--stuic-color-warning) 30%, var(--stuic-color-background));
+	--stuic-color-surface-success:                color-mix(in srgb, var(--stuic-color-success) 15%, var(--stuic-color-background));
+	--stuic-color-surface-success-foreground:     color-mix(in srgb, var(--stuic-color-success), black 50%);
+	--stuic-color-surface-success-border:         color-mix(in srgb, var(--stuic-color-success) 30%, var(--stuic-color-background));
+	--stuic-color-surface:                        #e5e7eb;
+	--stuic-color-surface-hover:                  color-mix(in oklab, var(--stuic-color-surface), var(--stuic-color-foreground) 10%);
+	--stuic-color-surface-active:                 color-mix(in oklab, var(--stuic-color-surface), var(--stuic-color-foreground) 20%);
+	--stuic-color-surface-foreground:             #111827;
+	--stuic-color-surface-foreground-hover:       #111827;
+	--stuic-color-surface-foreground-active:      #111827;
+	--stuic-color-surface-1:                      #d1d5db;
+	--stuic-color-surface-1-hover:                color-mix(in oklab, var(--stuic-color-surface-1), var(--stuic-color-foreground) 10%);
+	--stuic-color-surface-1-active:               color-mix(in oklab, var(--stuic-color-surface-1), var(--stuic-color-foreground) 20%);
+	--stuic-color-surface-1-foreground:           #111827;
+	--stuic-color-surface-1-foreground-hover:     #111827;
+	--stuic-color-surface-1-foreground-active:    #111827;
+
+	--stuic-color-background:                     #ffffff;
+	--stuic-color-background-hover:               #ffffff;
+	--stuic-color-background-active:              #ffffff;
+	--stuic-color-background-foreground:          #111827;
+	--stuic-color-background-foreground-hover:    #111827;
+	--stuic-color-background-foreground-active:   #111827;
+
+	--stuic-color-muted:                          #f3f4f6;
+	--stuic-color-muted-hover:                    color-mix(in oklab, var(--stuic-color-muted), var(--stuic-color-foreground) 10%);
+	--stuic-color-muted-active:                   color-mix(in oklab, var(--stuic-color-muted), var(--stuic-color-foreground) 20%);
+	--stuic-color-muted-foreground:               #6b7280;
+	--stuic-color-muted-foreground-hover:         #6b7280;
+	--stuic-color-muted-foreground-active:        #6b7280;
+
+	--stuic-color-foreground:                     #111827;
+	--stuic-color-foreground-hover:               #111827;
+	--stuic-color-foreground-active:              #111827;
+
+	--stuic-color-border:                         rgba(17, 24, 39, 0.15);
+	--stuic-color-border-hover:                   color-mix(in oklab, var(--stuic-color-border), var(--stuic-color-foreground) 10%);
+	--stuic-color-border-active:                  color-mix(in oklab, var(--stuic-color-border), var(--stuic-color-foreground) 20%);
+
+	--stuic-color-input:                          #ffffff;
+	--stuic-color-input-hover:                    #f9fafb;
+	--stuic-color-input-active:                   color-mix(in oklab, var(--stuic-color-input), var(--stuic-color-foreground) 20%);
+
+	--stuic-color-ring:                           rgba(91, 33, 182, 0.2);
+	--stuic-color-ring-hover:                     rgba(91, 33, 182, 0.2);
+	--stuic-color-ring-active:                    rgba(91, 33, 182, 0.2);
+}
+
+/* prettier-ignore */
+:root.dark {
+	--stuic-color-primary:                        #c4b5fd;
+	--stuic-color-primary-hover:                  color-mix(in oklab, var(--stuic-color-primary), white 10%);
+	--stuic-color-primary-active:                 color-mix(in oklab, var(--stuic-color-primary), white 20%);
+	--stuic-color-primary-foreground:             #2e1065;
+	--stuic-color-primary-foreground-hover:       #2e1065;
+	--stuic-color-primary-foreground-active:      #2e1065;
+
+	--stuic-color-accent:                         #0891b2;
+	--stuic-color-accent-hover:                   color-mix(in oklab, var(--stuic-color-accent), white 10%);
+	--stuic-color-accent-active:                  color-mix(in oklab, var(--stuic-color-accent), white 20%);
+	--stuic-color-accent-foreground:              #ffffff;
+	--stuic-color-accent-foreground-hover:        #ffffff;
+	--stuic-color-accent-foreground-active:       #ffffff;
+
+	--stuic-color-destructive:                    #f43f5e;
+	--stuic-color-destructive-hover:              color-mix(in oklab, var(--stuic-color-destructive), white 10%);
+	--stuic-color-destructive-active:             color-mix(in oklab, var(--stuic-color-destructive), white 20%);
+	--stuic-color-destructive-foreground:         #ffffff;
+	--stuic-color-destructive-foreground-hover:   #ffffff;
+	--stuic-color-destructive-foreground-active:  #ffffff;
+
+	--stuic-color-warning:                        #fbbf24;
+	--stuic-color-warning-hover:                  color-mix(in oklab, var(--stuic-color-warning), white 10%);
+	--stuic-color-warning-active:                 color-mix(in oklab, var(--stuic-color-warning), white 20%);
+	--stuic-color-warning-foreground:             #000000;
+	--stuic-color-warning-foreground-hover:       #000000;
+	--stuic-color-warning-foreground-active:      #000000;
+
+	--stuic-color-success:                        #10b981;
+	--stuic-color-success-hover:                  color-mix(in oklab, var(--stuic-color-success), white 10%);
+	--stuic-color-success-active:                 color-mix(in oklab, var(--stuic-color-success), white 20%);
+	--stuic-color-success-foreground:             #000000;
+	--stuic-color-success-foreground-hover:       #000000;
+	--stuic-color-success-foreground-active:      #000000;
+
+	--stuic-color-surface-primary:                color-mix(in srgb, var(--stuic-color-primary) 15%, var(--stuic-color-background));
+	--stuic-color-surface-primary-foreground:     color-mix(in srgb, var(--stuic-color-primary), white 50%);
+	--stuic-color-surface-primary-border:         color-mix(in srgb, var(--stuic-color-primary) 30%, var(--stuic-color-background));
+	--stuic-color-surface-accent:                 color-mix(in srgb, var(--stuic-color-accent) 15%, var(--stuic-color-background));
+	--stuic-color-surface-accent-foreground:      color-mix(in srgb, var(--stuic-color-accent), white 50%);
+	--stuic-color-surface-accent-border:          color-mix(in srgb, var(--stuic-color-accent) 30%, var(--stuic-color-background));
+	--stuic-color-surface-destructive:            color-mix(in srgb, var(--stuic-color-destructive) 15%, var(--stuic-color-background));
+	--stuic-color-surface-destructive-foreground: color-mix(in srgb, var(--stuic-color-destructive), white 50%);
+	--stuic-color-surface-destructive-border:     color-mix(in srgb, var(--stuic-color-destructive) 30%, var(--stuic-color-background));
+	--stuic-color-surface-warning:                color-mix(in srgb, var(--stuic-color-warning) 15%, var(--stuic-color-background));
+	--stuic-color-surface-warning-foreground:     color-mix(in srgb, var(--stuic-color-warning), white 50%);
+	--stuic-color-surface-warning-border:         color-mix(in srgb, var(--stuic-color-warning) 30%, var(--stuic-color-background));
+	--stuic-color-surface-success:                color-mix(in srgb, var(--stuic-color-success) 15%, var(--stuic-color-background));
+	--stuic-color-surface-success-foreground:     color-mix(in srgb, var(--stuic-color-success), white 50%);
+	--stuic-color-surface-success-border:         color-mix(in srgb, var(--stuic-color-success) 30%, var(--stuic-color-background));
+	--stuic-color-surface:                        #374151;
+	--stuic-color-surface-hover:                  color-mix(in oklab, var(--stuic-color-surface), var(--stuic-color-foreground) 10%);
+	--stuic-color-surface-active:                 color-mix(in oklab, var(--stuic-color-surface), var(--stuic-color-foreground) 20%);
+	--stuic-color-surface-foreground:             #d1d5db;
+	--stuic-color-surface-foreground-hover:       #d1d5db;
+	--stuic-color-surface-foreground-active:      #d1d5db;
+	--stuic-color-surface-1:                      #4b5563;
+	--stuic-color-surface-1-hover:                color-mix(in oklab, var(--stuic-color-surface-1), var(--stuic-color-foreground) 10%);
+	--stuic-color-surface-1-active:               color-mix(in oklab, var(--stuic-color-surface-1), var(--stuic-color-foreground) 20%);
+	--stuic-color-surface-1-foreground:           #e5e7eb;
+	--stuic-color-surface-1-foreground-hover:     #e5e7eb;
+	--stuic-color-surface-1-foreground-active:    #e5e7eb;
+
+	--stuic-color-background:                     #111827;
+	--stuic-color-background-hover:               #111827;
+	--stuic-color-background-active:              #111827;
+	--stuic-color-background-foreground:          #f9fafb;
+	--stuic-color-background-foreground-hover:    #f9fafb;
+	--stuic-color-background-foreground-active:   #f9fafb;
+
+	--stuic-color-muted:                          #1f2937;
+	--stuic-color-muted-hover:                    color-mix(in oklab, var(--stuic-color-muted), var(--stuic-color-foreground) 10%);
+	--stuic-color-muted-active:                   color-mix(in oklab, var(--stuic-color-muted), var(--stuic-color-foreground) 20%);
+	--stuic-color-muted-foreground:               #9ca3af;
+	--stuic-color-muted-foreground-hover:         #9ca3af;
+	--stuic-color-muted-foreground-active:        #9ca3af;
+
+	--stuic-color-foreground:                     #f9fafb;
+	--stuic-color-foreground-hover:               #f9fafb;
+	--stuic-color-foreground-active:              #f9fafb;
+
+	--stuic-color-border:                         rgba(249, 250, 251, 0.15);
+	--stuic-color-border-hover:                   color-mix(in oklab, var(--stuic-color-border), var(--stuic-color-foreground) 10%);
+	--stuic-color-border-active:                  color-mix(in oklab, var(--stuic-color-border), var(--stuic-color-foreground) 20%);
+
+	--stuic-color-input:                          #111827;
+	--stuic-color-input-hover:                    #1f2937;
+	--stuic-color-input-active:                   color-mix(in oklab, var(--stuic-color-input), var(--stuic-color-foreground) 20%);
+
+	--stuic-color-ring:                           rgba(196, 181, 253, 0.25);
+	--stuic-color-ring-hover:                     rgba(196, 181, 253, 0.25);
+	--stuic-color-ring-active:                    rgba(196, 181, 253, 0.25);
+}
+
+/* prettier-ignore */
+@supports not (color: color-mix(in oklab, red, blue)) {
+	:root {
+		--stuic-color-primary-hover:                  #4e1b9e;
+		--stuic-color-primary-active:                 #411686;
+
+		--stuic-color-accent-hover:                   #067d9a;
+		--stuic-color-accent-active:                  #046a83;
+
+		--stuic-color-destructive-hover:              #c4183d;
+		--stuic-color-destructive-active:             #a71333;
+
+		--stuic-color-warning-hover:                  #d58908;
+		--stuic-color-warning-active:                 #b67406;
+
+		--stuic-color-success-hover:                  #04825a;
+		--stuic-color-success-active:                 #036e4c;
+
+		--stuic-color-surface-primary:                #e6def4;
+		--stuic-color-surface-primary-foreground:     #2e115b;
+		--stuic-color-surface-primary-border:         #cebce9;
+		--stuic-color-surface-accent:                 #daeff3;
+		--stuic-color-surface-accent-foreground:      #044959;
+		--stuic-color-surface-accent-border:          #b5dee8;
+		--stuic-color-surface-destructive:            #fbdde4;
+		--stuic-color-surface-destructive-foreground: #710f24;
+		--stuic-color-surface-destructive-border:     #f6bbc8;
+		--stuic-color-surface-warning:                #fef0da;
+		--stuic-color-surface-warning-foreground:     #7b4f06;
+		--stuic-color-surface-warning-border:         #fce2b6;
+		--stuic-color-surface-success:                #daefe9;
+		--stuic-color-surface-success-foreground:     #034b35;
+		--stuic-color-surface-success-border:         #b4e0d2;
+		--stuic-color-surface-hover:                  #cdd0d5;
+		--stuic-color-surface-active:                 #b5b9c0;
+		--stuic-color-surface-1-hover:                #bbc0c7;
+		--stuic-color-surface-1-active:               #a6abb4;
+
+		--stuic-color-muted-hover:                    #d9dbdf;
+		--stuic-color-muted-active:                   #c0c3c8;
+
+		--stuic-color-border-hover:                   rgba(17, 24, 39, 0.235);
+		--stuic-color-border-active:                  rgba(17, 24, 39, 0.32);
+
+		--stuic-color-input-active:                   #c9cbcf;
+	}
+
+	:root.dark {
+		--stuic-color-primary-hover:                  #cabcfe;
+		--stuic-color-primary-active:                 #cfc4fe;
+
+		--stuic-color-accent-hover:                   #399cba;
+		--stuic-color-accent-active:                  #55a7c2;
+
+		--stuic-color-destructive-hover:              #f8596d;
+		--stuic-color-destructive-active:             #fc6f7d;
+
+		--stuic-color-warning-hover:                  #fcc64c;
+		--stuic-color-warning-active:                 #fccd66;
+
+		--stuic-color-success-hover:                  #43c08d;
+		--stuic-color-success-active:                 #5fc899;
+
+		--stuic-color-surface-primary:                #2c3047;
+		--stuic-color-surface-primary-foreground:     #e2dafe;
+		--stuic-color-surface-primary-border:         #474767;
+		--stuic-color-surface-accent:                 #102a3c;
+		--stuic-color-surface-accent-foreground:      #84c8d9;
+		--stuic-color-surface-accent-border:          #0e3c51;
+		--stuic-color-surface-destructive:            #331e2f;
+		--stuic-color-surface-destructive-foreground: #fa9faf;
+		--stuic-color-surface-destructive-border:     #552438;
+		--stuic-color-surface-warning:                #343127;
+		--stuic-color-surface-warning-foreground:     #fddf92;
+		--stuic-color-surface-warning-border:         #574a26;
+		--stuic-color-surface-success:                #113035;
+		--stuic-color-surface-success-foreground:     #88dcc0;
+		--stuic-color-surface-success-border:         #114842;
+		--stuic-color-surface-hover:                  #485161;
+		--stuic-color-surface-active:                 #5a6270;
+		--stuic-color-surface-1-hover:                #5b6471;
+		--stuic-color-surface-1-active:               #6b737f;
+
+		--stuic-color-muted-hover:                    #313b48;
+		--stuic-color-muted-active:                   #454e5a;
+
+		--stuic-color-border-hover:                   rgba(249, 250, 251, 0.235);
+		--stuic-color-border-active:                  rgba(249, 250, 251, 0.32);
+
+		--stuic-color-input-active:                   #383e4c;
+	}
+}

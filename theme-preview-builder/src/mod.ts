@@ -3,6 +3,7 @@
 export * from "@marianmeres/vanilla";
 
 export { colors } from "../../src/colors.ts";
+export { flipThemeSchema } from "../../src/flip.ts";
 export { generateCssTokens, toCssString } from "../../src/generate.ts";
 export * as themes from "../../src/themes/mod.ts";
 export type {
@@ -113,6 +114,24 @@ function singleColorToTs(val: SingleColor, hexToName: Map<string, string>): stri
 		parts.push(`active: ${colorRef(val.active, hexToName)}`);
 	}
 	return `{\n\t\t\t\t\t${parts.join(",\n\t\t\t\t\t")},\n\t\t\t\t}`;
+}
+
+/**
+ * TypeScript theme source for the unedited flip of a bundled theme: the derived file a
+ * bundled flip is written as (`flipThemeSchema(<source>)`), not a copy of its values.
+ *
+ * @param sourceName - The bundled theme's camelCase name, e.g. `"cyanViolet"`
+ */
+export function flippedThemeToTypeScript(sourceName: string): string {
+	const file = sourceName.replace(/([A-Z])/g, "-$1").toLowerCase();
+	return `import { flipThemeSchema } from "../flip.ts";
+import type { ThemeSchema } from "../types.ts";
+import ${sourceName} from "./${file}.ts";
+
+const theme: ThemeSchema = flipThemeSchema(${sourceName});
+
+export default theme;
+`;
 }
 
 /** Generate TypeScript theme source code from a ThemeSchema */

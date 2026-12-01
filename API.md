@@ -125,6 +125,50 @@ const css = generateThemeCss(theme, "app-");
 
 ---
 
+### `flipThemeSchema(theme)`
+
+Swap a theme's two brand roles, returning a new complete `ThemeSchema`: what was `accent` becomes `primary` and the other way round, in every mode. The supported way to express "bundled theme X, flipped". The theme passed in is never mutated.
+
+Two things change per mode and nothing else:
+
+- `colors.intent.primary` and `colors.intent.accent` exchange their **whole entries**, so each colour keeps its own `foreground` and any explicit `hover` / `active` states.
+- `colors.role.single.ring` follows the primary: it becomes the new primary's colour at the alpha the ring already had. A string ring stays a string and an object ring stays an object, with its explicit `hover` / `active` dropped. A ring or a primary that is not a literal colour (`var()`, `currentColor`) leaves the ring as it was.
+
+Because whole entries move, the generated stylesheet carries the same values as the source theme's, with the `primary` and `accent` token names exchanged; only the `ring` tokens get new values. No colour pair is new, so no contrast ratio changes. What changes is which pair does the primary's job, and that is not checked: an accent is often authored brighter than a primary (white text on a 500 shade), which is tolerable on an accent and weak on the main button. Look at a flip before shipping it (the theme preview builder has a **Flip** toggle).
+
+Flipping twice restores the theme when its ring is its primary at an alpha. A ring authored in another shade (many dark modes use a lighter shade of the primary's family) comes back as the primary itself.
+
+**Parameters:**
+
+- `theme` (`ThemeSchema`) — A complete theme, e.g. a bundled theme from `./themes`
+
+**Returns:** `ThemeSchema` — A new complete theme, ready for `generateThemeCss`
+
+**Throws:** if the theme has no `light` mode, or a mode lacks `primary` or `accent` (the message names the path).
+
+**Example:**
+
+```typescript
+import {
+	colors,
+	flipThemeSchema,
+	generateThemeCss,
+	mergeThemeSchema,
+	rgba,
+} from "@marianmeres/design-tokens";
+import { indigoAmber } from "@marianmeres/design-tokens/themes";
+
+// amber primary, indigo accent
+const css = generateThemeCss(flipThemeSchema(indigoAmber), "app-");
+
+// a flip with an adjustment: merge over it (here, the dark ring a shade lighter)
+const tuned = mergeThemeSchema(flipThemeSchema(indigoAmber), {
+	dark: { colors: { role: { single: { ring: rgba(colors.amber[300], 0.25) } } } },
+});
+```
+
+---
+
 ### `lintThemeSchema(theme, options?)`
 
 Check a theme for colour problems the generator cannot see, because the stylesheet it would produce is valid: two fills painted the same colour, and a `border` that disappears on one of the fills. Returns a list of findings; **never throws on the schema**. Equal fills can be deliberate (cards in the page's own colour), and code applying a brand at runtime must not fail to paint over a design finding, so the caller decides which findings matter. The generator does not call it.
@@ -773,11 +817,13 @@ themeNames; // → ["amber-olive-safari", "blue-orange", ..., "zinc"]
 
 _Import from `@marianmeres/design-tokens/themes`_
 
-59 pre-built `ThemeSchema` definitions, each with light + dark mode:
+60 pre-built `ThemeSchema` definitions, each with light + dark mode:
 
-`amberOliveSafari`, `blueOrange`, `coralAmber`, `cyanAmber`, `cyanFuchsia`, `cyanInk`, `cyanRed`, `cyanSlate`, `cyanViolet`, `disco`, `electricLemonade`, `emeraldAmberForest`, `emeraldPink`, `fuchsiaEmerald`, `gray`, `hummingbird`, `indigoAmber`, `limeFuchsiaNeon`, `mauve`, `mauveLimeElectric`, `mauveTeal`, `mintGraphite`, `mist`, `mistIndigoFjord`, `mistVioletAurora`, `monokaiCyan`, `monokaiGreen`, `monokaiPink`, `nebula`, `nightCandy`, `oldGlory`, `olive`, `oliveAmberSafari`, `orangePinkSunset`, `peacock`, `pinkEmerald`, `pinkTeal`, `purpleYellow`, `rainbow`, `redBlue`, `redCyan`, `redSky`, `redSkySlate`, `roseTeal`, `skyAmber`, `slateCyan`, `slateTealOcean`, `stone`, `stoneOrangeEarth`, `stoneTealOasis`, `taupe`, `taupeOliveClay`, `taupeRoseBlush`, `tealRose`, `velvet`, `violetLime`, `violetRoseDusk`, `watermelon`, `zinc`
+`amberOliveSafari`, `blueOrange`, `coralAmber`, `cyanAmber`, `cyanFuchsia`, `cyanInk`, `cyanRed`, `cyanSlate`, `cyanViolet`, `disco`, `electricLemonade`, `emeraldAmberForest`, `emeraldPink`, `fuchsiaEmerald`, `gray`, `hummingbird`, `indigoAmber`, `limeFuchsiaNeon`, `mauve`, `mauveLimeElectric`, `mauveTeal`, `mintGraphite`, `mist`, `mistIndigoFjord`, `mistVioletAurora`, `monokaiCyan`, `monokaiGreen`, `monokaiPink`, `nebula`, `nightCandy`, `oldGlory`, `olive`, `oliveAmberSafari`, `orangePinkSunset`, `peacock`, `pinkEmerald`, `pinkTeal`, `purpleYellow`, `rainbow`, `redBlue`, `redCyan`, `redSky`, `redSkySlate`, `roseTeal`, `skyAmber`, `slateCyan`, `slateTealOcean`, `stone`, `stoneOrangeEarth`, `stoneTealOasis`, `taupe`, `taupeOliveClay`, `taupeRoseBlush`, `tealRose`, `velvet`, `violetCyan`, `violetLime`, `violetRoseDusk`, `watermelon`, `zinc`
 
 All bundled themes include a `surface-1` paired role (on top of the required `background`, `muted`, `surface`) as a conventional extra elevation.
+
+`violetCyan` is derived, not authored: it is `flipThemeSchema(cyanViolet)`, so it follows any change to `cyanViolet`. The older reversed-name pairs (`cyanRed` / `redCyan`, `pinkEmerald` / `emeraldPink`, `tealRose` / `roseTeal`, `slateCyan` / `cyanSlate`, `amberOliveSafari` / `oliveAmberSafari`) are authored separately and are not exact flips of each other.
 
 ---
 

@@ -15,6 +15,9 @@ export { generateThemeCss } from "./generate.ts";
 /** Merge sparse overrides over a complete base theme ("bundled theme X, but primary is indigo"). */
 export { mergeThemeSchema } from "./merge.ts";
 
+/** Swap a theme's primary and accent ("bundled theme X, flipped"); `ring` follows the new primary. */
+export { flipThemeSchema } from "./flip.ts";
+
 /** Check a theme for collapsed fills and an invisible border; reports, never throws. */
 export { lintThemeSchema } from "./lint.ts";
 

@@ -1001,6 +1001,50 @@ function rgba(color, alpha) {
   return formatColor({ ...parsed, a: clamp01(parsed.a * alpha) });
 }
 
+// src/flip.ts
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function flipRing(ring, primary) {
+  const current = isPlainObject(ring) ? ring.DEFAULT : ring;
+  if (typeof current !== "string" || typeof primary !== "string") return ring;
+  const from = evaluateColorExpression(current);
+  const to = evaluateColorExpression(primary);
+  if (!from || !to) return ring;
+  const value = formatColor({ ...to, a: from.a });
+  return isPlainObject(ring) ? { DEFAULT: value } : value;
+}
+function flipMode(mode, path) {
+  const intent = mode?.colors?.intent;
+  for (const key of ["primary", "accent"]) {
+    if (!isPlainObject(intent) || !isPlainObject(intent[key])) {
+      throw new Error(
+        `flipThemeSchema: "${path}.colors.intent.${key}" is missing. A flip needs both "primary" and "accent" in every mode.`
+      );
+    }
+  }
+  const flipped = structuredClone(mode);
+  const { primary, accent } = flipped.colors.intent;
+  flipped.colors.intent.primary = accent;
+  flipped.colors.intent.accent = primary;
+  const single = flipped.colors.role?.single;
+  if (isPlainObject(single) && single.ring !== void 0) {
+    single.ring = flipRing(single.ring, accent.DEFAULT);
+  }
+  return flipped;
+}
+function flipThemeSchema(theme61) {
+  if (!isPlainObject(theme61) || !isPlainObject(theme61.light)) {
+    throw new Error(
+      `flipThemeSchema: "theme" must be a complete ThemeSchema with a "light" mode (e.g. a bundled theme).`
+    );
+  }
+  return {
+    light: flipMode(theme61.light, "light"),
+    ...theme61.dark ? { dark: flipMode(theme61.dark, "dark") } : {}
+  };
+}
+
 // src/generate.ts
 function staticValue(value, lookup) {
   if (!value.includes("color-mix(")) return null;
@@ -1027,7 +1071,7 @@ var TokenSchemaError = class extends Error {
   name = "TokenSchemaError";
 };
 var MERGE_HINT = "To override parts of an existing theme, merge your overrides over a complete base first: mergeThemeSchema(base, overrides).";
-function isPlainObject(value) {
+function isPlainObject2(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 function assertSchemaContainers(schema) {
@@ -1036,19 +1080,19 @@ function assertSchemaContainers(schema) {
       `Invalid TokenSchema: "${path}" is ${got === void 0 ? "missing" : "not an object"} \u2014 a complete schema has the shape { colors: { intent, role: { paired, single } } }. ${MERGE_HINT}`
     );
   };
-  if (!isPlainObject(schema)) bad("(schema)", schema);
-  if (!isPlainObject(schema.colors)) bad("colors", schema.colors);
-  if (!isPlainObject(schema.colors.intent)) bad("colors.intent", schema.colors.intent);
-  if (!isPlainObject(schema.colors.role)) bad("colors.role", schema.colors.role);
-  if (!isPlainObject(schema.colors.role.paired)) {
+  if (!isPlainObject2(schema)) bad("(schema)", schema);
+  if (!isPlainObject2(schema.colors)) bad("colors", schema.colors);
+  if (!isPlainObject2(schema.colors.intent)) bad("colors.intent", schema.colors.intent);
+  if (!isPlainObject2(schema.colors.role)) bad("colors.role", schema.colors.role);
+  if (!isPlainObject2(schema.colors.role.paired)) {
     bad("colors.role.paired", schema.colors.role.paired);
   }
-  if (!isPlainObject(schema.colors.role.single)) {
+  if (!isPlainObject2(schema.colors.role.single)) {
     bad("colors.role.single", schema.colors.role.single);
   }
 }
 function assertColorPair(value, path) {
-  if (!isPlainObject(value)) {
+  if (!isPlainObject2(value)) {
     throw new TokenSchemaError(
       `Invalid TokenSchema: "${path}" must be an object with string "DEFAULT" and "foreground" (got ${describe(value)}). ${MERGE_HINT}`
     );
@@ -1078,7 +1122,7 @@ function assertOptionalStates(value, keys, path) {
 }
 function assertSingleColor(value, path) {
   if (typeof value === "string") return;
-  if (!isPlainObject(value) || typeof value.DEFAULT !== "string") {
+  if (!isPlainObject2(value) || typeof value.DEFAULT !== "string") {
     throw new TokenSchemaError(
       `Invalid TokenSchema: "${path}" must be a string or an object with a string "DEFAULT" (got ${describe(value)}). ${MERGE_HINT}`
     );
@@ -1295,6 +1339,7 @@ __export(mod_exports, {
   tealRose: () => teal_rose_default,
   themeNames: () => themeNames,
   velvet: () => velvet_default,
+  violetCyan: () => violet_cyan_default,
   violetLime: () => violet_lime_default,
   violetRoseDusk: () => violet_rose_dusk_default,
   watermelon: () => watermelon_default,
@@ -7637,6 +7682,10 @@ var dark49 = {
 var theme55 = { light: light49, dark: dark49 };
 var velvet_default = theme55;
 
+// src/themes/violet-cyan.ts
+var theme56 = flipThemeSchema(cyan_violet_default);
+var violet_cyan_default = theme56;
+
 // src/themes/violet-lime.ts
 var light50 = {
   colors: {
@@ -7752,8 +7801,8 @@ var dark50 = {
     }
   }
 };
-var theme56 = { light: light50, dark: dark50 };
-var violet_lime_default = theme56;
+var theme57 = { light: light50, dark: dark50 };
+var violet_lime_default = theme57;
 
 // src/themes/violet-rose-dusk.ts
 var light51 = {
@@ -7870,8 +7919,8 @@ var dark51 = {
     }
   }
 };
-var theme57 = { light: light51, dark: dark51 };
-var violet_rose_dusk_default = theme57;
+var theme58 = { light: light51, dark: dark51 };
+var violet_rose_dusk_default = theme58;
 
 // src/themes/watermelon.ts
 var pink2 = "#f6329b";
@@ -8008,11 +8057,11 @@ var dark52 = {
     }
   }
 };
-var theme58 = { light: light52, dark: dark52 };
-var watermelon_default = theme58;
+var theme59 = { light: light52, dark: dark52 };
+var watermelon_default = theme59;
 
 // src/themes/zinc.ts
-var theme59 = {
+var theme60 = {
   light: {
     colors: {
       intent: {
@@ -8100,7 +8149,7 @@ var theme59 = {
     }
   }
 };
-var zinc_default = theme59;
+var zinc_default = theme60;
 
 // src/themes/mod.ts
 var themeNames = [
@@ -8159,6 +8208,7 @@ var themeNames = [
   "taupe-rose-blush",
   "teal-rose",
   "velvet",
+  "violet-cyan",
   "violet-lime",
   "violet-rose-dusk",
   "watermelon",
@@ -8220,6 +8270,7 @@ var bundledThemes = {
   taupeRoseBlush: taupe_rose_blush_default,
   tealRose: teal_rose_default,
   velvet: velvet_default,
+  violetCyan: violet_cyan_default,
   violetLime: violet_lime_default,
   violetRoseDusk: violet_rose_dusk_default,
   watermelon: watermelon_default,
@@ -8299,6 +8350,17 @@ function singleColorToTs(val, hexToName) {
   return `{
 					${parts.join(",\n					")},
 				}`;
+}
+function flippedThemeToTypeScript(sourceName) {
+  const file = sourceName.replace(/([A-Z])/g, "-$1").toLowerCase();
+  return `import { flipThemeSchema } from "../flip.ts";
+import type { ThemeSchema } from "../types.ts";
+import ${sourceName} from "./${file}.ts";
+
+const theme: ThemeSchema = flipThemeSchema(${sourceName});
+
+export default theme;
+`;
 }
 function themeToTypeScript(schema, hexToName) {
   function modeToTs(mode) {
@@ -8381,6 +8443,8 @@ export {
   createView,
   delegate,
   enhance,
+  flipThemeSchema,
+  flippedThemeToTypeScript,
   fromTemplate,
   generateCssTokens,
   hexForSelection,
