@@ -61,34 +61,27 @@
 					"indentWidth": 2
 				}
 			}
+		},
+		{
+			"includes": ["tests/**"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noNonNullAssertion": "off"
+					}
+				}
+			}
 		}
 	],
 	"linter": {
 		"enabled": true,
 		"rules": {
 			"preset": "recommended",
-			"a11y": {
-				"noLabelWithoutControl": "warn",
-				"useAriaPropsSupportedByRole": "warn",
-				"useButtonType": "warn",
-				"useSemanticElements": "warn",
-				"useValidAnchor": "warn"
-			},
-			"correctness": {
-				"noEmptyCharacterClassInRegex": "warn"
-			},
-			"security": {
-				"noScriptUrl": "warn"
-			},
 			"style": {
 				"useExponentiationOperator": {
 					"level": "info",
 					"fix": "none"
 				}
-			},
-			"suspicious": {
-				"noShadowRestrictedNames": "warn",
-				"useIterableCallbackReturn": "warn"
 			}
 		}
 	}

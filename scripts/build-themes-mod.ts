@@ -28,7 +28,7 @@ for (const entry of await readdir(THEMES_DIR, { withFileTypes: true })) {
 
 	// Extract JSDoc above `export default`
 	const content = await readFile(join(THEMES_DIR, entry.name), "utf8");
-	const match = content.match(/(\/\*\*[^]*?\*\/)\s*\nexport default/);
+	const match = content.match(/(\/\*\*[\s\S]*?\*\/)\s*\nexport default/);
 	const jsdoc = match?.[1] ?? `/** ${kebab} theme. */`;
 
 	entries.push({ kebab, camel, jsdoc });

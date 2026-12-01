@@ -153,10 +153,10 @@ test("mergeThemeSchema - role.single string ↔ ColorValue swaps cleanly in both
 		hover: "#222222",
 	});
 
-	const toString = mergeThemeSchema(base, {
+	const toPlain = mergeThemeSchema(base, {
 		light: { colors: { role: { single: { border: "#cccccc" } } } },
 	});
-	assert.deepStrictEqual(toString.light.colors.role.single.border, "#cccccc");
+	assert.deepStrictEqual(toPlain.light.colors.role.single.border, "#cccccc");
 });
 
 // --- typo protection ---

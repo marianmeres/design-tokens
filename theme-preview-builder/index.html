@@ -85,10 +85,6 @@
 				border-radius: 4px;
 				cursor: pointer;
 			}
-			button.export-btn:hover,
-			button.nav-btn:hover {
-				background: #1d4ed8;
-			}
 			button.nav-btn {
 				padding: 0.4rem 0.6rem;
 				font-size: 0.8rem;
@@ -96,9 +92,11 @@
 			button.export-btn {
 				margin-left: auto;
 			}
+			button.export-btn:hover,
+			button.nav-btn:hover {
+				background: #1d4ed8;
+			}
 
-			/* Keyboard focus indicators for the builder chrome (the app-screen
-			   mockup carries its own token-driven focus rings). */
 			/* Flip toggle: shows the picked theme with primary and accent swapped. */
 			button.flip-toggle {
 				font: inherit;
@@ -118,16 +116,6 @@
 				background: #2563eb;
 				border-color: #2563eb;
 				color: white;
-			}
-
-			button.export-btn:focus-visible,
-			button.nav-btn:focus-visible,
-			button.flip-toggle:focus-visible,
-			.layout-switch button:focus-visible,
-			.controls-toggle:focus-visible,
-			.theme-nav select:focus-visible {
-				outline: 2px solid #2563eb;
-				outline-offset: 2px;
 			}
 
 			/* Layout switch (segmented control), sits next to the theme picker. */
@@ -178,13 +166,10 @@
 				color: var(--dt-color-background-foreground);
 			}
 			/* In app layout the .appmock provides its own full-bleed surface, so
-			   drop the panel padding and let the panel supply the outer frame. */
+			   drop the panel padding and let the panel supply the outer frame
+			   (the .appmock half of this is after the .appmock base rule). */
 			.layout-app .preview-panel-inner {
 				padding: 0;
-			}
-			.layout-app .appmock {
-				border: none;
-				border-radius: 0;
 			}
 
 			.preview-panel > h2 {
@@ -494,6 +479,10 @@
 				line-height: 1.45;
 				font-size: 14px;
 				-webkit-font-smoothing: antialiased;
+			}
+			.layout-app .appmock {
+				border: none;
+				border-radius: 0;
 			}
 			.appmock *,
 			.appmock *::before,
@@ -1146,7 +1135,7 @@
 				margin-bottom: 0.3rem;
 				font-size: 0.75rem;
 			}
-			.color-row label {
+			.color-row .row-label {
 				width: 7rem;
 				font-family: ui-monospace, "SF Mono", Monaco, monospace;
 				font-size: 0.7rem;
@@ -1196,7 +1185,7 @@
 				gap: 0.35rem;
 				margin-bottom: 0.3rem;
 			}
-			.alpha-row label {
+			.alpha-row .row-label {
 				width: 7rem;
 				font-family: ui-monospace, "SF Mono", Monaco, monospace;
 				font-size: 0.7rem;
@@ -1225,6 +1214,19 @@
 				font-size: 0.7rem;
 				color: #888;
 				width: 2rem;
+			}
+
+			/* Keyboard focus indicators for the builder chrome (the app-screen
+			   mockup carries its own token-driven focus rings). Kept after the
+			   base rules of the controls they outline. */
+			button.export-btn:focus-visible,
+			button.nav-btn:focus-visible,
+			button.flip-toggle:focus-visible,
+			.layout-switch button:focus-visible,
+			.controls-toggle:focus-visible,
+			.theme-nav select:focus-visible {
+				outline: 2px solid #2563eb;
+				outline-offset: 2px;
 			}
 
 			/* Toast */
@@ -1310,6 +1312,7 @@
 							&#8644; Flip
 						</button>
 					</div>
+					<!-- biome-ignore lint/a11y/useSemanticElements: a segmented button control, the ARIA group pattern; a fieldset is for form controls -->
 					<div
 						class="layout-switch"
 						role="group"
@@ -1406,12 +1409,14 @@
 					</div>
 				</div>
 				<div class="role-buttons">
-					<button class="role-button btn-background">
+					<button type="button" class="role-button btn-background">
 						background
 					</button>
-					<button class="role-button btn-muted">muted</button>
-					<button class="role-button btn-surface">surface</button>
-					<button class="role-button btn-surface-1">surface-1</button>
+					<button type="button" class="role-button btn-muted">muted</button>
+					<button type="button" class="role-button btn-surface">surface</button>
+					<button type="button" class="role-button btn-surface-1">
+						surface-1
+					</button>
 				</div>
 				<div class="intent-hero">
 					<div class="intent-hero-swatch swatch-primary">primary</div>
@@ -1425,7 +1430,7 @@
 					<div class="intent-swatch swatch-success">success</div>
 				</div>
 				<div class="link-demo">
-					<a href="javascript:void(0)">Hover &amp; click me</a>
+					<a href="#link-demo">Hover &amp; click me</a>
 					<span class="state-chip state-default">default</span>
 					<span class="state-chip state-hover">hover</span>
 					<span class="state-chip state-active">active</span>
@@ -1459,7 +1464,7 @@
 		     panels; every color comes from the --dt-color-* tokens. -->
 		<template id="tpl-preview-app">
 			<div class="appmock">
-				<header class="topbar" aria-label="Application header">
+				<header class="topbar">
 					<div class="brand">
 						<span class="brand-mark" aria-hidden="true"
 							>&#9670;</span
@@ -1509,7 +1514,7 @@
 						<nav class="nav">
 							<a
 								class="nav-item active"
-								href="javascript:void(0)"
+								href="#overview"
 								aria-current="page"
 							>
 								<span class="nav-ico" aria-hidden="true"
@@ -1517,26 +1522,26 @@
 								>
 								Overview
 							</a>
-							<a class="nav-item" href="javascript:void(0)">
+							<a class="nav-item" href="#projects">
 								<span class="nav-ico" aria-hidden="true"
 									>&#9684;</span
 								>
 								Projects
 							</a>
-							<a class="nav-item" href="javascript:void(0)">
+							<a class="nav-item" href="#members">
 								<span class="nav-ico" aria-hidden="true"
 									>&#9783;</span
 								>
 								Members
 								<span class="nav-badge">12</span>
 							</a>
-							<a class="nav-item" href="javascript:void(0)">
+							<a class="nav-item" href="#billing">
 								<span class="nav-ico" aria-hidden="true"
 									>&#9678;</span
 								>
 								Billing
 							</a>
-							<a class="nav-item" href="javascript:void(0)">
+							<a class="nav-item" href="#settings">
 								<span class="nav-ico" aria-hidden="true"
 									>&#9881;</span
 								>
@@ -1751,10 +1756,12 @@
 			</fieldset>
 		</template>
 
-		<!-- A single color control row: family + shade selects + a swatch chip. -->
+		<!-- A single color control row: family + shade selects + a swatch chip.
+		     The row label is a span, not a <label>: it names two selects, so
+		     each select gets its own aria-label from it in createColorRow(). -->
 		<template id="tpl-color-row">
 			<div class="color-row">
-				<label data-ref="label"></label>
+				<span class="row-label" data-ref="label"></span>
 				<select
 					class="family-select"
 					data-ref="family"
@@ -1772,9 +1779,10 @@
 		<!-- The "role base" quick-pick: set every role color from one family. -->
 		<template id="tpl-role-base">
 			<div class="color-row role-base-row">
-				<label class="role-base-label">Role base</label>
+				<span class="row-label role-base-label">Role base</span>
 				<select
 					class="family-select role-base-select"
+					aria-label="Role base"
 					data-ref="family"
 					data-on="change:pickRoleBase"
 				>
@@ -1790,7 +1798,7 @@
 		     `border` and `ring`, which themes spell as rgba(<color>, alpha). -->
 		<template id="tpl-alpha-row">
 			<div class="alpha-row">
-				<label data-ref="label"></label>
+				<span class="row-label" data-ref="label"></span>
 				<select
 					class="family-select"
 					data-ref="family"
@@ -2072,10 +2080,12 @@
 				o.textContent = text;
 				sel.appendChild(o);
 			}
-			const populateFamily = (sel) =>
-				COLOR_FAMILIES.forEach((f) => addOption(sel, f, f));
-			const populateShade = (sel) =>
-				SHADES.forEach((s) => addOption(sel, String(s), String(s)));
+			const populateFamily = (sel) => {
+				for (const f of COLOR_FAMILIES) addOption(sel, f, f);
+			};
+			const populateShade = (sel) => {
+				for (const s of SHADES) addOption(sel, String(s), String(s));
+			};
 
 			/** Reflect a hex value onto a row's family/shade selects + chip. */
 			function applySelection(r, hex) {
@@ -2103,7 +2113,7 @@
 				return hexForSelection(
 					colors,
 					family,
-					parseInt(r.shade.value || "500"),
+					parseInt(r.shade.value || "500", 10),
 				);
 			}
 
@@ -2115,6 +2125,8 @@
 					const el = fromTemplate("tpl-color-row");
 					const r = refs(el);
 					r.label.textContent = label;
+					r.family.setAttribute("aria-label", `${label} family`);
+					r.shade.setAttribute("aria-label", `${label} shade`);
 					populateFamily(r.family);
 					populateShade(r.shade);
 
@@ -2161,6 +2173,9 @@
 					const el = fromTemplate("tpl-alpha-row");
 					const r = refs(el);
 					r.label.textContent = label;
+					r.family.setAttribute("aria-label", `${label} family`);
+					r.shade.setAttribute("aria-label", `${label} shade`);
+					r.range.setAttribute("aria-label", `${label} opacity`);
 					populateFamily(r.family);
 					populateShade(r.shade);
 
@@ -2169,8 +2184,8 @@
 						r.shade.style.display =
 							fam === "black" || fam === "white" ? "none" : "";
 						const hex = hexFromRow(r);
-						const percent = parseInt(r.range.value);
-						r.percent.textContent = percent + "%";
+						const percent = parseInt(r.range.value, 10);
+						r.percent.textContent = `${percent}%`;
 						if (hex)
 							onSet(mode, path, buildAlphaValue(hex, percent));
 					};
@@ -2188,7 +2203,7 @@
 							if (parsed) {
 								applySelection(r, parsed.hex);
 								r.range.value = String(parsed.percent);
-								r.percent.textContent = parsed.percent + "%";
+								r.percent.textContent = `${parsed.percent}%`;
 								r.chip.style.background = str;
 							} else {
 								applySelection(r, str || null);
@@ -2205,9 +2220,9 @@
 				return createView((track) => {
 					const el = fromTemplate("tpl-role-base");
 					const r = refs(el);
-					COLOR_FAMILIES.filter(
-						(f) => f !== "black" && f !== "white",
-					).forEach((f) => addOption(r.family, f, f));
+					for (const f of COLOR_FAMILIES) {
+						if (f !== "black" && f !== "white") addOption(r.family, f, f);
+					}
 					track(
 						delegate(el, {
 							pickRoleBase: () => {
@@ -2257,7 +2272,7 @@
 						row(
 							fsTrack,
 							rows,
-							intent + "-fg",
+							`${intent}-fg`,
 							`colors.intent.${intent}.foreground`,
 						);
 					}
@@ -2279,7 +2294,7 @@
 							row(
 								fsTrack,
 								rows,
-								role + "-fg",
+								`${role}-fg`,
 								`colors.role.paired.${role}.foreground`,
 							);
 						}
@@ -2445,12 +2460,12 @@
 						);
 						el.querySelectorAll(
 							"[data-on='click:setLayout']",
-						).forEach((b) =>
+						).forEach((b) => {
 							b.setAttribute(
 								"aria-pressed",
 								String(b.dataset.arg === layout.get()),
-							),
-						);
+							);
+						});
 					}),
 				);
 

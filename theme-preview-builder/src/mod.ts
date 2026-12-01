@@ -46,7 +46,7 @@ export function buildHexToNameMap(c: ColorsMap): Map<string, string> {
  */
 export function parseAlphaValue(v: string): { hex: string; percent: number } | null {
 	const m = v.match(/color-mix\(in srgb,\s*(#[0-9a-fA-F]+)\s+(\d+)%,\s*transparent\)/);
-	if (m) return { hex: m[1], percent: parseInt(m[2]) };
+	if (m) return { hex: m[1], percent: parseInt(m[2], 10) };
 	const c = parseColor(v);
 	if (!c || c.a >= 1) return null;
 	return { hex: formatColor({ ...c, a: 1 }), percent: Math.round(c.a * 100) };
@@ -85,7 +85,7 @@ export function selectionForHex(
 	const idx = name.lastIndexOf("-");
 	return {
 		family: name.substring(0, idx),
-		shade: parseInt(name.substring(idx + 1)),
+		shade: parseInt(name.substring(idx + 1), 10),
 	};
 }
 

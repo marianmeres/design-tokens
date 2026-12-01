@@ -199,7 +199,7 @@ export type GenerateThemeOptions = Omit<GenerateOptions, "mode" | "fallback"> & 
  */
 function normalizePrefix(prefix: string): string {
 	if (prefix === "") return "";
-	return prefix.endsWith("-") ? prefix : prefix + "-";
+	return prefix.endsWith("-") ? prefix : `${prefix}-`;
 }
 
 /**
@@ -570,8 +570,12 @@ export function toCssString(tokens: GeneratedTokens, selector = ":root"): string
 	const groups = new Map<string, [string, string][]>();
 	for (const [key, value] of Object.entries(tokens)) {
 		const base = getBaseColor(key);
-		if (!groups.has(base)) groups.set(base, []);
-		groups.get(base)!.push([key, value]);
+		let group = groups.get(base);
+		if (!group) {
+			group = [];
+			groups.set(base, group);
+		}
+		group.push([key, value]);
 	}
 
 	const formatVar = ([key, value]: [string, string]): string => {
@@ -591,7 +595,7 @@ export function toCssString(tokens: GeneratedTokens, selector = ":root"): string
 function indent(css: string): string {
 	return css
 		.split("\n")
-		.map((l) => (l ? "\t" + l : l))
+		.map((l) => (l ? `\t${l}` : l))
 		.join("\n");
 }
 

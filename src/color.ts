@@ -53,7 +53,7 @@ const NAMED: Record<string, string> = {
 	orange: "#ffa500",
 };
 
-const clamp01 = (n: number): number => (n < 0 ? 0 : n > 1 ? 1 : n);
+const clamp01 = (n: number): number => (n < 0 ? 0 : Math.min(n, 1));
 
 /**
  * Split a comma-separated list, ignoring commas nested inside parentheses.
@@ -102,7 +102,7 @@ function splitWhitespace(input: string): string[] {
  */
 function unwrapFn(input: string, name: string): string | null {
 	const lower = input.toLowerCase();
-	if (!lower.startsWith(name + "(") || !input.endsWith(")")) return null;
+	if (!lower.startsWith(`${name}(`) || !input.endsWith(")")) return null;
 	const inner = input.slice(name.length + 1, -1);
 	// Reject "a(x) b(y)" masquerading as one call.
 	let depth = 0;
@@ -315,7 +315,7 @@ export function formatColor(color: Rgba): string {
 	const b = to255(color.b);
 	const a = clamp01(color.a);
 	if (a >= 0.9995) {
-		return "#" + [r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("");
+		return `#${[r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
 	}
 	return `rgba(${r}, ${g}, ${b}, ${Number(a.toFixed(3))})`;
 }
@@ -444,18 +444,18 @@ export function mixColors(
 ): Rgba | null {
 	let a1: number;
 	let a2: number;
-	if (p1 === null && p2 === null) {
-		a1 = 50;
-		a2 = 50;
-	} else if (p1 === null) {
-		a2 = p2!;
-		a1 = 100 - a2;
-	} else if (p2 === null) {
-		a1 = p1;
-		a2 = 100 - a1;
-	} else {
+	if (p1 !== null && p2 !== null) {
 		a1 = p1;
 		a2 = p2;
+	} else if (p1 !== null) {
+		a1 = p1;
+		a2 = 100 - a1;
+	} else if (p2 !== null) {
+		a2 = p2;
+		a1 = 100 - a2;
+	} else {
+		a1 = 50;
+		a2 = 50;
 	}
 
 	a1 = Math.max(0, Math.min(100, a1));

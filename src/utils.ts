@@ -13,7 +13,7 @@ export function hexToRgb(hex: string): [number, number, number] | null {
 	}
 	if (hex.length !== 6) return null;
 	const n = parseInt(hex, 16);
-	if (isNaN(n)) return null;
+	if (Number.isNaN(n)) return null;
 	return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 

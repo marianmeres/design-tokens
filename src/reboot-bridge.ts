@@ -22,7 +22,7 @@ import { hexToRgbTriplet } from "./utils.ts";
  */
 function normalizePrefix(prefix: string): string {
 	if (prefix === "") return "";
-	return prefix.endsWith("-") ? prefix : prefix + "-";
+	return prefix.endsWith("-") ? prefix : `${prefix}-`;
 }
 
 /**
@@ -166,7 +166,7 @@ export function generateThemedCss(
 			fallback: tokenFallback,
 		});
 		const darkBridge = generateRebootBridge(darkTokens, prefix);
-		css += "\n" + toCssString({ ...darkTokens, ...darkBridge }, ":root.dark");
+		css += `\n${toCssString({ ...darkTokens, ...darkBridge }, ":root.dark")}`;
 		css += "\n:root.dark a { color: var(--bs-link-color); }";
 		css += "\n:root.dark a:hover { color: var(--bs-link-hover-color); }";
 		modes.push({ selector: ":root.dark", tokens: darkTokens });
@@ -174,7 +174,7 @@ export function generateThemedCss(
 
 	if (fallback === "supports") {
 		const fallbackBlock = staticFallbackCss(modes);
-		if (fallbackBlock) css += "\n\n" + fallbackBlock;
+		if (fallbackBlock) css += `\n\n${fallbackBlock}`;
 	}
 
 	return css;

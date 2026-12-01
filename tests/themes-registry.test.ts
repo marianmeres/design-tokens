@@ -17,7 +17,7 @@ test("bundledThemeNames matches kebab-case themeNames count", () => {
 });
 
 test("bundledThemes contains a known theme (gray) with required intent keys", () => {
-	const gray = bundledThemes["gray"];
+	const gray = bundledThemes.gray;
 	assert.ok(gray);
 	assert.ok(gray.light.colors.intent.primary);
 	assert.ok(gray.light.colors.intent.accent);
