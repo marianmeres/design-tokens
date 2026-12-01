@@ -20,7 +20,7 @@ const light = {
 			},
 			warning: {
 				DEFAULT: colors.orange[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			success: {
 				DEFAULT: colors.teal[600],
@@ -82,7 +82,7 @@ const dark = {
 			},
 			warning: {
 				DEFAULT: colors.orange[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			success: {
 				DEFAULT: colors.teal[500],

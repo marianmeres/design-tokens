@@ -20,7 +20,7 @@ const light = {
 			},
 			warning: {
 				DEFAULT: colors.amber[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			success: {
 				DEFAULT: colors.emerald[600],
@@ -37,9 +37,12 @@ const light = {
 					DEFAULT: colors.amber[50],
 					foreground: colors.stone[900],
 				},
+				// Muted text is the theme's own grey, like its page text. An amber dark enough
+				// to read on these fills (amber-700, 4.5:1 here) is a saturated colour close
+				// to the accent, not a muted one.
 				muted: {
 					DEFAULT: colors.amber[100],
-					foreground: colors.amber[500],
+					foreground: colors.stone[600],
 				},
 				surface: {
 					DEFAULT: colors.amber[200],

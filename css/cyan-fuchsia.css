@@ -24,9 +24,9 @@
 	--stuic-color-warning:                        #f59e0b;
 	--stuic-color-warning-hover:                  color-mix(in oklab, var(--stuic-color-warning), black 10%);
 	--stuic-color-warning-active:                 color-mix(in oklab, var(--stuic-color-warning), black 20%);
-	--stuic-color-warning-foreground:             #ffffff;
-	--stuic-color-warning-foreground-hover:       #ffffff;
-	--stuic-color-warning-foreground-active:      #ffffff;
+	--stuic-color-warning-foreground:             #000000;
+	--stuic-color-warning-foreground-hover:       #000000;
+	--stuic-color-warning-foreground-active:      #000000;
 
 	--stuic-color-success:                        #059669;
 	--stuic-color-success-hover:                  color-mix(in oklab, var(--stuic-color-success), black 10%);

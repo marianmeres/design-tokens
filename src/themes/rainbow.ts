@@ -21,7 +21,7 @@ const light = {
 			},
 			warning: {
 				DEFAULT: colors.amber[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			success: {
 				DEFAULT: colors.green[600],

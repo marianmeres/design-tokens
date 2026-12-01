@@ -1395,7 +1395,7 @@ var light = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -1521,7 +1521,7 @@ var light2 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -1582,7 +1582,7 @@ var dark2 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[500],
@@ -1668,7 +1668,7 @@ var light3 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -1794,7 +1794,7 @@ var light4 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -1920,7 +1920,7 @@ var light5 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -2048,7 +2048,7 @@ var light6 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -2176,7 +2176,7 @@ var light7 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -2237,7 +2237,7 @@ var dark7 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[500],
@@ -2302,7 +2302,7 @@ var light8 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -2428,7 +2428,7 @@ var light9 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -2554,7 +2554,7 @@ var light10 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -2680,7 +2680,7 @@ var light11 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -2806,7 +2806,7 @@ var light12 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -2823,9 +2823,12 @@ var light12 = {
           DEFAULT: colors.amber[50],
           foreground: colors.stone[900]
         },
+        // Muted text is the theme's own grey, like its page text. An amber dark enough
+        // to read on these fills (amber-700, 4.5:1 here) is a saturated colour close
+        // to the accent, not a muted one.
         muted: {
           DEFAULT: colors.amber[100],
-          foreground: colors.amber[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.amber[200],
@@ -2932,7 +2935,7 @@ var light13 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -3058,7 +3061,7 @@ var light14 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -3407,7 +3410,7 @@ var light16 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -3860,7 +3863,7 @@ var light19 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -4007,7 +4010,7 @@ var light20 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -4208,7 +4211,7 @@ var light21 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -4334,7 +4337,7 @@ var light22 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -4838,7 +4841,7 @@ var light26 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -4985,7 +4988,7 @@ var light27 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -5111,7 +5114,7 @@ var light28 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -5312,7 +5315,7 @@ var light29 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -5438,7 +5441,7 @@ var light30 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -5564,7 +5567,7 @@ var light31 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -5690,7 +5693,7 @@ var light32 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -5816,7 +5819,7 @@ var light33 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -6069,7 +6072,7 @@ var light35 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.green[600],
@@ -6199,7 +6202,7 @@ var light36 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -6260,7 +6263,7 @@ var dark36 = {
       },
       warning: {
         DEFAULT: colors.amber[400],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -6325,7 +6328,7 @@ var light37 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -6451,7 +6454,7 @@ var light38 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -6577,7 +6580,7 @@ var light39 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -6703,7 +6706,7 @@ var light40 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -6829,7 +6832,7 @@ var light41 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -6955,7 +6958,7 @@ var light42 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -7081,7 +7084,7 @@ var light43 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -7308,7 +7311,7 @@ var light44 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.green[600],
@@ -7434,7 +7437,7 @@ var light45 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -7635,7 +7638,7 @@ var light46 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.olive[600],
@@ -7761,7 +7764,7 @@ var light47 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -7887,7 +7890,7 @@ var light48 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.teal[600],
@@ -8013,7 +8016,7 @@ var light49 = {
       },
       warning: {
         DEFAULT: colors.orange[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -8265,7 +8268,7 @@ var light51 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],
@@ -8411,7 +8414,7 @@ var light52 = {
       },
       warning: {
         DEFAULT: colors.amber[500],
-        foreground: colors.white
+        foreground: colors.black
       },
       success: {
         DEFAULT: colors.emerald[600],

@@ -20,7 +20,7 @@ const light = {
 			},
 			warning: {
 				DEFAULT: colors.orange[500],
-				foreground: colors.white,
+				foreground: colors.black,
 			},
 			success: {
 				DEFAULT: colors.green[600],
