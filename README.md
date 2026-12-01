@@ -171,6 +171,25 @@ disappears. A translucent foreground tint contrasts with whatever it is painted 
 translucent, though: two overlapping borders read darker, and a fill painted in `border`
 shows what is under it.
 
+### Building one in the preview builder
+
+The [theme preview builder](theme-preview-builder/) can write the schema for you. Open
+**Build a theme** and pick a primary colour: it proposes an accent and grey surfaces, and
+derives the text colours, the semantic colours, the borders and the whole dark mode, with
+light and dark previewed side by side. Changing the accent, the surfaces or a shade
+rebuilds the theme. Text keeps a 4.5:1 contrast, and the semantic colours are moved away
+from your brand colours; where they cannot be (a red primary leaves no clearly different
+`destructive`), the builder says so.
+
+The surfaces can be one of the nine greys or one of the palette's colours. A colour tints
+the light-mode layers, gently on a white page and fully on a tinted one, while the text
+stays in the grey nearest that colour's hue. Dark mode uses that grey too, unless you
+pick the coloured dark page, which is drawn in the colour's own dark steps.
+
+The address bar holds the whole recipe, so the link opens the same theme anywhere.
+**Save…** keeps a theme in the picker, in that browser. **Export to clipboard** gives the
+theme file, written with the `colors` map like the example above.
+
 ## Overriding a bundled theme
 
 To tweak an existing theme rather than author a full schema — "amber-olive-safari,

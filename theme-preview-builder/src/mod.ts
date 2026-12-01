@@ -12,6 +12,21 @@ export type {
 	ThemeSchema,
 	TokenSchema,
 } from "../../src/types.ts";
+// The recipe: a whole theme derived from five choices (the builder's "Build a theme").
+export {
+	accentOptions,
+	buildRecipeTheme,
+	CHROMATIC_FAMILIES,
+	NEUTRAL_FAMILIES,
+	recipeFromParams,
+	recipeFromTheme,
+	recipeToParams,
+	suggestRecipeName,
+	textGrey,
+	withAccentFamily,
+	withNeutralFamily,
+	withPrimaryFamily,
+} from "./recipe.ts";
 
 import { formatColor, parseColor, rgba } from "../../src/color.ts";
 import { colors } from "../../src/colors.ts";
@@ -44,10 +59,22 @@ export const palette: ColorsMap = {
 	),
 };
 
-/** Build a hex → name reverse map (e.g. "#2563eb" → "blue-600") */
-export function buildHexToNameMap(c: ColorsMap): Map<string, string> {
+/**
+ * Build a hex → name reverse map (e.g. "#2563eb" → "blue-600"). Where two families
+ * carry one hex (`zinc-50` and `neutral-50` are both `#fafafa`), the first one wins:
+ * a family listed in `prefer`, else the palette's own order.
+ *
+ * @param c - The palette to name colours from
+ * @param prefer - Families to name a shared hex by, e.g. the ones a theme is built from
+ */
+export function buildHexToNameMap(
+	c: ColorsMap,
+	prefer: readonly string[] = [],
+): Map<string, string> {
 	const map = new Map<string, string>();
-	for (const [family, value] of Object.entries(c)) {
+	const families = [...prefer.filter((family) => family in c), ...Object.keys(c)];
+	for (const family of families) {
+		const value = c[family];
 		if (typeof value === "string") {
 			// black, white
 			map.set(value.toLowerCase(), family);

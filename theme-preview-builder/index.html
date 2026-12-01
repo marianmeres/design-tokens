@@ -59,14 +59,20 @@
 				flex-wrap: wrap;
 			}
 
+			/* A saved or built theme can have a long name: the picker stops
+			   growing and the row wraps, so a phone's page does not widen. */
 			.theme-nav {
 				display: inline-flex;
+				flex-wrap: wrap;
 				align-items: center;
 				gap: 0.4rem;
+				max-width: 100%;
 			}
 			.theme-nav select {
 				font-size: 0.9rem;
 				padding: 0.35rem 0.5rem;
+				min-width: 0;
+				max-width: 16rem;
 			}
 			.theme-label {
 				font-size: 0.85rem;
@@ -77,7 +83,7 @@
 			button.export-btn,
 			button.nav-btn {
 				padding: 0.4rem 1rem;
-				font-size: 0.85rem;
+				font-size: 0.875rem;
 				font-weight: 600;
 				background: #2563eb;
 				color: white;
@@ -89,8 +95,35 @@
 				padding: 0.4rem 0.6rem;
 				font-size: 0.8rem;
 			}
-			button.export-btn {
+			/* Save, Delete and Export sit together at the end of the header. */
+			.header-actions {
 				margin-left: auto;
+				display: inline-flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+			}
+			button.ghost-btn {
+				font: inherit;
+				font-size: 0.875rem;
+				font-weight: 600;
+				padding: 0.4rem 0.75rem;
+				border: 1px solid #d1d5db;
+				border-radius: 6px;
+				background: white;
+				color: #374151;
+				cursor: pointer;
+			}
+			button.ghost-btn:hover {
+				background: #f3f4f6;
+			}
+			button.ghost-btn.danger {
+				color: #b91c1c;
+			}
+			/* What the link in the address bar does not carry (edits, a saved theme). */
+			.link-note {
+				margin: -0.75rem 0 1rem;
+				font-size: 0.875rem;
+				color: #92400e;
 			}
 			button.export-btn:hover,
 			button.nav-btn:hover {
@@ -1110,6 +1143,223 @@
 			}
 
 			/* ============================================================
+			 * Build a theme — the recipe steps (primary, accent, surfaces)
+			 * ========================================================== */
+			#build.collapsed {
+				display: none;
+			}
+			.build {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 1rem 1.75rem;
+				background: white;
+				border: 1px solid #ddd;
+				border-radius: 8px;
+				padding: 1rem;
+				margin-bottom: 1.5rem;
+			}
+			.build-intro,
+			.build-notes {
+				grid-column: 1 / -1;
+				font-size: 0.875rem;
+			}
+			.build-intro {
+				color: #555;
+			}
+			.build-notes {
+				list-style: none;
+				color: #92400e;
+				background: #fffbeb;
+				border: 1px solid #fde68a;
+				border-radius: 6px;
+				padding: 0.5rem 0.75rem;
+			}
+			.build-step {
+				min-width: 0;
+			}
+			.step-title {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.5rem;
+				font-size: 0.9375rem;
+				margin-bottom: 0.6rem;
+			}
+			.step-num {
+				display: inline-grid;
+				place-items: center;
+				width: 1.5rem;
+				height: 1.5rem;
+				border-radius: 50%;
+				background: #1f2937;
+				color: white;
+				font-size: 0.875rem;
+			}
+			.step-value {
+				font-family: ui-monospace, "SF Mono", Monaco, monospace;
+				font-size: 0.875rem;
+				font-weight: 500;
+				color: #555;
+			}
+			.swatch-row {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.3rem;
+			}
+			.swatch-row.shades {
+				margin-top: 0.6rem;
+			}
+			/* a wider gap before the greys, which follow the colours in one row */
+			.swatch-row .swatch.first-neutral {
+				margin-left: 0.5rem;
+			}
+			.swatch {
+				position: relative;
+				width: 1.75rem;
+				height: 1.75rem;
+				padding: 0;
+				border: 1px solid rgba(0, 0, 0, 0.2);
+				border-radius: 5px;
+				cursor: pointer;
+			}
+			.shades .swatch {
+				border-radius: 50%;
+			}
+			.swatch:hover {
+				transform: scale(1.12);
+			}
+			.swatch[aria-pressed="true"] {
+				outline: 2px solid #111827;
+				outline-offset: 2px;
+			}
+			.swatch:disabled {
+				cursor: not-allowed;
+				opacity: 0.2;
+				transform: none;
+			}
+			/* an accent that builds, but leaves a semantic colour close to it */
+			.swatch.caution::after {
+				content: "";
+				position: absolute;
+				top: -4px;
+				right: -4px;
+				width: 9px;
+				height: 9px;
+				border-radius: 50%;
+				background: #f59e0b;
+				border: 1.5px solid white;
+			}
+			/* labelled groups of swatches: the accents by hue distance, the
+			   surfaces as greys and colours */
+			.swatch-groups {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem 1.1rem;
+			}
+			.swatch-group {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.45rem;
+				max-width: 100%;
+			}
+			.swatch-group-label,
+			.option-label,
+			.surface-note {
+				font-size: 0.875rem;
+				color: #555;
+			}
+			.surface-note {
+				margin-top: 0.6rem;
+			}
+			.page-options {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem 1.1rem;
+				margin-top: 0.75rem;
+			}
+			/* a label and its control wrap as one */
+			.page-option {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.5rem;
+			}
+			.segmented {
+				display: inline-flex;
+				border: 1px solid #d1d5db;
+				border-radius: 6px;
+				overflow: hidden;
+			}
+			.segmented-btn {
+				font: inherit;
+				font-size: 0.875rem;
+				font-weight: 600;
+				padding: 0.3rem 0.7rem;
+				border: none;
+				background: white;
+				color: #555;
+				cursor: pointer;
+			}
+			.segmented-btn + .segmented-btn {
+				border-left: 1px solid #d1d5db;
+			}
+			.segmented-btn:hover {
+				background: #f3f4f6;
+			}
+			.segmented-btn[aria-pressed="true"] {
+				background: #1f2937;
+				color: white;
+			}
+			.segmented-btn:disabled {
+				cursor: not-allowed;
+				opacity: 0.5;
+				background: white;
+			}
+
+			/* Save dialog. The reset above zeroes the margin that centres a dialog. */
+			dialog.save-dialog {
+				margin: auto;
+				width: min(26rem, calc(100vw - 2rem));
+				padding: 1.25rem;
+				border: 1px solid #d1d5db;
+				border-radius: 10px;
+				color: #1a1a1a;
+			}
+			dialog.save-dialog::backdrop {
+				background: rgba(0, 0, 0, 0.35);
+			}
+			.save-dialog h2 {
+				font-size: 1.0625rem;
+				margin-bottom: 0.75rem;
+			}
+			.save-dialog label {
+				display: block;
+				font-size: 0.875rem;
+				font-weight: 600;
+				margin-bottom: 0.35rem;
+			}
+			.save-dialog input {
+				width: 100%;
+				font: inherit;
+				font-size: 1rem;
+				padding: 0.5rem 0.6rem;
+				border: 1px solid #d1d5db;
+				border-radius: 6px;
+			}
+			.save-hint {
+				min-height: 2.6em;
+				margin-top: 0.5rem;
+				font-size: 0.875rem;
+				color: #555;
+			}
+			.save-actions {
+				display: flex;
+				justify-content: flex-end;
+				gap: 0.5rem;
+				margin-top: 0.75rem;
+			}
+
+			/* ============================================================
 			 * Controls (editor)
 			 * ========================================================== */
 			.controls-toggle {
@@ -1261,7 +1511,11 @@
 			button.export-btn:focus-visible,
 			button.nav-btn:focus-visible,
 			button.flip-toggle:focus-visible,
+			button.ghost-btn:focus-visible,
 			.layout-switch button:focus-visible,
+			.segmented-btn:focus-visible,
+			.swatch:focus-visible,
+			.save-dialog input:focus-visible,
 			.controls-toggle:focus-visible,
 			.theme-nav select:focus-visible {
 				outline: 2px solid #2563eb;
@@ -1289,15 +1543,21 @@
 
 			@media (max-width: 900px) {
 				#preview,
-				#controls {
+				#controls,
+				.build {
 					grid-template-columns: 1fr;
 				}
-				/* Stack the header so the export button doesn't orphan-wrap. */
+				/* Stack the header so the action buttons don't orphan-wrap. */
 				header {
 					align-items: stretch;
 				}
-				button.export-btn {
+				.header-actions {
 					margin-left: 0;
+				}
+				/* bigger targets for a finger */
+				.swatch {
+					width: 2.25rem;
+					height: 2.25rem;
 				}
 			}
 		</style>
@@ -1326,6 +1586,8 @@
 						>
 							&larr;
 						</button>
+						<!-- Filled by renderThemeOptions(): saved themes, then the
+						     bundled ones; a built theme not saved yet leads the list. -->
 						<select
 							id="theme-select"
 							data-ref="themeSelect"
@@ -1346,7 +1608,7 @@
 							data-ref="flipToggle"
 							data-on="click:toggleFlip"
 							aria-pressed="false"
-							title="Swap primary and accent, as flipThemeSchema() does. Stays on while you browse themes."
+							title="Swap primary and accent, as flipThemeSchema() does. Stays on while you browse themes. A built theme swaps its two choices and is rebuilt instead."
 						>
 							&#8644; Flip
 						</button>
@@ -1374,14 +1636,49 @@
 							App screen
 						</button>
 					</div>
-					<button
-						class="export-btn"
-						type="button"
-						data-on="click:export"
-					>
-						Export to clipboard
-					</button>
+					<div class="header-actions">
+						<button
+							class="ghost-btn danger"
+							type="button"
+							data-ref="deleteBtn"
+							data-on="click:deleteSaved"
+							hidden
+						>
+							Delete
+						</button>
+						<button
+							class="ghost-btn"
+							type="button"
+							data-on="click:openSave"
+							title="Keep this theme in the Theme list, in this browser"
+						>
+							Save&hellip;
+						</button>
+						<button
+							class="export-btn"
+							type="button"
+							data-on="click:export"
+						>
+							Export to clipboard
+						</button>
+					</div>
 				</header>
+				<p class="link-note" data-ref="linkNote" hidden></p>
+
+				<button
+					class="controls-toggle"
+					type="button"
+					data-ref="buildToggle"
+					data-on="click:toggleBuild"
+					aria-expanded="false"
+					aria-controls="build"
+				>
+					<span class="arrow" data-ref="buildArrow" aria-hidden="true"
+						>&#9654;</span
+					>
+					Build a theme
+				</button>
+				<div id="build" class="collapsed" data-ref="buildSlot"></div>
 
 				<section id="preview" data-ref="preview">
 					<div class="preview-panel preview-light">
@@ -1419,8 +1716,217 @@
 					</div>
 				</section>
 
+				<dialog
+					class="save-dialog"
+					data-ref="saveDialog"
+					aria-labelledby="save-title"
+				>
+					<form data-on="submit:saveSubmit">
+						<h2 id="save-title">Save theme</h2>
+						<label for="save-name">Name</label>
+						<input
+							id="save-name"
+							type="text"
+							autocomplete="off"
+							spellcheck="false"
+							data-ref="saveName"
+							data-on="input:saveNameInput"
+						/>
+						<p class="save-hint" data-ref="saveHint" aria-live="polite"></p>
+						<div class="save-actions">
+							<button
+								class="ghost-btn"
+								type="button"
+								data-on="click:cancelSave"
+							>
+								Cancel
+							</button>
+							<button class="export-btn" type="submit">Save</button>
+						</div>
+					</form>
+				</dialog>
+
 				<div class="toast" data-ref="toast">Copied to clipboard!</div>
 			</div>
+		</template>
+
+		<!-- "Build a theme": three steps whose choices a whole theme is derived
+		     from (theme-preview-builder/src/recipe.ts). Cloned once. -->
+		<template id="tpl-build">
+			<section class="build" aria-label="Build a theme">
+				<p class="build-intro" data-ref="intro"></p>
+				<div class="build-step">
+					<h2 class="step-title">
+						<span class="step-num" aria-hidden="true">1</span>
+						Primary
+						<span class="step-value" data-ref="primaryName"></span>
+					</h2>
+					<!-- biome-ignore lint/a11y/useSemanticElements: a set of toggle buttons, the ARIA group pattern; a fieldset is for form controls -->
+					<div
+						class="swatch-row"
+						role="group"
+						aria-label="Primary colour"
+						data-ref="primaryFamilies"
+					></div>
+					<!-- biome-ignore lint/a11y/useSemanticElements: a set of toggle buttons, the ARIA group pattern; a fieldset is for form controls -->
+					<div
+						class="swatch-row shades"
+						role="group"
+						aria-label="Primary shade"
+						data-ref="primaryShades"
+					></div>
+				</div>
+				<div class="build-step">
+					<h2 class="step-title">
+						<span class="step-num" aria-hidden="true">2</span>
+						Accent
+						<span class="step-value" data-ref="accentName"></span>
+					</h2>
+					<div class="swatch-groups" data-ref="accentGroups"></div>
+					<!-- biome-ignore lint/a11y/useSemanticElements: a set of toggle buttons, the ARIA group pattern; a fieldset is for form controls -->
+					<div
+						class="swatch-row shades"
+						role="group"
+						aria-label="Accent shade"
+						data-ref="accentShades"
+					></div>
+				</div>
+				<div class="build-step">
+					<h2 class="step-title">
+						<span class="step-num" aria-hidden="true">3</span>
+						Surfaces
+						<span class="step-value" data-ref="neutralName"></span>
+					</h2>
+					<div class="swatch-groups">
+						<!-- biome-ignore lint/a11y/useSemanticElements: a set of toggle buttons, the ARIA group pattern; a fieldset is for form controls -->
+						<div
+							class="swatch-group"
+							role="group"
+							aria-label="Grey surfaces"
+						>
+							<span class="swatch-group-label">Grey</span>
+							<span class="swatch-row" data-ref="neutrals"></span>
+						</div>
+						<!-- biome-ignore lint/a11y/useSemanticElements: a set of toggle buttons, the ARIA group pattern; a fieldset is for form controls -->
+						<div
+							class="swatch-group"
+							role="group"
+							aria-label="Coloured surfaces"
+						>
+							<span class="swatch-group-label">Coloured</span>
+							<span class="swatch-row" data-ref="tints"></span>
+						</div>
+					</div>
+					<p class="surface-note" data-ref="surfaceNote" hidden></p>
+					<div class="page-options">
+						<span class="page-option">
+							<span class="option-label" id="page-label"
+								>Light page</span
+							>
+							<!-- biome-ignore lint/a11y/useSemanticElements: a segmented button control, the ARIA group pattern; a fieldset is for form controls -->
+							<span
+								class="segmented"
+								role="group"
+								aria-labelledby="page-label"
+								data-ref="pageOptions"
+							>
+								<button
+									class="segmented-btn"
+									type="button"
+									data-on="click:pickOption"
+									data-kind="page"
+									data-arg="white"
+									aria-pressed="false"
+								>
+									White
+								</button>
+								<button
+									class="segmented-btn"
+									type="button"
+									data-on="click:pickOption"
+									data-kind="page"
+									data-arg="tinted"
+									aria-pressed="false"
+								>
+									Tinted
+								</button>
+							</span>
+						</span>
+						<span class="page-option">
+							<span class="option-label" id="dark-label"
+								>Dark page</span
+							>
+							<!-- biome-ignore lint/a11y/useSemanticElements: a segmented button control, the ARIA group pattern; a fieldset is for form controls -->
+							<span
+								class="segmented"
+								role="group"
+								aria-labelledby="dark-label"
+								data-ref="darkOptions"
+							>
+								<button
+									class="segmented-btn"
+									type="button"
+									data-on="click:pickOption"
+									data-kind="dark"
+									data-arg="soft"
+									aria-pressed="false"
+								>
+									Soft
+								</button>
+								<button
+									class="segmented-btn"
+									type="button"
+									data-on="click:pickOption"
+									data-kind="dark"
+									data-arg="deep"
+									aria-pressed="false"
+								>
+									Deep
+								</button>
+								<!-- only under coloured surfaces: the colour's own dark end -->
+								<button
+									class="segmented-btn"
+									type="button"
+									data-on="click:pickOption"
+									data-kind="dark"
+									data-arg="coloured"
+									data-ref="darkColoured"
+									aria-pressed="false"
+									hidden
+								>
+									Coloured
+								</button>
+							</span>
+						</span>
+					</div>
+				</div>
+				<ul class="build-notes" data-ref="notes" hidden></ul>
+			</section>
+		</template>
+
+		<!-- One colour a build step offers. `data-kind` says which choice it
+		     sets, `data-arg` the family or shade. -->
+		<template id="tpl-swatch">
+			<button
+				class="swatch"
+				type="button"
+				data-on="click:pickOption"
+				aria-pressed="false"
+			></button>
+		</template>
+
+		<!-- Accents sharing one relationship to the primary (Opposite, Apart, …). -->
+		<template id="tpl-accent-group">
+			<!-- biome-ignore lint/a11y/useSemanticElements: a set of toggle buttons, the ARIA group pattern; a fieldset is for form controls -->
+			<div class="swatch-group" role="group">
+				<span class="swatch-group-label" data-ref="label"></span>
+				<span class="swatch-row" data-ref="swatches"></span>
+			</div>
+		</template>
+
+		<!-- One line under the build steps: a collision the recipe could not avoid. -->
+		<template id="tpl-build-note">
+			<li></li>
 		</template>
 
 		<!-- Preview layout 1: the swatch/token reference grid. Cloned into both
@@ -1901,8 +2407,11 @@
 
 		<script type="module">
 			import {
+				accentOptions,
 				buildAlphaValue,
 				buildHexToNameMap,
+				buildRecipeTheme,
+				CHROMATIC_FAMILIES,
 				colors,
 				createView,
 				delegate,
@@ -1912,16 +2421,25 @@
 				generateCssTokens,
 				hexForSelection,
 				mount,
+				NEUTRAL_FAMILIES,
 				observable,
 				palette,
 				parseAlphaValue,
 				reactTo,
+				recipeFromParams,
+				recipeFromTheme,
+				recipeToParams,
 				refs,
 				selectionForHex,
+				suggestRecipeName,
+				textGrey,
 				themes,
 				themeToTypeScript,
 				toCssString,
-			} from "./dist/bundle.js?v=ec2e363c";
+				withAccentFamily,
+				withNeutralFamily,
+				withPrimaryFamily,
+			} from "./dist/bundle.js?v=5d5fd266";
 
 			// ── constants ──────────────────────────────────────────────
 
@@ -2014,20 +2532,11 @@
 				},
 			};
 
-			// ── state (page-lifetime observables) ───────────────────────
+			// ── bundled themes ──────────────────────────────────────────
 
 			const themeNames = Object.keys(themes.bundledThemes).sort();
-
-			/** Build a normalized, editable clone of a bundled theme, flipped
-			 *  (primary and accent swapped) when asked. */
-			function buildSchema(name, flip = false) {
-				const source = themes.bundledThemes[name];
-				const raw = flip
-					? flipThemeSchema(source)
-					: structuredClone(source);
-				if (!raw.dark) raw.dark = structuredClone(raw.light);
-				return normalizeSchema(raw);
-			}
+			const kebab = (name) => name.replace(/([A-Z])/g, "-$1").toLowerCase();
+			const themeBySlug = new Map(themeNames.map((n) => [kebab(n), n]));
 
 			/**
 			 * Normalize single-color shapes so the fixed control paths
@@ -2053,88 +2562,280 @@
 				return schema;
 			}
 
-			// ── URL hash: `#theme=cyan-violet&view=swatches&flip=1` ────
-			// The picked theme, the view and the flip live in the hash, so a URL
-			// opens the same setup and Back steps through what was looked at.
+			// ── saved themes ────────────────────────────────────────────
+			// "Save" keeps a theme in this browser's localStorage and lists it
+			// in the Theme picker. An entry is `{ name, schema, recipe? }`: the
+			// schema as it was on screen and, for a theme that came straight
+			// from the build steps, the recipe (as URL parameters) behind it.
+
+			const STORAGE_KEY = "dt-theme-preview:saved-themes";
+
+			/** A name is a slug: it sits in the URL and suits a theme file. */
+			const slugify = (text) =>
+				text
+					.toLowerCase()
+					.replace(/[^a-z0-9]+/g, "-")
+					.replace(/^-+|-+$/g, "")
+					.slice(0, 48);
+
+			/** A recipe as one string (its URL parameters): equal recipes, equal keys. */
+			const recipeKey = (recipe) =>
+				new URLSearchParams(recipeToParams(recipe)).toString();
+
+			/** Whether a stored entry can be shown: a slug for a name, and a
+			 *  schema that generates in both modes (one that does not would
+			 *  break the page when picked). */
+			function isUsableEntry(entry) {
+				try {
+					if (!entry.name || slugify(String(entry.name)) !== entry.name)
+						return false;
+					generateCssTokens(entry.schema.light, PREFIX, "light");
+					generateCssTokens(entry.schema.dark, PREFIX, "dark");
+					return true;
+				} catch {
+					return false;
+				}
+			}
+
+			function readSaved() {
+				try {
+					const list = JSON.parse(
+						localStorage.getItem(STORAGE_KEY) ?? "[]",
+					);
+					if (!Array.isArray(list)) return [];
+					return list
+						.filter(isUsableEntry)
+						.sort((a, b) => a.name.localeCompare(b.name));
+				} catch {
+					return [];
+				}
+			}
+
+			const saved = observable(readSaved());
+			const findSaved = (name) => saved.get().find((e) => e.name === name);
+
+			/** Replace the saved list. False when the browser will not store it. */
+			function writeSaved(list) {
+				try {
+					localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+				} catch {
+					return false;
+				}
+				saved.set(list);
+				return true;
+			}
+
+			// ── what is on screen ───────────────────────────────────────
+			// `source` says what the working schema was built from:
+			//   { kind: "bundled", name }          a bundled theme
+			//   { kind: "recipe", recipe, label }  the build steps' choices;
+			//                                      `label` is its saved name or
+			//                                      the `name` of a link, or null
+			//   { kind: "saved", name }            a saved theme with no recipe
+			//                                      behind it (hand edits, a flip)
+
+			const bundled = (name) => ({ kind: "bundled", name });
+
+			/** The source a saved entry opens as: its recipe, when it has one. */
+			function sourceOfEntry(entry) {
+				const recipe = entry.recipe
+					? recipeFromParams(new URLSearchParams(entry.recipe))
+					: null;
+				return recipe
+					? { kind: "recipe", recipe, label: entry.name }
+					: { kind: "saved", name: entry.name };
+			}
+
+			function sourceParams(src) {
+				if (src.kind === "bundled") return [["theme", kebab(src.name)]];
+				if (src.kind === "saved") return [["saved", src.name]];
+				return [
+					...recipeToParams(src.recipe),
+					...(src.label ? [["name", src.label]] : []),
+				];
+			}
+			const sourceKey = (src) =>
+				new URLSearchParams(sourceParams(src)).toString();
+
+			/** What a source is called: in the title, the picker, the save dialog. */
+			function sourceName(src) {
+				if (src.kind === "bundled") return kebab(src.name);
+				if (src.kind === "saved") return src.name;
+				return src.label ?? suggestRecipeName(src.recipe);
+			}
+
+			/** The schema a source gives before any edit, normalized and
+			 *  editable, flipped (primary and accent swapped) when asked. Null
+			 *  for a saved theme that is no longer stored. */
+			function baseSchema(src, flip = false) {
+				const origin =
+					src.kind === "bundled"
+						? themes.bundledThemes[src.name]
+						: src.kind === "recipe"
+							? buildRecipeTheme(src.recipe).theme
+							: findSaved(src.name)?.schema;
+				if (!origin) return null;
+				const raw = flip
+					? flipThemeSchema(origin)
+					: structuredClone(origin);
+				if (!raw.dark) raw.dark = structuredClone(raw.light);
+				return normalizeSchema(raw);
+			}
+
+			// ── URL hash ────────────────────────────────────────────────
+			// What is shown lives in the hash, so a URL opens the same setup and
+			// Back steps through what was looked at:
+			//   #theme=cyan-violet&view=swatches&flip=1         a bundled theme
+			//   #primary=blue-600&accent=amber-500&neutral=slate&page=white
+			//    &dark=soft&name=my-theme&view=swatches         a built theme: the
+			//                                                   whole recipe, so the
+			//                                                   link works anywhere
+			//   #saved=my-theme&view=swatches                   a saved theme with
+			//                                                   no recipe: this
+			//                                                   browser only
 			// Color edits are not in it: loading a theme (from the hash too)
 			// discards them.
 
-			const kebab = (name) => name.replace(/([A-Z])/g, "-$1").toLowerCase();
-			const themeBySlug = new Map(themeNames.map((n) => [kebab(n), n]));
 			const BASE_TITLE = document.title;
 
 			const VIEWS = ["swatches", "appscreen"];
 
-			function hashFor({ name, view, flip }) {
-				return `#theme=${kebab(name)}&view=${view}${flip ? "&flip=1" : ""}`;
+			function hashFor({ source, view, flip }) {
+				const params = new URLSearchParams([
+					...sourceParams(source),
+					["view", view],
+					...(flip ? [["flip", "1"]] : []),
+				]);
+				return `#${params}`;
 			}
 
-			/** Theme, view and flip from a hash. An unknown or missing theme reads
-			 *  as `fallback`, a missing view as swatches; a bare `flip` is on. */
+			/** The source a hash names, or null: a recipe (it needs a valid
+			 *  `primary`), else a saved theme this browser has, else a bundled
+			 *  theme. */
+			function sourceFromParams(p) {
+				const recipe = recipeFromParams(p);
+				if (recipe) {
+					const label = slugify(p.get("name") ?? "") || null;
+					return { kind: "recipe", recipe, label };
+				}
+				const entry = findSaved(p.get("saved") ?? "");
+				if (entry) return sourceOfEntry(entry);
+				const slug = p.get("theme") ?? "";
+				const name =
+					themeBySlug.get(slug) ?? (themeNames.includes(slug) ? slug : null);
+				return name ? bundled(name) : null;
+			}
+
+			/** Source, view and flip from a hash. An unknown or missing source
+			 *  reads as `fallback`, a missing view as swatches; a bare `flip`
+			 *  is on. */
 			function parseHash(hash, fallback) {
 				const p = new URLSearchParams(hash.replace(/^#/, ""));
-				const slug = p.get("theme") ?? "";
 				const view = p.get("view");
 				const f = p.get("flip");
 				return {
-					name:
-						themeBySlug.get(slug) ??
-						(themeNames.includes(slug) ? slug : fallback),
+					source: sourceFromParams(p) ?? fallback,
 					view: VIEWS.includes(view) ? view : VIEWS[0],
 					flip: f !== null && f !== "0" && f !== "false",
 				};
 			}
 
-			const initial = parseHash(location.hash, themeNames[0]);
-			const themeName = observable(initial.name);
-			const schema = observable(buildSchema(initial.name, initial.flip));
+			// ── state (page-lifetime observables) ───────────────────────
+
+			const initial = parseHash(location.hash, bundled(themeNames[0]));
+			const source = observable(initial.source);
+			const schema = observable(baseSchema(initial.source, initial.flip));
 			const layout = observable(initial.view); // one of VIEWS
 			const controlsOpen = observable(false);
+			const buildOpen = observable(false);
 			// Sticky across theme changes, so one can browse every theme flipped.
 			const flipped = observable(initial.flip);
+			// Where to go back to when the saved theme on screen is deleted.
+			let lastBundled =
+				initial.source.kind === "bundled"
+					? initial.source.name
+					: themeNames[0];
 
-			function loadTheme(name) {
-				themeName.set(name);
-				schema.set(buildSchema(name, flipped.get()));
+			/** Show another source, unedited. */
+			function setSource(src) {
+				const next = baseSchema(src, flipped.get());
+				if (!next) return;
+				if (src.kind === "bundled") lastBundled = src.name;
+				source.set(src);
+				schema.set(next);
 			}
 
-			/** True while the working schema is exactly what the theme picker and
-			 *  the flip toggle built, i.e. no color control has changed it. */
+			/** True while the working schema is exactly what the source and the
+			 *  flip toggle built, i.e. no color control has changed it. */
 			function isPristine() {
+				const base = baseSchema(source.get(), flipped.get());
 				return (
-					JSON.stringify(schema.get()) ===
-					JSON.stringify(buildSchema(themeName.get(), flipped.get()))
+					!!base && JSON.stringify(schema.get()) === JSON.stringify(base)
 				);
 			}
 
 			/**
-			 * Turn the flip on or off. An unedited theme is rebuilt from the
-			 * bundled one, so turning the flip off restores it exactly (a flip
+			 * Turn the flip on or off. An unedited theme is rebuilt from its
+			 * source, so turning the flip off restores it exactly (a flip
 			 * sets `ring` from the primary, so a second flip would not bring
 			 * back a ring authored in another shade). An edited one is flipped
 			 * as it stands, which keeps the edits.
 			 */
-			function toggleFlip() {
+			function setFlip(on) {
+				if (on === flipped.get()) return;
 				const pristine = isPristine();
-				flipped.update((v) => !v);
+				flipped.set(on);
 				schema.set(
 					pristine
-						? buildSchema(themeName.get(), flipped.get())
+						? baseSchema(source.get(), on)
 						: normalizeSchema(flipThemeSchema(schema.get())),
 				);
 			}
 
+			const swapped = (recipe) => ({
+				...recipe,
+				primary: recipe.accent,
+				accent: recipe.primary,
+			});
+
+			/**
+			 * The Flip button. An unedited built theme has a better flip than a
+			 * swap of values: its two choices change places and the theme is
+			 * rebuilt, so labels and dark shades are right for the new roles.
+			 * Everything else latches the flip, as before.
+			 */
+			function toggleFlip() {
+				const src = source.get();
+				if (src.kind === "recipe" && !flipped.get() && isPristine()) {
+					setSource({
+						kind: "recipe",
+						recipe: swapped(src.recipe),
+						label: null,
+					});
+					return;
+				}
+				setFlip(!flipped.get());
+			}
+
+			/** The build steps take over: the whole theme is rebuilt from the
+			 *  choices, which drops hand edits and the flip (the steps already
+			 *  show the flipped roles). */
+			function applyRecipe(recipe) {
+				flipped.set(false);
+				setSource({ kind: "recipe", recipe, label: null });
+			}
+
 			/** Follow the hash (Back / Forward, an edited or pasted URL). Only
-			 *  what differs is applied: a flip alone goes through toggleFlip, so
+			 *  what differs is applied: a flip alone goes through setFlip, so
 			 *  it keeps edits the way the button does, and a view change alone
 			 *  leaves the schema be. */
 			function applyHash() {
-				const next = parseHash(location.hash, themeName.get());
-				if (next.name !== themeName.get()) {
+				const next = parseHash(location.hash, source.get());
+				if (sourceKey(next.source) !== sourceKey(source.get())) {
 					flipped.set(next.flip);
-					loadTheme(next.name);
-				} else if (next.flip !== flipped.get()) {
-					toggleFlip();
+					setSource(next.source);
+				} else {
+					setFlip(next.flip);
 				}
 				layout.set(next.view);
 				// Rewrite a hand-typed or unknown hash to what is shown, in place.
@@ -2147,15 +2848,55 @@
 			// microtask, after applyHash has set the hash it follows, so a hash
 			// change never pushes an entry of its own.) The title names the theme,
 			// so Back's long-press menu lists them.
-			reactTo([themeName, flipped, layout], () => {
-				const name = themeName.get();
+			reactTo([source, flipped, layout], () => {
+				const src = source.get();
 				const flip = flipped.get();
-				const hash = hashFor({ name, view: layout.get(), flip });
+				const hash = hashFor({ source: src, view: layout.get(), flip });
 				if (location.hash !== hash) history.pushState(null, "", hash);
-				document.title = `${kebab(name)}${flip ? " (flipped)" : ""} · ${BASE_TITLE}`;
+				document.title = `${sourceName(src)}${flip ? " (flipped)" : ""} · ${BASE_TITLE}`;
 			});
 			addEventListener("popstate", applyHash);
 			addEventListener("hashchange", applyHash);
+
+			// Another tab saved or deleted a theme: follow it. A saved theme on
+			// screen that is gone has nothing behind it any more.
+			addEventListener("storage", (e) => {
+				if (e.key !== STORAGE_KEY) return;
+				saved.set(readSaved());
+				const src = source.get();
+				if (src.kind === "saved" && !findSaved(src.name)) {
+					setSource(bundled(lastBundled));
+				}
+			});
+
+			// What the build steps show: the recipe behind a built theme, or for
+			// any other theme the choices nearest to what is painted (null when
+			// its colours are not palette steps on a grey ladder). `built` says
+			// the theme on screen is the recipe's own; only then do the recipe's
+			// findings describe it.
+			const buildState = observable({
+				key: null,
+				recipe: null,
+				built: false,
+				findings: [],
+			});
+			reactTo([source, schema, flipped], () => {
+				const src = source.get();
+				const built = src.kind === "recipe";
+				const recipe = built
+					? flipped.get()
+						? swapped(src.recipe)
+						: src.recipe
+					: recipeFromTheme(schema.get());
+				const findings =
+					built && !flipped.get()
+						? buildRecipeTheme(src.recipe).findings
+						: [];
+				const key = `${built}|${findings.length}|${recipe ? recipeKey(recipe) : ""}`;
+				if (key !== buildState.get().key) {
+					buildState.set({ key, recipe, built, findings });
+				}
+			});
 
 			// ── schema read/write helpers ───────────────────────────────
 
@@ -2494,6 +3235,253 @@
 				);
 			}
 
+			const BUILD_INTRO = {
+				built: "Everything else follows from these three choices: text, semantic colours, borders and the whole dark mode.",
+				derived:
+					"The choices nearest to the theme on screen. Pick a primary to start a new theme from it, or change the accent or the surfaces: either way the whole theme is rebuilt by the builder's rules.",
+				none: "This theme uses colours the steps cannot express. Pick a primary to start a new theme.",
+			};
+
+			/** The three build steps. Data DOWN via `state` ({ recipe, built,
+			 *  findings }); a new recipe UP via `onRecipe`. */
+			function createBuildPanel({ state, onRecipe }) {
+				return createView((track) => {
+					const el = fromTemplate("tpl-build");
+					const r = refs(el);
+
+					const addSwatch = (slot, kind, arg) => {
+						const b = fromTemplate("tpl-swatch");
+						b.dataset.kind = kind;
+						b.dataset.arg = String(arg);
+						slot.appendChild(b);
+						return b;
+					};
+					const paint = (b, hex, label, pressed) => {
+						b.style.background = hex;
+						b.title = label;
+						b.setAttribute("aria-label", label);
+						b.setAttribute("aria-pressed", String(pressed));
+					};
+					const press = (group, value, enabled) => {
+						for (const b of group.querySelectorAll("button")) {
+							b.setAttribute(
+								"aria-pressed",
+								String(b.dataset.arg === value),
+							);
+							b.disabled = !enabled;
+						}
+					};
+
+					// The fixed rows: every family as a primary (colours, then
+					// greys), the shades of the two picked families, and every
+					// family again as the surfaces (greys, then colours).
+					const primaries = [
+						...CHROMATIC_FAMILIES,
+						...NEUTRAL_FAMILIES,
+					].map((f) => addSwatch(r.primaryFamilies, "primary", f));
+					primaries[CHROMATIC_FAMILIES.length].classList.add(
+						"first-neutral",
+					);
+					const primaryShades = SHADES.map((s) =>
+						addSwatch(r.primaryShades, "primaryShade", s),
+					);
+					const accentShades = SHADES.map((s) =>
+						addSwatch(r.accentShades, "accentShade", s),
+					);
+					const neutrals = NEUTRAL_FAMILIES.map((f) =>
+						addSwatch(r.neutrals, "neutral", f),
+					);
+					const tints = CHROMATIC_FAMILIES.map((f) =>
+						addSwatch(r.tints, "neutral", f),
+					);
+
+					/** One brand colour's shade row; hidden until there is a recipe. */
+					const paintShades = (row, swatches, color) => {
+						row.hidden = !color;
+						if (!color) return;
+						for (const b of swatches) {
+							const shade = Number(b.dataset.arg);
+							paint(
+								b,
+								colors[color.family][shade],
+								`${color.family}-${shade}`,
+								color.shade === shade,
+							);
+						}
+					};
+
+					track(
+						delegate(el, {
+							pickOption: (_e, t) => {
+								const { recipe, built } = state.get();
+								const { kind, arg } = t.dataset;
+								// A primary starts a recipe: from another theme the
+								// other steps take their defaults for it, in a built
+								// theme the choices already made stay. Every other
+								// step needs a recipe to change.
+								if (kind === "primary") {
+									onRecipe(withPrimaryFamily(built ? recipe : null, arg));
+								} else if (!recipe) {
+									return;
+								} else if (kind === "primaryShade") {
+									onRecipe({
+										...recipe,
+										primary: {
+											...recipe.primary,
+											shade: Number(arg),
+										},
+									});
+								} else if (kind === "accent") {
+									onRecipe(withAccentFamily(recipe, arg));
+								} else if (kind === "accentShade") {
+									onRecipe({
+										...recipe,
+										accent: {
+											...recipe.accent,
+											shade: Number(arg),
+										},
+									});
+								} else if (kind === "neutral") {
+									onRecipe(withNeutralFamily(recipe, arg));
+								} else {
+									// page, dark: the choice is its own key
+									onRecipe({ ...recipe, [kind]: arg });
+								}
+							},
+						}),
+					);
+
+					track(
+						state.subscribe(({ recipe, built, findings }) => {
+							r.intro.textContent = built
+								? BUILD_INTRO.built
+								: recipe
+									? BUILD_INTRO.derived
+									: BUILD_INTRO.none;
+
+							// 1. primary: each swatch is the colour a click gives
+							for (const b of primaries) {
+								const family = b.dataset.arg;
+								const { shade } = withPrimaryFamily(
+									built ? recipe : null,
+									family,
+								).primary;
+								paint(
+									b,
+									colors[family][shade],
+									family,
+									recipe?.primary.family === family,
+								);
+							}
+							r.primaryName.textContent = recipe
+								? `${recipe.primary.family}-${recipe.primary.shade}`
+								: "";
+							paintShades(
+								r.primaryShades,
+								primaryShades,
+								recipe?.primary,
+							);
+
+							// 2. accent: every family, grouped by hue distance from
+							// the primary. Rebuilt on each change (the groups follow
+							// the primary), so keep keyboard focus on the family.
+							const focused = r.accentGroups.contains(
+								document.activeElement,
+							)
+								? document.activeElement.dataset.arg
+								: null;
+							r.accentGroups.replaceChildren();
+							for (const group of recipe ? accentOptions(recipe) : []) {
+								const g = fromTemplate("tpl-accent-group");
+								const gr = refs(g);
+								g.setAttribute("aria-label", `${group.label} accents`);
+								gr.label.textContent = group.label;
+								for (const option of group.options) {
+									const b = addSwatch(
+										gr.swatches,
+										"accent",
+										option.family,
+									);
+									const { shade } = withAccentFamily(
+										recipe,
+										option.family,
+									).accent;
+									paint(
+										b,
+										colors[option.family][shade],
+										option.reason
+											? `${option.family}: ${option.reason}`
+											: option.family,
+										recipe.accent.family === option.family,
+									);
+									b.disabled = option.status === "blocked";
+									b.classList.toggle(
+										"caution",
+										option.status === "caution",
+									);
+								}
+								r.accentGroups.appendChild(g);
+							}
+							if (focused) {
+								r.accentGroups
+									.querySelector(`[data-arg="${focused}"]`)
+									?.focus();
+							}
+							r.accentName.textContent = recipe
+								? `${recipe.accent.family}-${recipe.accent.shade}`
+								: "pick a primary first";
+							paintShades(
+								r.accentShades,
+								accentShades,
+								recipe?.accent,
+							);
+
+							// 3. surfaces: a grey (shown at its middle step) or a
+							// colour (shown as the tint it gives), and the two page
+							// options
+							for (const [swatches, shade] of [
+								[neutrals, 500],
+								[tints, 300],
+							]) {
+								for (const b of swatches) {
+									const family = b.dataset.arg;
+									paint(
+										b,
+										colors[family][shade],
+										family,
+										recipe?.neutral === family,
+									);
+									b.disabled = !recipe;
+								}
+							}
+							r.neutralName.textContent = recipe?.neutral ?? "";
+							const tinted =
+								!!recipe && !NEUTRAL_FAMILIES.includes(recipe.neutral);
+							r.surfaceNote.hidden = !tinted;
+							r.surfaceNote.textContent = tinted
+								? `Text, and the Soft and Deep dark pages, are drawn in ${textGrey(recipe.neutral)}: the grey nearest ${recipe.neutral}.`
+								: "";
+							press(r.pageOptions, recipe?.page, !!recipe);
+							press(r.darkOptions, recipe?.dark, !!recipe);
+							// a coloured dark page exists only under a colour
+							r.darkColoured.hidden = !tinted;
+
+							// what the recipe could not keep apart
+							r.notes.replaceChildren(
+								...findings.map((finding) => {
+									const li = fromTemplate("tpl-build-note");
+									li.textContent = finding.message;
+									return li;
+								}),
+							);
+							r.notes.hidden = !findings.length;
+						}),
+					);
+
+					return { el };
+				});
+			}
+
 			// ── the app view ────────────────────────────────────────────
 
 			// The token <style> targets live in <head> (page-lifetime).
@@ -2504,10 +3492,43 @@
 				const el = fromTemplate("tpl-app");
 				const r = refs(el);
 
-				// Populate the theme picker (camelCase → kebab-case display).
-				for (const name of themeNames) {
-					addOption(r.themeSelect, name, kebab(name));
-				}
+				// The theme picker lists saved themes, then the bundled ones
+				// (camelCase → kebab-case display). Its values: `s:<name>` for a
+				// saved theme, `b:<name>` for a bundled one, and UNSAVED for a
+				// built theme that is not in the list yet.
+				const UNSAVED = "";
+				const pickerValue = (src) => {
+					if (src.kind === "bundled") return `b:${src.name}`;
+					if (src.kind === "saved") return `s:${src.name}`;
+					// a built theme is "saved" while its recipe is still the one
+					// stored under its label
+					const entry = src.label ? findSaved(src.label) : null;
+					return entry?.recipe === recipeKey(src.recipe)
+						? `s:${entry.name}`
+						: UNSAVED;
+				};
+				const pickerValues = () => [
+					...saved.get().map((e) => `s:${e.name}`),
+					...themeNames.map((n) => `b:${n}`),
+				];
+				const addGroup = (label) => {
+					const g = document.createElement("optgroup");
+					g.label = label;
+					r.themeSelect.appendChild(g);
+					return g;
+				};
+				const pick = (value) => {
+					const name = value.slice(2);
+					if (value.startsWith("b:")) setSource(bundled(name));
+					const entry = value.startsWith("s:") ? findSaved(name) : null;
+					if (entry) setSource(sourceOfEntry(entry));
+				};
+
+				// The three build steps.
+				mount(track, r.buildSlot, createBuildPanel, {
+					state: buildState,
+					onRecipe: applyRecipe,
+				});
 
 				// Build both control columns.
 				buildControls(track, r.controlsLight, "light");
@@ -2524,11 +3545,31 @@
 					);
 				};
 
+				// Previous / next walk the picker's list; from a built theme that
+				// is not in it, they enter the list at its start or its end.
 				const cycle = (delta) => {
-					const i = themeNames.indexOf(themeName.get());
-					const n =
-						(i + delta + themeNames.length) % themeNames.length;
-					loadTheme(themeNames[n]);
+					const values = pickerValues();
+					const i = values.indexOf(pickerValue(source.get()));
+					const from = i === -1 && delta < 0 ? 0 : i;
+					pick(values[(from + delta + values.length) % values.length]);
+				};
+
+				/** The name the save dialog would store, and what saving does. */
+				const describeSave = () => {
+					const typed = r.saveName.value;
+					const name = slugify(typed);
+					if (!name) {
+						r.saveHint.textContent =
+							"Give it a name: letters, digits and dashes.";
+						return;
+					}
+					r.saveHint.textContent = `${
+						name === typed ? "" : `Saved as "${name}". `
+					}${
+						findSaved(name)
+							? "Replaces the saved theme of that name."
+							: "Kept in this browser and listed under My themes."
+					}`;
 				};
 
 				// One delegated listener set for the whole shell. (Control-row
@@ -2537,22 +3578,115 @@
 					delegate(el, {
 						prev: () => cycle(-1),
 						next: () => cycle(1),
-						pickTheme: (_e, t) => loadTheme(t.value),
+						pickTheme: (_e, t) => pick(t.value),
 						toggleFlip,
 						setLayout: (_e, t) => layout.set(t.dataset.arg),
 						toggleControls: () => controlsOpen.update((v) => !v),
+						toggleBuild: () => buildOpen.update((v) => !v),
+						openSave: () => {
+							const src = source.get();
+							// a bundled theme is saved as a copy under a new name
+							r.saveName.value =
+								src.kind === "bundled"
+									? `my-${sourceName(src)}`
+									: sourceName(src);
+							describeSave();
+							r.saveDialog.showModal();
+							r.saveName.select();
+						},
+						saveNameInput: describeSave,
+						cancelSave: () => r.saveDialog.close(),
+						saveSubmit: (e) => {
+							e.preventDefault();
+							const name = slugify(r.saveName.value);
+							if (!name) {
+								describeSave();
+								return;
+							}
+							const src = source.get();
+							// Straight from the build steps: the recipe is kept
+							// too, so the theme stays a link that opens anywhere.
+							const recipe =
+								src.kind === "recipe" && !flipped.get() && isPristine()
+									? src.recipe
+									: null;
+							const entry = {
+								name,
+								schema: structuredClone(schema.get()),
+								...(recipe ? { recipe: recipeKey(recipe) } : {}),
+							};
+							const list = [
+								...saved.get().filter((x) => x.name !== name),
+								entry,
+							].sort((a, b) => a.name.localeCompare(b.name));
+							if (!writeSaved(list)) {
+								r.saveHint.textContent =
+									"Could not save: this browser's storage is unavailable.";
+								return;
+							}
+							r.saveDialog.close();
+							// What is on screen is now that saved theme. The schema
+							// stays as it is: a flip or an edit is part of what was
+							// stored.
+							if (recipe) {
+								source.set({ kind: "recipe", recipe, label: name });
+							} else {
+								flipped.set(false);
+								source.set({ kind: "saved", name });
+							}
+							showToast(`Saved as ${name}`);
+						},
+						deleteSaved: () => {
+							const src = source.get();
+							const value = pickerValue(src);
+							if (!value.startsWith("s:")) return;
+							const name = value.slice(2);
+							if (
+								!confirm(
+									`Delete the saved theme "${name}"? This cannot be undone.`,
+								)
+							) {
+								return;
+							}
+							if (
+								!writeSaved(saved.get().filter((x) => x.name !== name))
+							) {
+								showToast("Could not delete");
+								return;
+							}
+							// A built theme stays on screen, unsaved again. One
+							// without a recipe has nothing behind it any more.
+							if (src.kind === "recipe") {
+								source.set({ ...src, label: null });
+							} else {
+								setSource(bundled(lastBundled));
+							}
+							showToast(`Deleted ${name}`);
+						},
 						export: async () => {
+							const src = source.get();
 							let ts;
 							try {
-								// An unedited flip exports as the derived file a
-								// bundled flip is written as, not as a copy of
-								// the source theme's values.
+								// An unedited flip of a bundled theme exports as
+								// the derived file a bundled flip is written as,
+								// not as a copy of the source theme's values. A
+								// built theme names a shared hex by its own
+								// families (`neutral-50`, not `zinc-50`).
 								ts =
-									flipped.get() && isPristine()
-										? flippedThemeToTypeScript(themeName.get())
+									src.kind === "bundled" &&
+									flipped.get() &&
+									isPristine()
+										? flippedThemeToTypeScript(src.name)
 										: themeToTypeScript(
 												schema.get(),
-												hexToName,
+												src.kind === "recipe"
+													? buildHexToNameMap(palette, [
+															textGrey(src.recipe.neutral),
+															src.recipe.neutral,
+															src.recipe.primary.family,
+															src.recipe.accent.family,
+														])
+													: hexToName,
 											);
 							} catch {
 								showToast("Export failed");
@@ -2617,10 +3751,48 @@
 					}),
 				);
 
-				// Reflect the current theme name in the picker.
+				// The picker: rebuilt when the saved list changes, and it reflects
+				// what is on screen. A built theme that is not saved leads the
+				// list under its own name; saving it moves it into "My themes".
 				track(
-					themeName.subscribe((name) => {
-						r.themeSelect.value = name;
+					reactTo([source, saved], () => {
+						const src = source.get();
+						const value = pickerValue(src);
+						r.themeSelect.replaceChildren();
+						if (value === UNSAVED) {
+							addOption(
+								r.themeSelect,
+								UNSAVED,
+								`${sourceName(src)} (not saved)`,
+							);
+						}
+						if (saved.get().length) {
+							const group = addGroup("My themes");
+							for (const entry of saved.get()) {
+								addOption(group, `s:${entry.name}`, entry.name);
+							}
+						}
+						const group = addGroup("Bundled themes");
+						for (const name of themeNames) {
+							addOption(group, `b:${name}`, kebab(name));
+						}
+						r.themeSelect.value = value;
+						// only a saved theme can be deleted
+						r.deleteBtn.hidden = !value.startsWith("s:");
+					}),
+				);
+
+				// Say what the link in the address bar does not carry.
+				track(
+					reactTo([source, schema, flipped], () => {
+						const note =
+							source.get().kind === "saved"
+								? "This theme is saved in this browser only: the link does not open it anywhere else."
+								: isPristine()
+									? ""
+									: "Colour edits are not in the link. Save the theme to keep them.";
+						r.linkNote.textContent = note;
+						r.linkNote.hidden = !note;
 					}),
 				);
 
@@ -2639,6 +3811,15 @@
 					}),
 				);
 
+				// Collapsible build steps.
+				track(
+					buildOpen.subscribe((open) => {
+						r.buildSlot.classList.toggle("collapsed", !open);
+						r.buildArrow.classList.toggle("open", open);
+						r.buildToggle.setAttribute("aria-expanded", String(open));
+					}),
+				);
+
 				return { el };
 			});
 
@@ -2648,10 +3829,13 @@
 			Object.assign(globalThis, {
 				app,
 				schema,
-				themeName,
+				source,
+				saved,
 				layout,
 				flipped,
-				loadTheme,
+				setSource,
+				loadTheme: (name) => setSource(bundled(name)),
+				applyRecipe,
 				toggleFlip,
 			});
 		</script>

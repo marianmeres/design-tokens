@@ -419,14 +419,14 @@ function hslToRgb(h, s, l) {
   const x = c * (1 - Math.abs(h / 60 % 2 - 1));
   const m = l - c / 2;
   const seg = Math.floor(h / 60) % 6;
-  const rgb = seg === 0 ? [c, x, 0] : seg === 1 ? [x, c, 0] : seg === 2 ? [0, c, x] : seg === 3 ? [0, x, c] : seg === 4 ? [x, 0, c] : [c, 0, x];
-  return [rgb[0] + m, rgb[1] + m, rgb[2] + m];
+  const rgb2 = seg === 0 ? [c, x, 0] : seg === 1 ? [x, c, 0] : seg === 2 ? [0, c, x] : seg === 3 ? [0, x, c] : seg === 4 ? [x, 0, c] : [c, 0, x];
+  return [rgb2[0] + m, rgb2[1] + m, rgb2[2] + m];
 }
 function parseColor(value) {
   const input = value.trim();
   if (!input) return null;
-  const named = NAMED[input.toLowerCase()];
-  if (named) return parseColor(named);
+  const named2 = NAMED[input.toLowerCase()];
+  if (named2) return parseColor(named2);
   if (input.startsWith("#")) {
     let hex = input.slice(1);
     if (!/^[0-9a-fA-F]+$/.test(hex)) return null;
@@ -853,8 +853,8 @@ function generateCssTokens(schema, prefix, options = {}) {
   const intentStrategy = { kind: "contrast", mode };
   for (const [key, pair] of Object.entries(schema.colors.intent)) {
     assertColorPair(pair, `colors.intent.${key}`);
-    const filled = deriveStates ? fillPairStates(pair, p, key, intentStrategy) : pair;
-    generatePairedColorTokens(tokens, key, filled, p);
+    const filled2 = deriveStates ? fillPairStates(pair, p, key, intentStrategy) : pair;
+    generatePairedColorTokens(tokens, key, filled2, p);
   }
   const contrastMix = mode === "light" ? "black" : "white";
   for (const key of Object.keys(schema.colors.intent)) {
@@ -872,8 +872,8 @@ function generateCssTokens(schema, prefix, options = {}) {
     if (derive && (pair.hover === void 0 || pair.active === void 0)) {
       referencesForeground = true;
     }
-    const filled = derive ? fillPairStates(pair, p, key, roleStrategy) : pair;
-    generatePairedColorTokens(tokens, key, filled, p);
+    const filled2 = derive ? fillPairStates(pair, p, key, roleStrategy) : pair;
+    generatePairedColorTokens(tokens, key, filled2, p);
   }
   for (const [key, color] of Object.entries(schema.colors.role.single)) {
     assertSingleColor(color, `colors.role.single.${key}`);
@@ -8749,6 +8749,626 @@ function getBundledTheme(name) {
   return bundledThemes[name];
 }
 
+// theme-preview-builder/src/recipe.ts
+var SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+var CHROMATIC_FAMILIES = [
+  "red",
+  "orange",
+  "amber",
+  "yellow",
+  "lime",
+  "green",
+  "emerald",
+  "teal",
+  "cyan",
+  "sky",
+  "blue",
+  "indigo",
+  "violet",
+  "purple",
+  "fuchsia",
+  "pink",
+  "rose"
+];
+var NEUTRAL_FAMILIES = [
+  "slate",
+  "gray",
+  "mist",
+  "zinc",
+  "neutral",
+  "stone",
+  "taupe",
+  "olive",
+  "mauve"
+];
+var TEXT_CONTRAST = 4.5;
+var FILL_LABEL_CONTRAST = 3;
+var DARK_FILL_CONTRAST = 3;
+var MIN_SEMANTIC_DISTANCE = 0.08;
+var MIN_ACCENT_DISTANCE = 0.06;
+var MIN_SURFACE_DISTANCE = 0.08;
+var MIN_INFO_DISTANCE = 0.05;
+var MIN_UNDERTONE_CHROMA = 0.01;
+var WHITE = colors.white;
+var BLACK = colors.black;
+var ramp = (family) => colors[family];
+var PARSED = /* @__PURE__ */ new Map();
+var OKLAB = /* @__PURE__ */ new Map();
+var LUMINANCE = /* @__PURE__ */ new Map();
+function rgb(value) {
+  let parsed = PARSED.get(value);
+  if (!parsed) {
+    parsed = parseColor(value) ?? void 0;
+    if (!parsed) throw new TypeError(`Unparseable color: ${value}`);
+    PARSED.set(value, parsed);
+  }
+  return parsed;
+}
+function oklab(value) {
+  let lab = OKLAB.get(value);
+  if (!lab) {
+    const { r, g, b } = rgb(value);
+    lab = srgbToOklab(r, g, b);
+    OKLAB.set(value, lab);
+  }
+  return lab;
+}
+function deltaE(x, y) {
+  const [l1, a1, b1] = oklab(x);
+  const [l2, a2, b2] = oklab(y);
+  return Math.hypot(l1 - l2, a1 - a2, b1 - b2);
+}
+function luminance(value) {
+  let y = LUMINANCE.get(value);
+  if (y === void 0) {
+    const { r, g, b } = rgb(value);
+    const lin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    y = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    LUMINANCE.set(value, y);
+  }
+  return y;
+}
+function contrast(x, y) {
+  const p = luminance(x);
+  const q = luminance(y);
+  return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05);
+}
+function chromaAndHue(family) {
+  const [, a, b] = oklab(ramp(family)[500]);
+  return {
+    chroma: Math.hypot(a, b),
+    hue: (Math.atan2(b, a) * 180 / Math.PI + 360) % 360
+  };
+}
+function hueDistance(h1, h2) {
+  const d = Math.abs(h1 - h2) % 360;
+  return d > 180 ? 360 - d : d;
+}
+function familyDistance(x, y, step) {
+  return deltaE(ramp(x)[step], ramp(y)[step]);
+}
+function isNeutralFamily(family) {
+  return NEUTRAL_FAMILIES.includes(family);
+}
+function isChromaticFamily(family) {
+  return CHROMATIC_FAMILIES.includes(family);
+}
+function isRecipeFamily(family) {
+  return isNeutralFamily(family) || isChromaticFamily(family);
+}
+function isShade(value) {
+  return SHADES.includes(value);
+}
+var TEXT_GREYS = /* @__PURE__ */ new Map();
+function textGrey(family) {
+  if (isNeutralFamily(family)) return family;
+  let grey = TEXT_GREYS.get(family);
+  if (!grey) {
+    const { hue } = chromaAndHue(family);
+    const distance = (g) => hueDistance(chromaAndHue(g).hue, hue);
+    grey = NEUTRAL_FAMILIES.filter(
+      (g) => chromaAndHue(g).chroma >= MIN_UNDERTONE_CHROMA
+    ).reduce((x, y) => distance(y) < distance(x) ? y : x);
+    TEXT_GREYS.set(family, grey);
+  }
+  return grey;
+}
+function settled(recipe) {
+  return recipe.dark === "coloured" && isNeutralFamily(recipe.neutral) ? { ...recipe, dark: "deep" } : recipe;
+}
+function lighter(shade) {
+  return SHADES[Math.max(0, SHADES.indexOf(shade) - 1)];
+}
+function mirrored(shade) {
+  return SHADES[SHADES.length - 1 - SHADES.indexOf(shade)];
+}
+function defaultShade(role, family) {
+  if (isNeutralFamily(family)) return role === "primary" ? 800 : 600;
+  return role === "primary" ? 600 : 500;
+}
+function blockedReason(primary, accent) {
+  if (primary === accent) return "The same colour as the primary.";
+  if (familyDistance(primary, accent, 500) < MIN_ACCENT_DISTANCE) {
+    return `Too close to ${primary} to tell the two apart.`;
+  }
+  return null;
+}
+function defaultAccentFamily(primary) {
+  let accent = DEFAULT_ACCENTS.get(primary);
+  if (!accent) {
+    accent = findDefaultAccent(primary);
+    DEFAULT_ACCENTS.set(primary, accent);
+  }
+  return accent;
+}
+var DEFAULT_ACCENTS = /* @__PURE__ */ new Map();
+function findDefaultAccent(primary) {
+  const { chroma, hue } = chromaAndHue(primary);
+  const open = CHROMATIC_FAMILIES.filter((f) => !blockedReason(primary, f));
+  const quiet = open.filter((f) => !accentFindings(startingRecipe(primary, f)).length);
+  const families = quiet.length ? quiet : open;
+  if (isNeutralFamily(primary)) {
+    if (chroma < MIN_UNDERTONE_CHROMA && families.includes("blue")) return "blue";
+    return byHue(families, hue, "nearest");
+  }
+  return byHue(families, hue, "furthest");
+}
+function byHue(families, hue, pick) {
+  const sign = pick === "nearest" ? 1 : -1;
+  return [...families].sort(
+    (x, y) => sign * (hueDistance(chromaAndHue(x).hue, hue) - hueDistance(chromaAndHue(y).hue, hue))
+  )[0];
+}
+function startingRecipe(primary, accent) {
+  return {
+    primary: { family: primary, shade: defaultShade("primary", primary) },
+    accent: { family: accent, shade: defaultShade("accent", accent) },
+    neutral: defaultNeutral(primary),
+    page: "white",
+    dark: "soft"
+  };
+}
+function accentFindings(recipe) {
+  return buildRecipeTheme(recipe).findings.filter(
+    (f) => f.against === "accent" || f.against === "surface" && f.intent === "accent"
+  );
+}
+function defaultNeutral(primary) {
+  return isNeutralFamily(primary) ? primary : "neutral";
+}
+function defaultRecipe(primary) {
+  return startingRecipe(primary, defaultAccentFamily(primary));
+}
+function moved(role, current, family) {
+  const sameKind = isNeutralFamily(current.family) === isNeutralFamily(family);
+  return { family, shade: sameKind ? current.shade : defaultShade(role, family) };
+}
+function withPrimaryFamily(recipe, family) {
+  if (!recipe) return defaultRecipe(family);
+  const old = recipe.primary.family;
+  const accentUntouched = recipe.accent.family === defaultAccentFamily(old);
+  const accentFamily = accentUntouched || blockedReason(family, recipe.accent.family) ? defaultAccentFamily(family) : recipe.accent.family;
+  return {
+    ...recipe,
+    primary: moved("primary", recipe.primary, family),
+    accent: moved("accent", recipe.accent, accentFamily),
+    neutral: recipe.neutral === defaultNeutral(old) ? defaultNeutral(family) : recipe.neutral
+  };
+}
+function withAccentFamily(recipe, family) {
+  return { ...recipe, accent: moved("accent", recipe.accent, family) };
+}
+function withNeutralFamily(recipe, family) {
+  return settled({ ...recipe, neutral: family });
+}
+var GROUP_LABELS = {
+  opposite: "Opposite",
+  apart: "Apart",
+  near: "Near",
+  neighbour: "Neighbouring",
+  any: "Colours",
+  neutral: "Neutral"
+};
+function accentGroupId(distance) {
+  if (distance >= 135) return "opposite";
+  if (distance >= 75) return "apart";
+  if (distance >= 30) return "near";
+  return "neighbour";
+}
+function accentOptions(recipe) {
+  const primary = recipe.primary.family;
+  const option = (family) => {
+    const blocked = blockedReason(primary, family);
+    if (blocked) return { family, status: "blocked", reason: blocked };
+    const findings = accentFindings(withAccentFamily(recipe, family));
+    if (!findings.length) return { family, status: "ok" };
+    return {
+      family,
+      status: "caution",
+      reason: findings.map((f) => f.message).join(" ")
+    };
+  };
+  const groups = [];
+  const add = (id, families) => {
+    if (!families.length) return;
+    groups.push({ id, label: GROUP_LABELS[id], options: families.map(option) });
+  };
+  if (isNeutralFamily(primary)) {
+    add("any", CHROMATIC_FAMILIES);
+  } else {
+    const hue = chromaAndHue(primary).hue;
+    const distance = (f) => hueDistance(chromaAndHue(f).hue, hue);
+    const others = CHROMATIC_FAMILIES.filter((f) => f !== primary).sort(
+      (x, y) => distance(y) - distance(x)
+    );
+    for (const id of ["opposite", "apart", "near", "neighbour"]) {
+      add(
+        id,
+        others.filter((f) => accentGroupId(distance(f)) === id)
+      );
+    }
+  }
+  add("neutral", NEUTRAL_FAMILIES);
+  return groups;
+}
+var MODES = ["light", "dark"];
+var BRAND_ROLES = ["primary", "accent"];
+var SEMANTIC = {
+  destructive: {
+    families: ["red", "rose"],
+    steps: { light: [600, 700], dark: [500, 600] }
+  },
+  warning: {
+    families: ["amber", "orange", "yellow"],
+    steps: { light: [500, 600], dark: [400, 500] }
+  },
+  success: {
+    families: ["emerald", "teal", "green", "lime"],
+    steps: { light: [600, 700], dark: [500, 600] }
+  }
+};
+var INFO_STEP = { light: 600, dark: 500 };
+var BORDER_ALPHA = 0.15;
+var RING_ALPHA = { light: 0.2, dark: 0.25 };
+var LIGHT_TEXT = [[900], [500, 600, 700], [900], [900]];
+var LADDERS = {
+  light: {
+    white: {
+      fills: ["white", 100, 200, 300],
+      text: LIGHT_TEXT,
+      foreground: 900,
+      input: "white",
+      inputHover: 50
+    },
+    tinted: {
+      fills: [50, 100, 200, 300],
+      text: LIGHT_TEXT,
+      foreground: 900,
+      input: "white",
+      inputHover: 50
+    }
+  },
+  lightColour: {
+    white: {
+      fills: ["white", 50, 100, 200],
+      text: LIGHT_TEXT,
+      foreground: 900,
+      input: "white",
+      inputHover: 50
+    },
+    tinted: {
+      fills: [50, 100, 200, 300],
+      text: LIGHT_TEXT,
+      foreground: 900,
+      input: "white",
+      inputHover: 50
+    }
+  },
+  dark: {
+    soft: {
+      fills: [900, 800, 700, 600],
+      text: [[50], [400, 300], [300, 200], [200, 100]],
+      foreground: 50,
+      input: 900,
+      inputHover: 800
+    },
+    deep: {
+      fills: [950, 900, 800, 700],
+      text: [[50], [500, 400, 300], [400, 300], [300, 200]],
+      foreground: 50,
+      input: 950,
+      inputHover: 900
+    },
+    coloured: {
+      fills: [950, 900, 800, 700],
+      text: [[50], [400, 300], [300, 200], [200, 100, 50]],
+      foreground: 50,
+      input: 950,
+      inputHover: 900
+    }
+  }
+};
+var PAIRED = ["background", "muted", "surface", "surface-1"];
+function labelOn(fill) {
+  return contrast(WHITE, fill) >= FILL_LABEL_CONTRAST ? WHITE : BLACK;
+}
+var filled = (fill) => ({
+  DEFAULT: fill,
+  foreground: labelOn(fill)
+});
+function surfacesOf(mode, recipe) {
+  const { neutral, page, dark: dark53 } = settled(recipe);
+  const text = ramp(textGrey(neutral));
+  if (mode === "light") {
+    const ladders = isNeutralFamily(neutral) ? LADDERS.light : LADDERS.lightColour;
+    return { ladder: ladders[page], fills: ramp(neutral), text };
+  }
+  return {
+    ladder: LADDERS.dark[dark53],
+    fills: dark53 === "coloured" ? ramp(neutral) : text,
+    text
+  };
+}
+var fillOf = ({ fills }, step) => step === "white" ? WHITE : fills[step];
+function darkShade(color, page) {
+  if (isNeutralFamily(color.family)) return mirrored(color.shade);
+  let shade = color.shade >= 600 ? lighter(color.shade) : color.shade;
+  while (contrast(ramp(color.family)[shade], page) < DARK_FILL_CONTRAST && shade !== SHADES[0]) {
+    shade = lighter(shade);
+  }
+  return shade;
+}
+function brandFills(recipe) {
+  const darkSurfaces = surfacesOf("dark", recipe);
+  const darkPage = fillOf(darkSurfaces, darkSurfaces.ladder.fills[0]);
+  const fill = (role, mode) => {
+    const color = recipe[role];
+    return ramp(color.family)[mode === "light" ? color.shade : darkShade(color, darkPage)];
+  };
+  return {
+    light: { primary: fill("primary", "light"), accent: fill("accent", "light") },
+    dark: { primary: fill("primary", "dark"), accent: fill("accent", "dark") }
+  };
+}
+function pickSemantic(recipe, brand) {
+  const findings = [];
+  const measure = (family, step, mode) => {
+    let against = "primary";
+    let distance = Number.POSITIVE_INFINITY;
+    for (const role of BRAND_ROLES) {
+      const d = Math.min(
+        familyDistance(family, recipe[role].family, step),
+        deltaE(ramp(family)[step], brand[mode][role])
+      );
+      if (d < distance) {
+        distance = d;
+        against = role;
+      }
+    }
+    return { step, against, distance };
+  };
+  const score = (intent, family) => {
+    const perMode = MODES.map((mode) => {
+      const steps = SEMANTIC[intent].steps[mode].map(
+        (s) => measure(family, s, mode)
+      );
+      return steps.find((s) => s.distance >= MIN_SEMANTIC_DISTANCE) ?? steps.reduce((x, y) => y.distance > x.distance ? y : x);
+    });
+    const nearest = perMode.reduce((x, y) => y.distance < x.distance ? y : x);
+    return {
+      family,
+      steps: { light: perMode[0].step, dark: perMode[1].step },
+      against: nearest.against,
+      distance: nearest.distance
+    };
+  };
+  const pick = (intent) => {
+    let best = null;
+    for (const family of SEMANTIC[intent].families) {
+      const scored = score(intent, family);
+      if (scored.distance >= MIN_SEMANTIC_DISTANCE) return scored;
+      if (!best || scored.distance > best.distance) best = scored;
+    }
+    if (!best) throw new TypeError(`No candidate family for ${intent}`);
+    findings.push({
+      intent,
+      family: best.family,
+      against: best.against,
+      distance: best.distance,
+      message: `${intent} is ${best.family}, close to the ${best.against} (${recipe[best.against].family}). No ${intent} colour stands clearly apart from this brand.`
+    });
+    return best;
+  };
+  return {
+    picks: {
+      destructive: pick("destructive"),
+      warning: pick("warning"),
+      success: pick("success")
+    },
+    findings
+  };
+}
+function buildMode(mode, recipe, brand, semantic) {
+  const surfaces = surfacesOf(mode, recipe);
+  const { ladder, text } = surfaces;
+  const paired = PAIRED.map((_, i) => {
+    const surface = fillOf(surfaces, ladder.fills[i]);
+    const steps = ladder.text[i];
+    const step = steps.find((s) => contrast(text[s], surface) >= TEXT_CONTRAST) ?? steps[steps.length - 1];
+    return { DEFAULT: surface, foreground: text[step] };
+  });
+  const foreground = text[ladder.foreground];
+  const meaning = (intent) => filled(ramp(semantic[intent].family)[semantic[intent].steps[mode]]);
+  const schema = {
+    colors: {
+      intent: {
+        primary: filled(brand.primary),
+        accent: filled(brand.accent),
+        destructive: meaning("destructive"),
+        warning: meaning("warning"),
+        success: meaning("success")
+      },
+      role: {
+        paired: {
+          background: paired[0],
+          muted: paired[1],
+          surface: paired[2],
+          "surface-1": paired[3]
+        },
+        single: {
+          foreground,
+          border: { DEFAULT: rgba(foreground, BORDER_ALPHA) },
+          input: {
+            DEFAULT: fillOf(surfaces, ladder.input),
+            hover: surfaces.fills[ladder.inputHover]
+          },
+          ring: rgba(brand.primary, RING_ALPHA[mode])
+        }
+      }
+    }
+  };
+  return { schema, mutedText: paired[1].foreground };
+}
+function pickInfoRamp(modes) {
+  const clears = (candidate, withBrand) => MODES.every((mode) => {
+    const { schema, mutedText } = modes[mode];
+    const info = candidate[INFO_STEP[mode]];
+    const { primary, accent } = schema.colors.intent;
+    const others = withBrand ? [mutedText, primary.DEFAULT, accent.DEFAULT] : [mutedText];
+    return others.every((other) => deltaE(info, other) >= MIN_INFO_DISTANCE);
+  });
+  const ramps = [infoBlue08, infoBlue11];
+  return ramps.find((r) => clears(r, true)) ?? ramps.find((r) => clears(r, false)) ?? infoBlue11;
+}
+var INTENTS = [
+  "primary",
+  "accent",
+  "destructive",
+  "warning",
+  "success",
+  "info"
+];
+var LAYER_LABELS = {
+  background: "the page",
+  muted: "the muted layer",
+  surface: "the surface layer",
+  "surface-1": "the surface-1 layer"
+};
+function surfaceFindings(theme61) {
+  const findings = [];
+  for (const mode of MODES) {
+    const { intent, role } = theme61[mode].colors;
+    for (const name of INTENTS) {
+      const fill = intent[name]?.DEFAULT;
+      if (!fill) continue;
+      let nearest = null;
+      for (const layer of PAIRED) {
+        const under = role.paired[layer]?.DEFAULT;
+        if (!under) continue;
+        const distance = deltaE(fill, under);
+        if (distance < (nearest?.distance ?? MIN_SURFACE_DISTANCE)) {
+          nearest = { layer, under, distance };
+        }
+      }
+      if (!nearest) continue;
+      findings.push({
+        intent: name,
+        against: "surface",
+        mode,
+        layer: nearest.layer,
+        distance: nearest.distance,
+        message: `In ${mode} mode ${name}${nameNote(fill)} is hard to see on ${LAYER_LABELS[nearest.layer]}${nameNote(nearest.under)}.`
+      });
+    }
+  }
+  return findings;
+}
+function buildRecipeTheme(recipe) {
+  const brand = brandFills(recipe);
+  const { picks, findings } = pickSemantic(recipe, brand);
+  const modes = {
+    light: buildMode("light", recipe, brand.light, picks),
+    dark: buildMode("dark", recipe, brand.dark, picks)
+  };
+  const info = pickInfoRamp(modes);
+  for (const mode of MODES) {
+    modes[mode].schema.colors.intent.info = filled(info[INFO_STEP[mode]]);
+  }
+  const theme61 = { light: modes.light.schema, dark: modes.dark.schema };
+  return { theme: theme61, findings: [...findings, ...surfaceFindings(theme61)] };
+}
+var NAMED2 = /* @__PURE__ */ new Map();
+for (const family of [...NEUTRAL_FAMILIES, ...CHROMATIC_FAMILIES]) {
+  for (const shade of SHADES) {
+    const hex = ramp(family)[shade].toLowerCase();
+    if (!NAMED2.has(hex)) NAMED2.set(hex, { family, shade });
+  }
+}
+function named(value) {
+  if (typeof value !== "string") return null;
+  const parsed = parseColor(value);
+  if (!parsed || parsed.a < 1) return null;
+  const hex = [parsed.r, parsed.g, parsed.b].map(
+    (c) => Math.round(c * 255).toString(16).padStart(2, "0")
+  ).join("");
+  return NAMED2.get(`#${hex}`) ?? null;
+}
+function nameNote(value) {
+  const color = named(value);
+  return color ? ` (${color.family}-${color.shade})` : "";
+}
+function recipeFromTheme(theme61) {
+  const light53 = theme61.light?.colors;
+  const primary = named(light53?.intent?.primary?.DEFAULT);
+  const accent = named(light53?.intent?.accent?.DEFAULT);
+  const muted = named(light53?.role?.paired?.muted?.DEFAULT);
+  if (!primary || !accent || !muted) return null;
+  const page = named(light53?.role?.paired?.background?.DEFAULT);
+  const darkPage = named(theme61.dark?.colors?.role?.paired?.background?.DEFAULT);
+  const colouredDark = !!darkPage && !isNeutralFamily(darkPage.family);
+  return settled({
+    primary,
+    accent,
+    neutral: muted.family,
+    page: page ? "tinted" : "white",
+    dark: colouredDark ? "coloured" : darkPage?.shade === 950 ? "deep" : "soft"
+  });
+}
+function recipeToParams(recipe) {
+  return [
+    ["primary", `${recipe.primary.family}-${recipe.primary.shade}`],
+    ["accent", `${recipe.accent.family}-${recipe.accent.shade}`],
+    ["neutral", recipe.neutral],
+    ["page", recipe.page],
+    ["dark", recipe.dark]
+  ];
+}
+function parseRecipeColor(value) {
+  const match = value?.match(/^([a-z]+)-(\d+)$/);
+  if (!match) return null;
+  const shade = Number(match[2]);
+  return isRecipeFamily(match[1]) && isShade(shade) ? { family: match[1], shade } : null;
+}
+function recipeFromParams(params) {
+  const primary = parseRecipeColor(params.get("primary"));
+  if (!primary) return null;
+  const base = defaultRecipe(primary.family);
+  const neutral = params.get("neutral") ?? "";
+  const page = params.get("page");
+  const dark53 = params.get("dark");
+  return settled({
+    primary,
+    accent: parseRecipeColor(params.get("accent")) ?? base.accent,
+    neutral: isRecipeFamily(neutral) ? neutral : base.neutral,
+    page: page === "white" || page === "tinted" ? page : base.page,
+    dark: dark53 === "soft" || dark53 === "deep" || dark53 === "coloured" ? dark53 : base.dark
+  });
+}
+function suggestRecipeName(recipe) {
+  const base = `${recipe.primary.family}-${recipe.accent.family}`;
+  return recipe.neutral === defaultNeutral(recipe.primary.family) || recipe.neutral === recipe.primary.family || recipe.neutral === recipe.accent.family ? base : `${base}-${recipe.neutral}`;
+}
+
 // theme-preview-builder/src/mod.ts
 var EXTRA_FAMILIES = {
   "info-blue-08": { ref: "infoBlue08", ramp: infoBlue08 },
@@ -8757,12 +9377,14 @@ var EXTRA_FAMILIES = {
 var palette = {
   ...colors,
   ...Object.fromEntries(
-    Object.entries(EXTRA_FAMILIES).map(([name, { ramp }]) => [name, ramp])
+    Object.entries(EXTRA_FAMILIES).map(([name, { ramp: ramp2 }]) => [name, ramp2])
   )
 };
-function buildHexToNameMap(c) {
+function buildHexToNameMap(c, prefer = []) {
   const map = /* @__PURE__ */ new Map();
-  for (const [family, value] of Object.entries(c)) {
+  const families = [...prefer.filter((family) => family in c), ...Object.keys(c)];
+  for (const family of families) {
+    const value = c[family];
     if (typeof value === "string") {
       map.set(value.toLowerCase(), family);
     } else {
@@ -8912,10 +9534,14 @@ export default theme;
   return out;
 }
 export {
+  CHROMATIC_FAMILIES,
   MAX_UPDATE_DEPTH,
+  NEUTRAL_FAMILIES,
+  accentOptions,
   applyBindings,
   buildAlphaValue,
   buildHexToNameMap,
+  buildRecipeTheme,
   colors,
   computed,
   createView,
@@ -8933,10 +9559,18 @@ export {
   palette,
   parseAlphaValue,
   reactTo,
+  recipeFromParams,
+  recipeFromTheme,
+  recipeToParams,
   refs,
   resolveAssetUrl,
   selectionForHex,
+  suggestRecipeName,
+  textGrey,
   themeToTypeScript,
   mod_exports as themes,
-  toCssString
+  toCssString,
+  withAccentFamily,
+  withNeutralFamily,
+  withPrimaryFamily
 };
