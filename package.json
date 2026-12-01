@@ -85,10 +85,10 @@
     "rpm": "pnpm run release minor -y && pnpm run publish:all"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "@marianmeres/bundle": "^1.0.0",
     "@marianmeres/vanilla": "^1.10.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
   }
 }
