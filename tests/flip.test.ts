@@ -300,8 +300,7 @@ test("bundled themes: the flipped ring is the new primary's colour at the ring's
 	}
 });
 
-// `info` is not a brand role: a flip leaves the entry where it is, so a derived flip
-// (violet-cyan) carries its source's `info` without declaring one.
+// `info` is not a brand role: a flip leaves the entry where it is.
 test("bundled themes: a flip leaves the optional info intent alone, in place", () => {
 	for (const [name, theme] of themes) {
 		const flipped = flipThemeSchema(theme);
@@ -322,14 +321,6 @@ test("bundled themes: a flip leaves the optional info intent alone, in place", (
 			);
 		}
 	}
-	assert.deepStrictEqual(
-		bundledThemes.violetCyan.light.colors.intent.info,
-		bundledThemes.cyanViolet.light.colors.intent.info,
-	);
-	assert.deepStrictEqual(
-		bundledThemes.violetCyan.dark?.colors.intent.info,
-		bundledThemes.cyanViolet.dark?.colors.intent.info,
-	);
 });
 
 test("bundled themes: a flip introduces no lint finding", () => {

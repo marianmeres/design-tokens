@@ -125,8 +125,6 @@ export { default as taupeRoseBlush } from "./taupe-rose-blush.ts";
 export { default as tealRose } from "./teal-rose.ts";
 /** Burgundy primary / gold accent on rose-monochrome surfaces — blush velvet light, wine-black dark. */
 export { default as velvet } from "./velvet.ts";
-/** Violet primary / cyan accent on gray base: cyan-violet with the brand roles swapped. */
-export { default as violetCyan } from "./violet-cyan.ts";
 /** Violet primary / lime accent theme. */
 export { default as violetLime } from "./violet-lime.ts";
 /** Violet primary / rose accent dusk theme. */
@@ -191,7 +189,6 @@ import taupeOliveClay_ from "./taupe-olive-clay.ts";
 import taupeRoseBlush_ from "./taupe-rose-blush.ts";
 import tealRose_ from "./teal-rose.ts";
 import velvet_ from "./velvet.ts";
-import violetCyan_ from "./violet-cyan.ts";
 import violetLime_ from "./violet-lime.ts";
 import violetRoseDusk_ from "./violet-rose-dusk.ts";
 import watermelon_ from "./watermelon.ts";
@@ -254,7 +251,6 @@ export const themeNames = [
 	"taupe-rose-blush",
 	"teal-rose",
 	"velvet",
-	"violet-cyan",
 	"violet-lime",
 	"violet-rose-dusk",
 	"watermelon",
@@ -318,7 +314,6 @@ export const bundledThemes: Readonly<Record<string, ThemeSchema>> = {
 	taupeRoseBlush: taupeRoseBlush_,
 	tealRose: tealRose_,
 	velvet: velvet_,
-	violetCyan: violetCyan_,
 	violetLime: violetLime_,
 	violetRoseDusk: violetRoseDusk_,
 	watermelon: watermelon_,

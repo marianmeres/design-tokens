@@ -689,15 +689,15 @@ function flipMode(mode, path) {
   }
   return flipped;
 }
-function flipThemeSchema(theme61) {
-  if (!isPlainObject(theme61) || !isPlainObject(theme61.light)) {
+function flipThemeSchema(theme60) {
+  if (!isPlainObject(theme60) || !isPlainObject(theme60.light)) {
     throw new Error(
       `flipThemeSchema: "theme" must be a complete ThemeSchema with a "light" mode (e.g. a bundled theme).`
     );
   }
   return {
-    light: flipMode(theme61.light, "light"),
-    ...theme61.dark ? { dark: flipMode(theme61.dark, "dark") } : {}
+    light: flipMode(theme60.light, "light"),
+    ...theme60.dark ? { dark: flipMode(theme60.dark, "dark") } : {}
   };
 }
 
@@ -999,7 +999,6 @@ __export(mod_exports, {
   tealRose: () => teal_rose_default,
   themeNames: () => themeNames,
   velvet: () => velvet_default,
-  violetCyan: () => violet_cyan_default,
   violetLime: () => violet_lime_default,
   violetRoseDusk: () => violet_rose_dusk_default,
   watermelon: () => watermelon_default,
@@ -8122,10 +8121,6 @@ var dark49 = {
 var theme55 = { light: light49, dark: dark49 };
 var velvet_default = theme55;
 
-// src/themes/violet-cyan.ts
-var theme56 = flipThemeSchema(cyan_violet_default);
-var violet_cyan_default = theme56;
-
 // src/themes/violet-lime.ts
 var light50 = {
   colors: {
@@ -8249,8 +8244,8 @@ var dark50 = {
     }
   }
 };
-var theme57 = { light: light50, dark: dark50 };
-var violet_lime_default = theme57;
+var theme56 = { light: light50, dark: dark50 };
+var violet_lime_default = theme56;
 
 // src/themes/violet-rose-dusk.ts
 var light51 = {
@@ -8375,8 +8370,8 @@ var dark51 = {
     }
   }
 };
-var theme58 = { light: light51, dark: dark51 };
-var violet_rose_dusk_default = theme58;
+var theme57 = { light: light51, dark: dark51 };
+var violet_rose_dusk_default = theme57;
 
 // src/themes/watermelon.ts
 var pink2 = "#f6329b";
@@ -8521,11 +8516,11 @@ var dark52 = {
     }
   }
 };
-var theme59 = { light: light52, dark: dark52 };
-var watermelon_default = theme59;
+var theme58 = { light: light52, dark: dark52 };
+var watermelon_default = theme58;
 
 // src/themes/zinc.ts
-var theme60 = {
+var theme59 = {
   light: {
     colors: {
       intent: {
@@ -8617,7 +8612,7 @@ var theme60 = {
     }
   }
 };
-var zinc_default = theme60;
+var zinc_default = theme59;
 
 // src/themes/mod.ts
 var themeNames = [
@@ -8676,7 +8671,6 @@ var themeNames = [
   "taupe-rose-blush",
   "teal-rose",
   "velvet",
-  "violet-cyan",
   "violet-lime",
   "violet-rose-dusk",
   "watermelon",
@@ -8738,7 +8732,6 @@ var bundledThemes = {
   taupeRoseBlush: taupe_rose_blush_default,
   tealRose: teal_rose_default,
   velvet: velvet_default,
-  violetCyan: violet_cyan_default,
   violetLime: violet_lime_default,
   violetRoseDusk: violet_rose_dusk_default,
   watermelon: watermelon_default,
@@ -9254,10 +9247,10 @@ var LAYER_LABELS = {
   surface: "the surface layer",
   "surface-1": "the surface-1 layer"
 };
-function surfaceFindings(theme61) {
+function surfaceFindings(theme60) {
   const findings = [];
   for (const mode of MODES) {
-    const { intent, role } = theme61[mode].colors;
+    const { intent, role } = theme60[mode].colors;
     for (const name of INTENTS) {
       const fill = intent[name]?.DEFAULT;
       if (!fill) continue;
@@ -9294,8 +9287,8 @@ function buildRecipeTheme(recipe) {
   for (const mode of MODES) {
     modes[mode].schema.colors.intent.info = filled(info[INFO_STEP[mode]]);
   }
-  const theme61 = { light: modes.light.schema, dark: modes.dark.schema };
-  return { theme: theme61, findings: [...findings, ...surfaceFindings(theme61)] };
+  const theme60 = { light: modes.light.schema, dark: modes.dark.schema };
+  return { theme: theme60, findings: [...findings, ...surfaceFindings(theme60)] };
 }
 var NAMED2 = /* @__PURE__ */ new Map();
 for (const family of [...NEUTRAL_FAMILIES, ...CHROMATIC_FAMILIES]) {
@@ -9317,14 +9310,14 @@ function nameNote(value) {
   const color = named(value);
   return color ? ` (${color.family}-${color.shade})` : "";
 }
-function recipeFromTheme(theme61) {
-  const light53 = theme61.light?.colors;
+function recipeFromTheme(theme60) {
+  const light53 = theme60.light?.colors;
   const primary = named(light53?.intent?.primary?.DEFAULT);
   const accent = named(light53?.intent?.accent?.DEFAULT);
   const muted = named(light53?.role?.paired?.muted?.DEFAULT);
   if (!primary || !accent || !muted) return null;
   const page = named(light53?.role?.paired?.background?.DEFAULT);
-  const darkPage = named(theme61.dark?.colors?.role?.paired?.background?.DEFAULT);
+  const darkPage = named(theme60.dark?.colors?.role?.paired?.background?.DEFAULT);
   const colouredDark = !!darkPage && !isNeutralFamily(darkPage.family);
   return settled({
     primary,

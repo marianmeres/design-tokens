@@ -166,8 +166,9 @@ function singleColorToTs(val: SingleColor, hexToName: Map<string, string>): stri
 }
 
 /**
- * TypeScript theme source for the unedited flip of a bundled theme: the derived file a
- * bundled flip is written as (`flipThemeSchema(<source>)`), not a copy of its values.
+ * TypeScript theme source for the unedited flip of a bundled theme: the derived file
+ * (`flipThemeSchema(<source>)`), not a copy of its values. A plain flip is not bundled;
+ * this is the starting point for a tuned one (wrap it in `mergeThemeSchema`).
  *
  * @param sourceName - The bundled theme's camelCase name, e.g. `"cyanViolet"`
  */

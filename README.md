@@ -256,8 +256,6 @@ look at the result before you ship it. The
 [theme preview builder](theme-preview-builder/) has a **Flip** toggle for that. To adjust
 a flip, merge over it: `mergeThemeSchema(flipThemeSchema(theme), overrides)`.
 
-The bundled `violetCyan` is made this way, as the flip of `cyanViolet`.
-
 ## Checking a theme
 
 A schema can be valid and still paint wrong. If `surface-1` has the same colour as
