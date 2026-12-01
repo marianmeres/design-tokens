@@ -411,7 +411,7 @@ served the `.ts` source (`jsr.json`).
 | `pnpm run build`                    | `tsc -p tsconfig.build.json` → `dist/`, plus `css/`           |
 | `pnpm run css:build`                | regenerates `css/*.css` (`CSS_PREFIX` sets the prefix)        |
 | `pnpm run themes:build`             | regenerates the `src/themes/mod.ts` barrel                    |
-| `pnpm run preview:build`            | bundles the theme preview builder                             |
+| `pnpm run preview:build`            | bundles the theme preview builder, cache-busted by hash       |
 | `pnpm run jsr:check`                | `deno publish --dry-run` with the `package.json` version      |
 | `pnpm run rp` / `pnpm run rpm`      | patch / minor release, then publish to npm and JSR            |
 

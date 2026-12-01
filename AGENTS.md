@@ -8,7 +8,7 @@
 - **Build (npm)**: `pnpm run build` (`tsc` → `dist/`, then copies `css/` to `dist/css/`)
 - **Build (CSS)**: `pnpm run css:build` (generates pre-built CSS files; accepts `CSS_PREFIX` env var, default `"stuic-"`)
 - **Build (themes barrel)**: `pnpm run themes:build` (regenerates `src/themes/mod.ts`, then formats it with Biome)
-- **Build (preview)**: `pnpm run preview:build` (`@marianmeres/bundle` → `theme-preview-builder/dist/bundle.js`, committed; watch: `pnpm run preview:dev`)
+- **Build (preview)**: `pnpm run preview:build` (`@marianmeres/bundle` → `theme-preview-builder/dist/bundle.js`, committed; then stamps the page's import `?v=<hash>` for cache-busting; watch: `pnpm run preview:dev`, which does not stamp)
 - **Release + publish**: `pnpm run rp` / `rpm` (human action; npm + JSR)
 - **Format / lint**: `pnpm run format` / `pnpm run lint` (Biome: tabs, 90 chars, indent 4)
 - **Registries**: npm gets `dist/` (manifest `package.json`, the version of record); JSR gets the `.ts` source (manifest `jsr.json`, no version).
@@ -51,6 +51,7 @@ Entry points:
 /scripts
   build-css.ts        — generates css/*.css from all themes; honors CSS_PREFIX env var
   build-themes-mod.ts — auto-generates src/themes/mod.ts + inline registry helpers
+  stamp-preview-bundle.ts — sets the preview page's `./dist/bundle.js?v=<hash>` (first 8 hex of the bundle's SHA-256), so a deploy changes the URL only when the bundle changed and the CDN needs no purge
 /theme-preview-builder — HTML preview tool (GitHub Pages via the root index.html)
   src/mod.ts          — bundled with @marianmeres/vanilla to dist/bundle.js (committed; `pnpm run release` rebuilds it)
   index.html          — the page; its **Flip** toggle previews any theme flipped and stays on while browsing; exporting an unedited flip yields the derived file. Theme, view and flip live in the URL hash (`#theme=cyan-violet&view=swatches&flip=1`, view `swatches` | `appscreen`): each change pushes a history entry, a pasted URL opens that setup; colour edits are not in it
