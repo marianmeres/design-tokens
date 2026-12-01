@@ -50,7 +50,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: colors.slate[100],
-					foreground: colors.slate[500],
+					foreground: colors.slate[600],
 				},
 				surface: {
 					DEFAULT: colors.slate[200],

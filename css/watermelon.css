@@ -83,9 +83,9 @@
 	--stuic-color-muted:                          #e4f2ea;
 	--stuic-color-muted-hover:                    color-mix(in oklab, var(--stuic-color-muted), var(--stuic-color-foreground) 10%);
 	--stuic-color-muted-active:                   color-mix(in oklab, var(--stuic-color-muted), var(--stuic-color-foreground) 20%);
-	--stuic-color-muted-foreground:               #5f7a6c;
-	--stuic-color-muted-foreground-hover:         #5f7a6c;
-	--stuic-color-muted-foreground-active:        #5f7a6c;
+	--stuic-color-muted-foreground:               #476053;
+	--stuic-color-muted-foreground-hover:         #476053;
+	--stuic-color-muted-foreground-active:        #476053;
 
 	--stuic-color-foreground:                     #14281e;
 	--stuic-color-foreground-hover:               #14281e;

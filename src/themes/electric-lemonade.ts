@@ -43,7 +43,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: colors.yellow[100],
-					foreground: colors.yellow[700],
+					foreground: colors.yellow[800],
 				},
 				surface: {
 					DEFAULT: colors.yellow[200],

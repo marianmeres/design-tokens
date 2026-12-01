@@ -18,6 +18,7 @@ const rind = {
 	200: "#d2e7dc",
 	300: "#bedacb",
 	500: "#5f7a6c",
+	600: "#476053", // added for muted text at 4.5:1 on every layer
 	900: "#14281e",
 };
 
@@ -69,7 +70,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: rind[100],
-					foreground: rind[500],
+					foreground: rind[600],
 				},
 				surface: {
 					DEFAULT: rind[200],

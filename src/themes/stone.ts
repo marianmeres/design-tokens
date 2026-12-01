@@ -19,7 +19,7 @@ const theme: ThemeSchema = {
 						DEFAULT: colors.stone[50],
 						foreground: colors.stone[900],
 					}, // stone-50, stone-900
-					muted: { DEFAULT: colors.stone[100], foreground: colors.stone[500] }, // stone-100, stone-500
+					muted: { DEFAULT: colors.stone[100], foreground: colors.stone[600] }, // stone-100, stone-600
 					surface: {
 						DEFAULT: colors.stone[200],
 						foreground: colors.stone[900],

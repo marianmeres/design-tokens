@@ -46,7 +46,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: colors.gray[100],
-					foreground: colors.gray[500],
+					foreground: colors.gray[600],
 				},
 				surface: {
 					DEFAULT: colors.gray[200],

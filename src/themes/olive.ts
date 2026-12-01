@@ -19,7 +19,7 @@ const theme: ThemeSchema = {
 						DEFAULT: colors.olive[50],
 						foreground: colors.olive[900],
 					},
-					muted: { DEFAULT: colors.olive[100], foreground: colors.olive[500] },
+					muted: { DEFAULT: colors.olive[100], foreground: colors.olive[600] },
 					surface: {
 						DEFAULT: colors.olive[200],
 						foreground: colors.olive[900],

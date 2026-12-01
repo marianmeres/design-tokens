@@ -42,7 +42,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: colors.violet[100],
-					foreground: colors.violet[600],
+					foreground: colors.violet[800],
 				},
 				surface: {
 					DEFAULT: colors.violet[200],

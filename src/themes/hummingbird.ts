@@ -47,7 +47,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: colors.teal[100],
-					foreground: colors.teal[700],
+					foreground: colors.teal[800],
 				},
 				surface: {
 					DEFAULT: colors.teal[200],

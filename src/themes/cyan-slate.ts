@@ -39,7 +39,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: colors.neutral[100],
-					foreground: colors.neutral[500],
+					foreground: colors.neutral[600],
 				},
 				surface: {
 					DEFAULT: colors.neutral[200],

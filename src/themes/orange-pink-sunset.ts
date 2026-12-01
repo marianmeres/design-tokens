@@ -39,7 +39,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: colors.amber[100],
-					foreground: colors.stone[500],
+					foreground: colors.stone[600],
 				},
 				surface: {
 					DEFAULT: colors.amber[200],

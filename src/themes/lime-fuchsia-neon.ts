@@ -39,7 +39,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: colors.zinc[200],
-					foreground: colors.zinc[500],
+					foreground: colors.zinc[700],
 				},
 				surface: {
 					DEFAULT: colors.zinc[300],

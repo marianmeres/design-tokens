@@ -20,7 +20,7 @@ const theme: ThemeSchema = {
 						DEFAULT: colors.zinc[50],
 						foreground: colors.zinc[900],
 					}, // zinc-50, zinc-900
-					muted: { DEFAULT: colors.zinc[100], foreground: colors.zinc[500] }, // zinc-100, zinc-500
+					muted: { DEFAULT: colors.zinc[100], foreground: colors.zinc[600] }, // zinc-100, zinc-600
 					surface: { DEFAULT: colors.zinc[200], foreground: colors.zinc[900] }, // zinc-200, zinc-900
 					"surface-1": {
 						DEFAULT: colors.zinc[300],

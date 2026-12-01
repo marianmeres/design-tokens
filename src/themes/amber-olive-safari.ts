@@ -39,7 +39,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: colors.olive[100],
-					foreground: colors.olive[500],
+					foreground: colors.olive[600],
 				},
 				surface: {
 					DEFAULT: colors.olive[200],

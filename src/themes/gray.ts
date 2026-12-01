@@ -19,7 +19,7 @@ const theme: ThemeSchema = {
 						DEFAULT: colors.gray[50],
 						foreground: colors.gray[900],
 					}, // gray-50, gray-900
-					muted: { DEFAULT: colors.gray[100], foreground: colors.gray[500] }, // gray-100, gray-500
+					muted: { DEFAULT: colors.gray[100], foreground: colors.gray[600] }, // gray-100, gray-600
 					surface: { DEFAULT: colors.gray[200], foreground: colors.gray[900] }, // gray-200, gray-900
 					"surface-1": {
 						DEFAULT: colors.gray[300],

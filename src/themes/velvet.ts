@@ -43,7 +43,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: colors.rose[100],
-					foreground: colors.rose[700],
+					foreground: colors.rose[800],
 				},
 				surface: {
 					DEFAULT: colors.rose[200],

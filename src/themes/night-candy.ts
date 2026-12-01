@@ -33,6 +33,7 @@ const dawn = {
 	200: "#e5e2f3",
 	300: "#d4d0e9",
 	500: "#6d6989",
+	600: "#595675", // added for muted text at 4.5:1 on every layer
 	900: "#14122a",
 };
 
@@ -72,7 +73,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: dawn[100],
-					foreground: dawn[500],
+					foreground: dawn[600],
 				},
 				surface: {
 					DEFAULT: dawn[200],

@@ -19,7 +19,7 @@ const theme: ThemeSchema = {
 						DEFAULT: colors.mist[50],
 						foreground: colors.mist[900],
 					},
-					muted: { DEFAULT: colors.mist[100], foreground: colors.mist[500] },
+					muted: { DEFAULT: colors.mist[100], foreground: colors.mist[600] },
 					surface: {
 						DEFAULT: colors.mist[200],
 						foreground: colors.mist[900],

@@ -39,7 +39,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: colors.taupe[100],
-					foreground: colors.taupe[500],
+					foreground: colors.taupe[600],
 				},
 				surface: {
 					DEFAULT: colors.taupe[200],

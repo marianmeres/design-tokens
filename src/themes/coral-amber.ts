@@ -21,6 +21,7 @@ const cream = {
 	200: "#f3dccd",
 	300: "#ecceba",
 	500: "#8a6a58",
+	600: "#705546", // added for muted text at 4.5:1 on every layer
 	900: "#2a1c15",
 };
 
@@ -72,7 +73,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: cream[100],
-					foreground: cream[500],
+					foreground: cream[600],
 				},
 				surface: {
 					DEFAULT: cream[200],

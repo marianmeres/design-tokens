@@ -1414,7 +1414,7 @@ var light = {
         },
         muted: {
           DEFAULT: colors.olive[100],
-          foreground: colors.olive[500]
+          foreground: colors.olive[600]
         },
         surface: {
           DEFAULT: colors.olive[200],
@@ -1540,7 +1540,7 @@ var light2 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -1639,6 +1639,8 @@ var cream = {
   200: "#f3dccd",
   300: "#ecceba",
   500: "#8a6a58",
+  600: "#705546",
+  // added for muted text at 4.5:1 on every layer
   900: "#2a1c15"
 };
 var roast = {
@@ -1687,7 +1689,7 @@ var light3 = {
         },
         muted: {
           DEFAULT: cream[100],
-          foreground: cream[500]
+          foreground: cream[600]
         },
         surface: {
           DEFAULT: cream[200],
@@ -1813,7 +1815,7 @@ var light4 = {
         },
         muted: {
           DEFAULT: colors.mist[100],
-          foreground: colors.mist[500]
+          foreground: colors.mist[600]
         },
         surface: {
           DEFAULT: colors.mist[200],
@@ -1939,7 +1941,7 @@ var light5 = {
         },
         muted: {
           DEFAULT: colors.zinc[100],
-          foreground: colors.zinc[500]
+          foreground: colors.zinc[600]
         },
         surface: {
           DEFAULT: colors.zinc[200],
@@ -2067,7 +2069,7 @@ var light6 = {
         },
         muted: {
           DEFAULT: colors.slate[100],
-          foreground: colors.slate[500]
+          foreground: colors.slate[600]
         },
         surface: {
           DEFAULT: colors.slate[200],
@@ -2195,7 +2197,7 @@ var light7 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -2321,7 +2323,7 @@ var light8 = {
         },
         muted: {
           DEFAULT: colors.neutral[100],
-          foreground: colors.neutral[500]
+          foreground: colors.neutral[600]
         },
         surface: {
           DEFAULT: colors.neutral[200],
@@ -2447,7 +2449,7 @@ var light9 = {
         },
         muted: {
           DEFAULT: colors.gray[100],
-          foreground: colors.gray[500]
+          foreground: colors.gray[600]
         },
         surface: {
           DEFAULT: colors.gray[200],
@@ -2573,7 +2575,7 @@ var light10 = {
         },
         muted: {
           DEFAULT: colors.mauve[100],
-          foreground: colors.mauve[500]
+          foreground: colors.mauve[600]
         },
         surface: {
           DEFAULT: colors.mauve[200],
@@ -2699,7 +2701,7 @@ var light11 = {
         },
         muted: {
           DEFAULT: colors.yellow[100],
-          foreground: colors.yellow[700]
+          foreground: colors.yellow[800]
         },
         surface: {
           DEFAULT: colors.yellow[200],
@@ -2954,7 +2956,7 @@ var light13 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -3080,7 +3082,7 @@ var light14 = {
         },
         muted: {
           DEFAULT: colors.neutral[100],
-          foreground: colors.neutral[500]
+          foreground: colors.neutral[600]
         },
         surface: {
           DEFAULT: colors.neutral[200],
@@ -3194,8 +3196,8 @@ var theme15 = {
             foreground: colors.gray[900]
           },
           // gray-50, gray-900
-          muted: { DEFAULT: colors.gray[100], foreground: colors.gray[500] },
-          // gray-100, gray-500
+          muted: { DEFAULT: colors.gray[100], foreground: colors.gray[600] },
+          // gray-100, gray-600
           surface: { DEFAULT: colors.gray[200], foreground: colors.gray[900] },
           // gray-200, gray-900
           "surface-1": {
@@ -3303,7 +3305,7 @@ var light15 = {
         },
         muted: {
           DEFAULT: colors.teal[100],
-          foreground: colors.teal[700]
+          foreground: colors.teal[800]
         },
         surface: {
           DEFAULT: colors.teal[200],
@@ -3429,7 +3431,7 @@ var light16 = {
         },
         muted: {
           DEFAULT: colors.neutral[100],
-          foreground: colors.neutral[500]
+          foreground: colors.neutral[600]
         },
         surface: {
           DEFAULT: colors.neutral[200],
@@ -3555,7 +3557,7 @@ var light17 = {
         },
         muted: {
           DEFAULT: colors.zinc[200],
-          foreground: colors.zinc[500]
+          foreground: colors.zinc[700]
         },
         surface: {
           DEFAULT: colors.zinc[300],
@@ -3662,7 +3664,7 @@ var theme19 = {
             DEFAULT: colors.mauve[50],
             foreground: colors.mauve[900]
           },
-          muted: { DEFAULT: colors.mauve[100], foreground: colors.mauve[500] },
+          muted: { DEFAULT: colors.mauve[100], foreground: colors.mauve[600] },
           surface: {
             DEFAULT: colors.mauve[200],
             foreground: colors.mauve[900]
@@ -3756,7 +3758,7 @@ var light18 = {
         },
         muted: {
           DEFAULT: colors.mauve[200],
-          foreground: colors.mauve[500]
+          foreground: colors.mauve[700]
         },
         surface: {
           DEFAULT: colors.mauve[300],
@@ -3882,7 +3884,7 @@ var light19 = {
         },
         muted: {
           DEFAULT: colors.mauve[100],
-          foreground: colors.mauve[500]
+          foreground: colors.mauve[600]
         },
         surface: {
           DEFAULT: colors.mauve[200],
@@ -3981,6 +3983,8 @@ var paper = {
   200: "#d7e5dc",
   300: "#c6d9ce",
   500: "#6b7f74",
+  600: "#4c5c53",
+  // added for muted text at 4.5:1 on every layer
   900: "#17211c"
 };
 var graphite = {
@@ -4029,7 +4033,7 @@ var light20 = {
         },
         muted: {
           DEFAULT: paper[100],
-          foreground: paper[500]
+          foreground: paper[600]
         },
         surface: {
           DEFAULT: paper[200],
@@ -4136,7 +4140,7 @@ var theme23 = {
             DEFAULT: colors.mist[50],
             foreground: colors.mist[900]
           },
-          muted: { DEFAULT: colors.mist[100], foreground: colors.mist[500] },
+          muted: { DEFAULT: colors.mist[100], foreground: colors.mist[600] },
           surface: {
             DEFAULT: colors.mist[200],
             foreground: colors.mist[900]
@@ -4230,7 +4234,7 @@ var light21 = {
         },
         muted: {
           DEFAULT: colors.mist[100],
-          foreground: colors.mist[500]
+          foreground: colors.mist[600]
         },
         surface: {
           DEFAULT: colors.mist[200],
@@ -4356,7 +4360,7 @@ var light22 = {
         },
         muted: {
           DEFAULT: colors.mist[100],
-          foreground: colors.mist[500]
+          foreground: colors.mist[600]
         },
         surface: {
           DEFAULT: colors.mist[200],
@@ -4482,7 +4486,7 @@ var light23 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -4608,7 +4612,7 @@ var light24 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -4734,7 +4738,7 @@ var light25 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -4860,7 +4864,7 @@ var light26 = {
         },
         muted: {
           DEFAULT: colors.violet[100],
-          foreground: colors.violet[600]
+          foreground: colors.violet[800]
         },
         surface: {
           DEFAULT: colors.violet[200],
@@ -4969,6 +4973,8 @@ var dawn = {
   200: "#e5e2f3",
   300: "#d4d0e9",
   500: "#6d6989",
+  600: "#595675",
+  // added for muted text at 4.5:1 on every layer
   900: "#14122a"
 };
 var light27 = {
@@ -5007,7 +5013,7 @@ var light27 = {
         },
         muted: {
           DEFAULT: dawn[100],
-          foreground: dawn[500]
+          foreground: dawn[600]
         },
         surface: {
           DEFAULT: dawn[200],
@@ -5133,7 +5139,7 @@ var light28 = {
         },
         muted: {
           DEFAULT: colors.slate[100],
-          foreground: colors.slate[500]
+          foreground: colors.slate[600]
         },
         surface: {
           DEFAULT: colors.slate[200],
@@ -5240,7 +5246,7 @@ var theme32 = {
             DEFAULT: colors.olive[50],
             foreground: colors.olive[900]
           },
-          muted: { DEFAULT: colors.olive[100], foreground: colors.olive[500] },
+          muted: { DEFAULT: colors.olive[100], foreground: colors.olive[600] },
           surface: {
             DEFAULT: colors.olive[200],
             foreground: colors.olive[900]
@@ -5334,7 +5340,7 @@ var light29 = {
         },
         muted: {
           DEFAULT: colors.olive[100],
-          foreground: colors.olive[500]
+          foreground: colors.olive[600]
         },
         surface: {
           DEFAULT: colors.olive[200],
@@ -5460,7 +5466,7 @@ var light30 = {
         },
         muted: {
           DEFAULT: colors.amber[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.amber[200],
@@ -5586,7 +5592,7 @@ var light31 = {
         },
         muted: {
           DEFAULT: colors.teal[100],
-          foreground: colors.teal[700]
+          foreground: colors.teal[800]
         },
         surface: {
           DEFAULT: colors.teal[200],
@@ -5712,7 +5718,7 @@ var light32 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -5838,7 +5844,7 @@ var light33 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -5964,7 +5970,7 @@ var light34 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -6092,7 +6098,7 @@ var light35 = {
         },
         muted: {
           DEFAULT: colors.slate[100],
-          foreground: colors.slate[500]
+          foreground: colors.slate[600]
         },
         surface: {
           DEFAULT: colors.slate[200],
@@ -6221,7 +6227,7 @@ var light36 = {
         },
         muted: {
           DEFAULT: colors.slate[100],
-          foreground: colors.slate[500]
+          foreground: colors.slate[600]
         },
         surface: {
           DEFAULT: colors.slate[200],
@@ -6347,7 +6353,7 @@ var light37 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -6473,7 +6479,7 @@ var light38 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -6599,7 +6605,7 @@ var light39 = {
         },
         muted: {
           DEFAULT: colors.slate[100],
-          foreground: colors.slate[500]
+          foreground: colors.slate[600]
         },
         surface: {
           DEFAULT: colors.slate[200],
@@ -6725,7 +6731,7 @@ var light40 = {
         },
         muted: {
           DEFAULT: colors.neutral[100],
-          foreground: colors.neutral[500]
+          foreground: colors.neutral[600]
         },
         surface: {
           DEFAULT: colors.neutral[200],
@@ -6851,7 +6857,7 @@ var light41 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -6977,7 +6983,7 @@ var light42 = {
         },
         muted: {
           DEFAULT: colors.neutral[100],
-          foreground: colors.neutral[500]
+          foreground: colors.neutral[600]
         },
         surface: {
           DEFAULT: colors.neutral[200],
@@ -7103,7 +7109,7 @@ var light43 = {
         },
         muted: {
           DEFAULT: colors.slate[100],
-          foreground: colors.slate[500]
+          foreground: colors.slate[600]
         },
         surface: {
           DEFAULT: colors.slate[200],
@@ -7217,8 +7223,8 @@ var theme48 = {
             foreground: colors.stone[900]
           },
           // stone-50, stone-900
-          muted: { DEFAULT: colors.stone[100], foreground: colors.stone[500] },
-          // stone-100, stone-500
+          muted: { DEFAULT: colors.stone[100], foreground: colors.stone[600] },
+          // stone-100, stone-600
           surface: {
             DEFAULT: colors.stone[200],
             foreground: colors.stone[900]
@@ -7330,7 +7336,7 @@ var light44 = {
         },
         muted: {
           DEFAULT: colors.stone[200],
-          foreground: colors.stone[500]
+          foreground: colors.stone[700]
         },
         surface: {
           DEFAULT: colors.stone[300],
@@ -7456,7 +7462,7 @@ var light45 = {
         },
         muted: {
           DEFAULT: colors.stone[100],
-          foreground: colors.stone[500]
+          foreground: colors.stone[600]
         },
         surface: {
           DEFAULT: colors.stone[200],
@@ -7563,7 +7569,7 @@ var theme51 = {
             DEFAULT: colors.taupe[50],
             foreground: colors.taupe[900]
           },
-          muted: { DEFAULT: colors.taupe[100], foreground: colors.taupe[500] },
+          muted: { DEFAULT: colors.taupe[100], foreground: colors.taupe[600] },
           surface: {
             DEFAULT: colors.taupe[200],
             foreground: colors.taupe[900]
@@ -7657,7 +7663,7 @@ var light46 = {
         },
         muted: {
           DEFAULT: colors.taupe[100],
-          foreground: colors.taupe[500]
+          foreground: colors.taupe[600]
         },
         surface: {
           DEFAULT: colors.taupe[200],
@@ -7783,7 +7789,7 @@ var light47 = {
         },
         muted: {
           DEFAULT: colors.taupe[100],
-          foreground: colors.taupe[500]
+          foreground: colors.taupe[600]
         },
         surface: {
           DEFAULT: colors.taupe[200],
@@ -7909,7 +7915,7 @@ var light48 = {
         },
         muted: {
           DEFAULT: colors.neutral[100],
-          foreground: colors.neutral[500]
+          foreground: colors.neutral[600]
         },
         surface: {
           DEFAULT: colors.neutral[200],
@@ -8035,7 +8041,7 @@ var light49 = {
         },
         muted: {
           DEFAULT: colors.rose[100],
-          foreground: colors.rose[700]
+          foreground: colors.rose[800]
         },
         surface: {
           DEFAULT: colors.rose[200],
@@ -8161,7 +8167,7 @@ var light50 = {
         },
         muted: {
           DEFAULT: colors.neutral[100],
-          foreground: colors.neutral[500]
+          foreground: colors.neutral[600]
         },
         surface: {
           DEFAULT: colors.neutral[200],
@@ -8287,7 +8293,7 @@ var light51 = {
         },
         muted: {
           DEFAULT: colors.zinc[100],
-          foreground: colors.zinc[500]
+          foreground: colors.zinc[600]
         },
         surface: {
           DEFAULT: colors.zinc[200],
@@ -8385,6 +8391,8 @@ var rind = {
   200: "#d2e7dc",
   300: "#bedacb",
   500: "#5f7a6c",
+  600: "#476053",
+  // added for muted text at 4.5:1 on every layer
   900: "#14281e"
 };
 var flesh = {
@@ -8433,7 +8441,7 @@ var light52 = {
         },
         muted: {
           DEFAULT: rind[100],
-          foreground: rind[500]
+          foreground: rind[600]
         },
         surface: {
           DEFAULT: rind[200],
@@ -8547,8 +8555,8 @@ var theme59 = {
             foreground: colors.zinc[900]
           },
           // zinc-50, zinc-900
-          muted: { DEFAULT: colors.zinc[100], foreground: colors.zinc[500] },
-          // zinc-100, zinc-500
+          muted: { DEFAULT: colors.zinc[100], foreground: colors.zinc[600] },
+          // zinc-100, zinc-600
           surface: { DEFAULT: colors.zinc[200], foreground: colors.zinc[900] },
           // zinc-200, zinc-900
           "surface-1": {

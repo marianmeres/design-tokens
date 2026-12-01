@@ -21,6 +21,7 @@ const paper = {
 	200: "#d7e5dc",
 	300: "#c6d9ce",
 	500: "#6b7f74",
+	600: "#4c5c53", // added for muted text at 4.5:1 on every layer
 	900: "#17211c",
 };
 
@@ -72,7 +73,7 @@ const light = {
 				},
 				muted: {
 					DEFAULT: paper[100],
-					foreground: paper[500],
+					foreground: paper[600],
 				},
 				surface: {
 					DEFAULT: paper[200],
